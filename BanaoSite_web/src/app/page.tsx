@@ -16,18 +16,68 @@ import { PublicFooter } from "@/components/PublicFooter";
 import { LetterGridLoader } from "@/components/LetterGridLoader";
 import { PourSection } from "@/components/PourSection";
 import { HeroGravityBlocks } from "@/components/HeroGravityBlocks";
+import { FilmGrain } from "@/components/effects/FilmGrain";
+import { HeroZoom } from "@/components/effects/HeroZoom";
+import { ParallaxLayers } from "@/components/effects/ParallaxLayers";
+import {
+  CurvedTextBadge,
+  CurvedWaveText,
+} from "@/components/effects/CurvedText";
+import { RisingLines } from "@/components/effects/RisingLines";
+import { StickyShowcase } from "@/components/effects/StickyShowcase";
+import { ScrollVideoReel } from "@/components/effects/ScrollVideoReel";
+import { LinkPreview } from "@/components/effects/LinkPreview";
 
-const SAMPLE_TEMPLATES = [
-  { slug: "clinic", name: "Clinic", note: "Doctor profile, OPD timings, appointment form" },
-  { slug: "medical-store", name: "Medical Store", note: "Product catalogue, timings, WhatsApp enquiry" },
-  { slug: "cafe", name: "Cafe", note: "Menu with prices, gallery, table enquiry, map" },
-  { slug: "portfolio", name: "Portfolio", note: "About, skills, projects, resume link" },
-  { slug: "salon", name: "Salon", note: "Services with prices, lookbook, booking request" },
+const TEMPLATE_SHOWCASE = [
+  {
+    step: "01 · CLINIC",
+    badge: "Doctor & OPD",
+    title: "Clinic & Dental Practice",
+    description:
+      "Doctor profile, clear consultation fees, OPD morning/evening timings, and instant WhatsApp appointment booking.",
+    image: "/images/clinic-hero.jpg",
+  },
+  {
+    step: "02 · MEDICAL STORE",
+    badge: "Catalogue + Enquiry",
+    title: "Pharmacy & Wellness Store",
+    description:
+      "Product categories, store hours, pharmacist desk contact, and WhatsApp stock check—without online medicine checkout.",
+    image: "/images/medical-hero.jpg",
+  },
+  {
+    step: "03 · CAFE",
+    badge: "Menu + Table Booking",
+    title: "Cafe, Bakery & Tiffin Room",
+    description:
+      "Menu with prices, cozy photo gallery, table enquiry form, UPI QR code, and one-tap Google Maps directions.",
+    image: "/images/cafe-hero.jpg",
+  },
+  {
+    step: "04 · SALON",
+    badge: "Rate Card + Slots",
+    title: "Salon & Beauty Studio",
+    description:
+      "Service rate card, recent lookbook photos, stylist profiles, and quick booking request straight to your phone.",
+    image: "/images/salon-hero.jpg",
+  },
+  {
+    step: "05 · PORTFOLIO",
+    badge: "Freelance & Studio",
+    title: "Independent & Creative Portfolio",
+    description:
+      "Clean bio, skills & packages, project gallery, resume download link, and client enquiry inbox.",
+    image:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+  },
 ];
 
 export default function HomePage() {
   const [showLoader, setShowLoader] = useState(false);
   const [sampleName, setSampleName] = useState("Shanti Dental Clinic");
+  const [samplePhoto, setSamplePhoto] = useState<
+    "/images/clinic-hero.jpg" | "/images/cafe-hero.jpg" | "/images/salon-hero.jpg"
+  >("/images/clinic-hero.jpg");
   const [demoTheme, setDemoTheme] = useState<"green" | "red" | "warm">("green");
 
   useEffect(() => {
@@ -51,6 +101,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <FilmGrain />
+
       <AnimatePresence>
         {showLoader && <LetterGridLoader onDone={handleLoaderDone} />}
       </AnimatePresence>
@@ -58,21 +110,49 @@ export default function HomePage() {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-20">
+        {/* Hero with Rising Lines + Hero Zoom + Curved Text Badge */}
+        <section className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 md:pb-20 md:pt-18">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
-                Built for Indian local businesses
-              </span>
-              <h1 className="hero-headline mt-5 text-[var(--primary)]">
-                Your business website, banao in minutes
-              </h1>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--primary)]">
+                  Built for Indian local businesses
+                </span>
+                <span className="text-xs font-semibold text-[var(--muted)]">
+                  Live demos:{" "}
+                  <LinkPreview
+                    href="/site/citycare"
+                    title="City Care Dental Clinic"
+                    subtitle="Clinic template · Indiranagar, Bengaluru"
+                    image="/images/clinic-hero.jpg"
+                    className="font-bold text-[var(--accent-strong)] underline"
+                  >
+                    City Care Clinic
+                  </LinkPreview>
+                  {" · "}
+                  <LinkPreview
+                    href="/site/banyancafe"
+                    title="Banyan Tree Filter Cafe"
+                    subtitle="Cafe template · Koramangala, Bengaluru"
+                    image="/images/cafe-hero.jpg"
+                    className="font-bold text-[var(--accent-strong)] underline"
+                  >
+                    Banyan Cafe
+                  </LinkPreview>
+                </span>
+              </div>
+
+              <RisingLines
+                as="h1"
+                lines={["Your business website,", "banao in minutes"]}
+                className="hero-headline mt-5 text-[var(--primary)]"
+              />
+
               <p className="mt-5 max-w-xl text-lg text-[var(--text)]/85">
                 Pick a template, fill one form, publish. No coding needed.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3.5">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                   <Link
                     href="/builder/new"
@@ -83,77 +163,164 @@ export default function HomePage() {
                   </Link>
                 </motion.div>
                 <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                  <Link
+                  <LinkPreview
                     href="/templates"
+                    title="5 Industry Templates"
+                    subtitle="Clinic, Medical store, Cafe, Portfolio & Salon"
+                    image="/images/salon-hero.jpg"
                     className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-base font-bold text-[var(--primary)] transition hover:opacity-90"
                   >
                     See templates
-                  </Link>
+                  </LinkPreview>
                 </motion.div>
               </div>
 
               <HeroGravityBlocks />
             </div>
 
-            {/* Live interactive Hero preview card */}
-            <div className="lg:col-span-5">
-              <div className="bs-card p-5 shadow-sm">
-                <label
-                  htmlFor="hero-sample-name"
-                  className="block text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]"
-                >
-                  Try it live — type your shop or clinic name
-                </label>
-                <input
-                  id="hero-sample-name"
-                  type="text"
-                  value={sampleName}
-                  onChange={(e) => setSampleName(e.target.value)}
-                  placeholder="Enter your business name..."
-                  className="mt-2 w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1C1F1D]"
-                />
+            {/* Live interactive Hero preview card wrapped in HeroZoom */}
+            <div className="relative lg:col-span-5">
+              <div className="absolute -top-6 -right-4 z-20 hidden text-[var(--primary)] sm:block">
+                <CurvedTextBadge size={112} />
+              </div>
 
-                <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--border)] bg-[#FBF7EE] text-[#1C1F1D]">
-                  <div className="flex items-center justify-between border-b border-black/10 px-4 py-2.5 text-xs font-bold text-[#1A4433]">
-                    <span className="truncate">{sampleName || "Your Shop Name"}</span>
-                    <span className="rounded-md bg-[#1A4433] px-2 py-0.5 text-[10px] text-white">
-                      LIVE
-                    </span>
+              <HeroZoom className="rounded-2xl">
+                <div className="bs-card p-5 shadow-md">
+                  <label
+                    htmlFor="hero-sample-name"
+                    className="block text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]"
+                  >
+                    Try it live — type your shop or clinic name
+                  </label>
+                  <input
+                    id="hero-sample-name"
+                    type="text"
+                    value={sampleName}
+                    onChange={(e) => setSampleName(e.target.value)}
+                    placeholder="Enter your business name..."
+                    className="mt-2 w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1C1F1D]"
+                  />
+
+                  <div className="mt-2.5 flex gap-1.5">
+                    {[
+                      { label: "Clinic", src: "/images/clinic-hero.jpg" as const },
+                      { label: "Cafe", src: "/images/cafe-hero.jpg" as const },
+                      { label: "Salon", src: "/images/salon-hero.jpg" as const },
+                    ].map((preset) => (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => setSamplePhoto(preset.src)}
+                        className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
+                          samplePhoto === preset.src
+                            ? "bg-[#1A4433] text-[#F0E4CC]"
+                            : "border border-[var(--border)] bg-[var(--bg)] text-[var(--primary)]"
+                        }`}
+                      >
+                        {preset.label} Photo
+                      </button>
+                    ))}
                   </div>
-                  <div className="bg-[#1A4433] p-5 text-[#F0E4CC]">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider opacity-80">
-                      Open Today · 9:30 AM – 8:30 PM
-                    </p>
-                    <h3 className="font-display mt-1.5 text-2xl font-extrabold leading-tight">
-                      {sampleName || "Your Shop Name"}
-                    </h3>
-                    <p className="mt-1.5 text-xs text-[#F0E4CC]/85">
-                      Verified neighbourhood business with instant WhatsApp, Google Maps, and UPI QR.
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <span className="rounded-lg bg-[#F23D2A] px-3 py-1.5 text-xs font-bold text-white">
-                        WhatsApp Us
-                      </span>
-                      <span className="rounded-lg border border-white/30 px-3 py-1.5 text-xs font-bold">
-                        Call Now
+
+                  <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-[#FBF7EE] text-[#1C1F1D]">
+                    <div className="flex items-center justify-between border-b border-black/10 px-4 py-2 text-xs font-bold text-[#1A4433]">
+                      <span className="truncate">{sampleName || "Your Shop Name"}</span>
+                      <span className="rounded-md bg-[#1A4433] px-2 py-0.5 text-[10px] text-white">
+                        LIVE
                       </span>
                     </div>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 p-3 text-center text-[11px] font-semibold">
-                    <div className="rounded-lg bg-white p-2 border border-black/5">
-                      Services &amp; Prices
+                    <div className="relative h-36 overflow-hidden">
+                      <img
+                        src={samplePhoto}
+                        alt="Sample local business"
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#1A4433]/95 via-[#1A4433]/40 to-transparent" />
+                      <div className="absolute bottom-3 left-4 right-4 text-[#F0E4CC]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider opacity-85">
+                          Open Today · 9:30 AM – 8:30 PM
+                        </p>
+                        <h3 className="font-display text-xl font-extrabold leading-tight">
+                          {sampleName || "Your Shop Name"}
+                        </h3>
+                      </div>
                     </div>
-                    <div className="rounded-lg bg-white p-2 border border-black/5">
-                      Google Map
+                    <div className="bg-[#1A4433] px-4 py-3 text-[#F0E4CC]">
+                      <div className="flex flex-wrap gap-2">
+                        <span className="rounded-lg bg-[#F23D2A] px-3 py-1 text-xs font-bold text-white">
+                          WhatsApp Us
+                        </span>
+                        <span className="rounded-lg border border-white/30 px-3 py-1 text-xs font-bold">
+                          Call Now
+                        </span>
+                      </div>
                     </div>
-                    <div className="rounded-lg bg-white p-2 border border-black/5">
-                      UPI QR Ready
+                    <div className="grid grid-cols-3 gap-2 p-3 text-center text-[11px] font-semibold">
+                      <div className="rounded-lg border border-black/5 bg-white p-2">
+                        Services
+                      </div>
+                      <div className="rounded-lg border border-black/5 bg-white p-2">
+                        Google Map
+                      </div>
+                      <div className="rounded-lg border border-black/5 bg-white p-2">
+                        UPI QR
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </HeroZoom>
             </div>
           </div>
+        </section>
+
+        {/* Curved Wave Text */}
+        <CurvedWaveText />
+
+        {/* Parallax Layers Showcase */}
+        <section className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
+                Real Shops Online
+              </p>
+              <RisingLines
+                lines={["Warm, trustworthy sites", "for neighbourhood businesses"]}
+                className="section-heading mt-1 text-[var(--primary)]"
+              />
+            </div>
+            <LinkPreview
+              href="/templates"
+              title="Browse Templates"
+              subtitle="Filter by Clinic, Medical Store, Cafe, Portfolio, or Salon"
+              image="/images/medical-hero.jpg"
+              className="text-sm font-bold text-[var(--accent-strong)] underline"
+            >
+              Explore all templates →
+            </LinkPreview>
+          </div>
+
+          <ParallaxLayers
+            items={[
+              {
+                src: "/images/clinic-hero.jpg",
+                alt: "Neighbourhood dental clinic reception",
+                label: "City Care Clinic",
+                tag: "Clinic",
+              },
+              {
+                src: "/images/cafe-hero.jpg",
+                alt: "South Indian filter coffee cafe table",
+                label: "Banyan Filter Cafe",
+                tag: "Cafe",
+              },
+              {
+                src: "/images/salon-hero.jpg",
+                alt: "Boutique salon interior with arched mirrors",
+                label: "Glow & Trim Salon",
+                tag: "Salon",
+              },
+            ]}
+          />
         </section>
 
         {/* Pour Section 1: How it works */}
@@ -198,63 +365,16 @@ export default function HomePage() {
           </div>
         </PourSection>
 
-        {/* Templates Gallery */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
-                Templates
-              </p>
-              <h2 className="section-heading mt-1 text-[var(--primary)]">
-                Made for your kind of business
-              </h2>
-            </div>
-            <Link
-              href="/templates"
-              className="text-sm font-bold text-[var(--accent-strong)] underline"
-            >
-              Preview all 5 templates
-            </Link>
-          </div>
+        {/* Scroll Video Reel */}
+        <ScrollVideoReel />
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {SAMPLE_TEMPLATES.map((tpl, idx) => (
-              <motion.div
-                key={tpl.slug}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-                whileHover={{ y: -4 }}
-                className="bs-card flex flex-col justify-between p-6"
-              >
-                <div>
-                  <span className="rounded-lg bg-[var(--bg)] px-2.5 py-1 text-xs font-bold text-[var(--primary)]">
-                    Template
-                  </span>
-                  <h3 className="font-display mt-3 text-2xl font-bold text-[var(--primary)]">
-                    {tpl.name}
-                  </h3>
-                  <p className="mt-2 text-sm text-[var(--muted)]">{tpl.note}</p>
-                </div>
-                <div className="mt-6 flex items-center gap-3">
-                  <Link
-                    href={`/builder/new?template=${tpl.slug}`}
-                    className="rounded-xl bg-[#C42B1B] px-4 py-2 text-xs font-bold text-white hover:bg-[#a82214]"
-                  >
-                    Use this
-                  </Link>
-                  <Link
-                    href={`/templates?filter=${tpl.slug}`}
-                    className="text-xs font-bold text-[var(--primary)] underline"
-                  >
-                    Preview
-                  </Link>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        {/* Sticky Titles + Photo Cards for the 5 Templates */}
+        <StickyShowcase
+          eyebrow="First 5 Templates"
+          titleLines={["Made for your", "kind of business"]}
+          subtitle="Every template includes WhatsApp enquiries, one-tap calling, Google Map directions, UPI QR, and clean mobile layouts out of the box."
+          items={TEMPLATE_SHOWCASE}
+        />
 
         {/* Live Editing Demo */}
         <section className="border-y border-[var(--border)] bg-[var(--surface)] px-4 py-16 sm:px-6">
@@ -263,9 +383,10 @@ export default function HomePage() {
               <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
                 Editing
               </p>
-              <h2 className="section-heading mt-1 text-[var(--primary)]">
-                Change anything. See it live.
-              </h2>
+              <RisingLines
+                lines={["Change anything.", "See it live."]}
+                className="section-heading mt-1 text-[var(--primary)]"
+              />
               <p className="mt-3 text-base text-[var(--muted)]">
                 Drag and drop sections on desktop, or edit from your phone with a quick form. Switch colours and fonts across your entire website in one click.
               </p>
@@ -309,30 +430,37 @@ export default function HomePage() {
             <div className="md:col-span-6">
               <div
                 style={{ backgroundColor: demoPalette.bg, color: demoPalette.text }}
-                className="rounded-2xl border border-[var(--border)] p-8 shadow-sm transition-colors duration-300"
+                className="overflow-hidden rounded-2xl border border-[var(--border)] shadow-sm transition-colors duration-300"
               >
-                <p className="text-xs font-bold uppercase tracking-wider opacity-75">
-                  Live Theme Preview
-                </p>
-                <h3 className="font-display mt-2 text-3xl font-extrabold">
-                  {sampleName || "Your Local Business"}
-                </h3>
-                <p className="mt-2 text-sm opacity-85">
-                  Every heading, service card, and button updates immediately—without breaking your published site.
-                </p>
-                <div className="mt-5 flex gap-3">
-                  <span
-                    style={{ backgroundColor: demoPalette.btn }}
-                    className="rounded-xl px-4 py-2 text-xs font-bold text-white"
-                  >
-                    Book Appointment
-                  </span>
-                  <Link
-                    href="/site/citycare"
-                    className="rounded-xl border border-current/30 px-4 py-2 text-xs font-bold"
-                  >
-                    View Live Demo Site
-                  </Link>
+                <img
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+                  alt="Business owner editing website on laptop"
+                  className="h-44 w-full object-cover"
+                />
+                <div className="p-7">
+                  <p className="text-xs font-bold uppercase tracking-wider opacity-75">
+                    Live Theme Preview
+                  </p>
+                  <h3 className="font-display mt-2 text-3xl font-extrabold">
+                    {sampleName || "Your Local Business"}
+                  </h3>
+                  <p className="mt-2 text-sm opacity-85">
+                    Every heading, service card, and button updates immediately—without breaking your published site.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    <span
+                      style={{ backgroundColor: demoPalette.btn }}
+                      className="rounded-xl px-4 py-2 text-xs font-bold text-white"
+                    >
+                      Book Appointment
+                    </span>
+                    <Link
+                      href="/site/citycare"
+                      className="rounded-xl border border-current/30 px-4 py-2 text-xs font-bold"
+                    >
+                      View Live Demo Site
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

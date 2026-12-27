@@ -6,6 +6,9 @@ import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
+import { FilmGrain } from "@/components/effects/FilmGrain";
+import { RisingLines } from "@/components/effects/RisingLines";
+import { CurvedTextBadge } from "@/components/effects/CurvedText";
 import { api } from "@/lib/api";
 
 const PLANS = [
@@ -89,16 +92,22 @@ export default function PricingPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <FilmGrain />
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6">
-        <div className="text-center">
+        <div className="relative text-center">
+          <div className="hidden lg:block lg:absolute lg:right-4 lg:top-0 text-[var(--primary)]">
+            <CurvedTextBadge size={102} />
+          </div>
           <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
             Pricing
           </p>
-          <h1 className="section-heading mt-2 text-[var(--primary)]">
-            Simple plans. Start free.
-          </h1>
+          <RisingLines
+            as="h1"
+            lines={["Simple plans. Start free."]}
+            className="section-heading mt-2 text-[var(--primary)]"
+          />
           <p className="mt-2 text-sm text-[var(--muted)]">
             Prices shown before GST. Paid plans are billed yearly by default.
           </p>

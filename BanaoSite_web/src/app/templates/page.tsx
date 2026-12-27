@@ -7,6 +7,8 @@ import { Laptop, Smartphone, X } from "lucide-react";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import { SiteRendererClient } from "@/components/SiteRendererClient";
+import { FilmGrain } from "@/components/effects/FilmGrain";
+import { RisingLines } from "@/components/effects/RisingLines";
 import { api } from "@/lib/api";
 import type { TemplateRecord } from "@/lib/types";
 
@@ -44,6 +46,7 @@ export default function TemplatesPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <FilmGrain />
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-14 sm:px-6">
@@ -52,9 +55,11 @@ export default function TemplatesPage() {
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
               First 5 Templates
             </p>
-            <h1 className="section-heading mt-1 text-[var(--primary)]">
-              Made for your kind of business
-            </h1>
+            <RisingLines
+              as="h1"
+              lines={["Made for your kind of business"]}
+              className="section-heading mt-1 text-[var(--primary)]"
+            />
           </div>
           <div className="flex flex-wrap gap-2">
             {CATEGORIES.map((cat) => (
