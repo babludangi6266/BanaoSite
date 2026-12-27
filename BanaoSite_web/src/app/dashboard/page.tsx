@@ -159,7 +159,7 @@ export default function DashboardPage() {
                         {site.businessInfo.businessName}
                       </h2>
                       <p className="text-xs text-[var(--muted)]">
-                        /site/{site.subdomain} · {site.subdomain}.localhost:3000
+                        /site/{site.subdomain}
                       </p>
                     </div>
                   </div>

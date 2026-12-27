@@ -194,7 +194,7 @@ export function BuilderWorkspace({ siteId }: { siteId: string }) {
               {site.businessInfo.businessName}
             </p>
             <p className="text-[11px] text-[#F0E4CC]/75">
-              {site.subdomain}.localhost:3000{" "}
+              /site/{site.subdomain}{" "}
               {savingState === "saving"
                 ? "· Saving..."
                 : savingState === "saved"
