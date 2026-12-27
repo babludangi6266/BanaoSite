@@ -3,21 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowRight,
-  Laptop,
-  MapPin,
-  MessageCircle,
-  Phone,
-  QrCode,
-  Smartphone,
-} from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Phone, QrCode } from "lucide-react";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import { LetterGridLoader } from "@/components/LetterGridLoader";
 import { PourSection } from "@/components/PourSection";
 import { FilmGrain } from "@/components/effects/FilmGrain";
-import { HeroZoom } from "@/components/effects/HeroZoom";
+import { HeroScrollVideoGravity } from "@/components/effects/HeroScrollVideoGravity";
 import { ParallaxLayers } from "@/components/effects/ParallaxLayers";
 import {
   CurvedTextBadge,
@@ -25,75 +17,7 @@ import {
 } from "@/components/effects/CurvedText";
 import { RisingLines } from "@/components/effects/RisingLines";
 import { StickyShowcase } from "@/components/effects/StickyShowcase";
-import { ScrollVideoReel } from "@/components/effects/ScrollVideoReel";
 import { LinkPreview } from "@/components/effects/LinkPreview";
-
-const HERO_PRESETS = [
-  {
-    id: "clinic",
-    label: "Clinic",
-    defaultName: "City Care Dental Clinic",
-    tagline: "Gentle, transparent dental & family care with same-day OPD slots.",
-    city: "Indiranagar, Bengaluru",
-    hours: "Mon–Sat · 9:30 AM – 8:30 PM",
-    cta: "Book Appointment",
-    services: [
-      { name: "General OPD Consultation", price: "₹400" },
-      { name: "Dental Scaling & Polish", price: "₹800" },
-      { name: "Root Canal Treatment", price: "₹3,500" },
-    ],
-    photo: "/images/clinic-hero.jpg",
-    liveHref: "/site/citycare",
-  },
-  {
-    id: "cafe",
-    label: "Cafe",
-    defaultName: "Banyan Filter Cafe",
-    tagline: "Fresh Chikmagalur filter coffee, warm bun maska & all-day tiffin.",
-    city: "Koramangala, Bengaluru",
-    hours: "Tue–Sun · 7:30 AM – 10:30 PM",
-    cta: "Reserve a Table",
-    services: [
-      { name: "Madras Filter Coffee", price: "₹50" },
-      { name: "Warm Irani Bun Maska", price: "₹75" },
-      { name: "Ghee Podi Mini Idli", price: "₹110" },
-    ],
-    photo: "/images/cafe-hero.jpg",
-    liveHref: "/site/banyancafe",
-  },
-  {
-    id: "medical",
-    label: "Pharmacy",
-    defaultName: "Seva Medical Store",
-    tagline: "Genuine medicines, wellness essentials & surgical supplies near you.",
-    city: "Station Road, Pune",
-    hours: "Open Daily · 8:00 AM – 11:00 PM",
-    cta: "Check Stock on WhatsApp",
-    services: [
-      { name: "Diabetes & BP Care", price: "In Stock" },
-      { name: "Baby Care & Nutrition", price: "In Stock" },
-      { name: "First Aid & Surgical", price: "In Stock" },
-    ],
-    photo: "/images/medical-hero.jpg",
-    liveHref: "/templates",
-  },
-  {
-    id: "salon",
-    label: "Salon",
-    defaultName: "Glow & Trim Salon",
-    tagline: "Precision haircuts, botanical hair spa & bridal styling studio.",
-    city: "C-Scheme, Jaipur",
-    hours: "Open Daily · 10:00 AM – 9:00 PM",
-    cta: "Request Booking Slot",
-    services: [
-      { name: "Haircut & Blowdry", price: "₹499" },
-      { name: "Global Hair Colour", price: "₹2,499" },
-      { name: "Hydra Glow Facial", price: "₹1,499" },
-    ],
-    photo: "/images/salon-hero.jpg",
-    liveHref: "/templates",
-  },
-] as const;
 
 const TEMPLATE_SHOWCASE = [
   {
@@ -146,9 +70,8 @@ const TEMPLATE_SHOWCASE = [
 
 export default function HomePage() {
   const [showLoader, setShowLoader] = useState(false);
-  const [presetIdx, setPresetIdx] = useState(0);
-  const [sampleName, setSampleName] = useState<string>(HERO_PRESETS[0].defaultName);
-  const [heroViewport, setHeroViewport] = useState<"desktop" | "mobile">("desktop");
+  const [sampleName, setSampleName] = useState("City Care Dental Clinic");
+  const [activeCity, setActiveCity] = useState("Indiranagar, Bengaluru");
   const [demoTheme, setDemoTheme] = useState<"green" | "plum" | "ivory">("green");
   const [demoFont, setDemoFont] = useState<"display" | "serif">("display");
 
@@ -164,26 +87,12 @@ export default function HomePage() {
     setShowLoader(false);
   }
 
-  function selectPreset(index: number) {
-    setPresetIdx(index);
-    setSampleName(HERO_PRESETS[index].defaultName);
-  }
-
-  const activePreset = HERO_PRESETS[presetIdx];
-  const displayTitle = sampleName.trim() || activePreset.defaultName;
-  const previewSlug =
-    displayTitle
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 22) || "yourshop";
-
   const demoPalette =
     demoTheme === "green"
-      ? { bg: "#1A4433", surface: "#123023", btn: "#F23D2A", text: "#F0E4CC" }
+      ? { bg: "#1A4433", btn: "#F23D2A", text: "#F0E4CC" }
       : demoTheme === "plum"
-        ? { bg: "#581C38", surface: "#411228", btn: "#F23D2A", text: "#FFFFFF" }
-        : { bg: "#FBF7EE", surface: "#F0E4CC", btn: "#1A4433", text: "#1C1F1D" };
+        ? { bg: "#581C38", btn: "#F23D2A", text: "#FFFFFF" }
+        : { bg: "#FBF7EE", btn: "#1A4433", text: "#1C1F1D" };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -196,9 +105,9 @@ export default function HomePage() {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Centered Editorial Hero + Full-Width Interactive Live Website Studio */}
+        {/* Centered Editorial Hero + Scroll Video & Interactive Gravity Text */}
         <section
-          className="relative overflow-hidden pb-16 pt-10 sm:pt-14 md:pb-24"
+          className="relative pb-16 pt-10 sm:pt-14 md:pb-24"
           style={{
             background:
               "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251, 247, 238, 0.9), transparent 75%), linear-gradient(to right, rgba(26, 68, 51, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(26, 68, 51, 0.035) 1px, transparent 1px)",
@@ -206,7 +115,6 @@ export default function HomePage() {
           }}
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            {/* Centered Headline Block */}
             <div className="mx-auto max-w-4xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
                 BanaoSite · Form-First Website Builder for India
@@ -246,199 +154,12 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Wide Interactive Live Website Studio Stage */}
-            <div className="mx-auto mt-10 max-w-5xl">
-              <HeroZoom className="rounded-3xl">
-                <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_28px_70px_-18px_rgba(26,68,51,0.22)]">
-                  {/* Studio Control Toolbar */}
-                  <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-3.5 md:flex-row md:items-center md:justify-between">
-                    <div className="flex items-center gap-6 overflow-x-auto text-xs font-bold">
-                      {HERO_PRESETS.map((preset, idx) => (
-                        <button
-                          key={preset.id}
-                          type="button"
-                          onClick={() => selectPreset(idx)}
-                          className={`whitespace-nowrap border-b-2 pb-1 transition ${
-                            presetIdx === idx
-                              ? "border-[#C42B1B] text-[var(--primary)]"
-                              : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                          }`}
-                        >
-                          {preset.label}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                      <label htmlFor="hero-sample-name" className="sr-only">
-                        Business name
-                      </label>
-                      <input
-                        id="hero-sample-name"
-                        type="text"
-                        value={sampleName}
-                        onChange={(e) => setSampleName(e.target.value)}
-                        placeholder="Type your shop name..."
-                        className="min-w-[180px] flex-1 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1F1D] outline-none focus:border-[#1A4433] md:w-56 md:flex-none"
-                      />
-
-                      <div className="flex items-center gap-1 border-l border-[var(--border)] pl-3 text-[var(--muted)]">
-                        <button
-                          type="button"
-                          onClick={() => setHeroViewport("desktop")}
-                          aria-label="Desktop preview"
-                          className={`rounded-md p-1.5 transition ${
-                            heroViewport === "desktop"
-                              ? "bg-[#1A4433] text-[#F0E4CC]"
-                              : "hover:text-[var(--primary)]"
-                          }`}
-                        >
-                          <Laptop className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setHeroViewport("mobile")}
-                          aria-label="Mobile preview"
-                          className={`rounded-md p-1.5 transition ${
-                            heroViewport === "mobile"
-                              ? "bg-[#1A4433] text-[#F0E4CC]"
-                              : "hover:text-[var(--primary)]"
-                          }`}
-                        >
-                          <Smartphone className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Live Rendered Website Preview */}
-                  <div className="bg-[var(--bg)]/55 p-4 sm:p-6">
-                    <motion.div
-                      layout
-                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className={`mx-auto overflow-hidden rounded-2xl border border-black/10 bg-[#FBF7EE] text-[#1C1F1D] shadow-xl ${
-                        heroViewport === "mobile" ? "max-w-[340px]" : "w-full"
-                      }`}
-                    >
-                      {/* Browser Chrome */}
-                      <div className="flex items-center justify-between border-b border-black/10 bg-[#F0E4CC]/85 px-4 py-2 text-[11px] text-[#1A4433]">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="hidden gap-1 sm:flex" aria-hidden="true">
-                            <span className="h-2 w-2 rounded-full bg-[#F23D2A]" />
-                            <span className="h-2 w-2 rounded-full bg-amber-400" />
-                            <span className="h-2 w-2 rounded-full bg-emerald-600" />
-                          </span>
-                          <span className="truncate font-mono font-semibold">
-                            {previewSlug}.banaosite.in
-                          </span>
-                        </div>
-                        <Link
-                          href={activePreset.liveHref}
-                          className="shrink-0 font-bold text-[#C42B1B] hover:underline"
-                        >
-                          Open live example →
-                        </Link>
-                      </div>
-
-                      {/* Mini Site Header */}
-                      <div className="flex items-center justify-between border-b border-black/5 bg-white px-5 py-3">
-                        <span className="font-display truncate text-sm font-extrabold text-[#1A4433]">
-                          {displayTitle}
-                        </span>
-                        <div className="flex items-center gap-5 text-xs font-semibold text-[#1C1F1D]/70">
-                          {heroViewport === "desktop" && (
-                            <>
-                              <span className="hidden sm:inline">Services</span>
-                              <span className="hidden sm:inline">Timings</span>
-                              <span className="hidden sm:inline">Contact</span>
-                            </>
-                          )}
-                          <span className="font-bold text-[#C42B1B]">
-                            {activePreset.cta}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Split Mini-Website Body */}
-                      <div
-                        className={`grid items-stretch bg-[#1A4433] text-[#F0E4CC] ${
-                          heroViewport === "mobile" ? "grid-cols-1" : "md:grid-cols-12"
-                        }`}
-                      >
-                        <div
-                          className={`flex flex-col justify-between p-6 sm:p-7 ${
-                            heroViewport === "mobile" ? "" : "md:col-span-6"
-                          }`}
-                        >
-                          <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F0E4CC]/75">
-                              {activePreset.city} · {activePreset.hours}
-                            </p>
-                            <h2 className="font-display mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">
-                              {displayTitle}
-                            </h2>
-                            <p className="mt-2.5 text-xs leading-relaxed text-[#F0E4CC]/85 sm:text-sm">
-                              {activePreset.tagline}
-                            </p>
-                          </div>
-
-                          <div className="mt-6 flex flex-wrap items-center gap-4">
-                            <span className="rounded-lg bg-[#F23D2A] px-4 py-2 text-xs font-bold text-white">
-                              {activePreset.cta}
-                            </span>
-                            <span className="text-xs font-bold text-[#F0E4CC] underline underline-offset-4">
-                              Call or Directions
-                            </span>
-                          </div>
-                        </div>
-
-                        <div
-                          className={`relative min-h-[210px] overflow-hidden ${
-                            heroViewport === "mobile" ? "" : "md:col-span-6"
-                          }`}
-                        >
-                          <AnimatePresence mode="wait">
-                            <motion.img
-                              key={activePreset.photo}
-                              src={activePreset.photo}
-                              alt={activePreset.label}
-                              initial={{ opacity: 0.25, scale: 1.04 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              exit={{ opacity: 0.25 }}
-                              transition={{ duration: 0.35 }}
-                              className="h-full w-full object-cover"
-                            />
-                          </AnimatePresence>
-                        </div>
-                      </div>
-
-                      {/* Mini-Site Services & UPI Row */}
-                      <div
-                        className={`grid divide-y divide-black/10 bg-white text-xs sm:divide-y-0 ${
-                          heroViewport === "mobile"
-                            ? "grid-cols-1"
-                            : "sm:grid-cols-3 sm:divide-x"
-                        }`}
-                      >
-                        {activePreset.services.map((svc) => (
-                          <div
-                            key={svc.name}
-                            className="flex items-center justify-between px-4 py-3"
-                          >
-                            <span className="font-semibold text-[#1C1F1D]">
-                              {svc.name}
-                            </span>
-                            <span className="font-bold text-[#1A4433]">
-                              {svc.price}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-              </HeroZoom>
-            </div>
+            {/* Hero Scroll Video + Matter.js Gravity Text Stage */}
+            <HeroScrollVideoGravity
+              sampleName={sampleName}
+              onSampleNameChange={setSampleName}
+              onPresetCityChange={setActiveCity}
+            />
 
             {/* Clean Architectural Proof Row */}
             <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 divide-x divide-[var(--border)] border-y border-[var(--border)] py-5 text-center">
@@ -560,9 +281,6 @@ export default function HomePage() {
           </div>
         </PourSection>
 
-        {/* Scroll-Scrubbed Launch Reel */}
-        <ScrollVideoReel />
-
         {/* Sticky Titles + Template Rows */}
         <StickyShowcase
           eyebrow="First 5 Templates"
@@ -601,10 +319,11 @@ export default function HomePage() {
                         key={opt.id}
                         type="button"
                         onClick={() => setDemoTheme(opt.id)}
-                        className={`border-b-2 pb-1 transition ${demoTheme === opt.id
-                          ? "border-[#C42B1B] text-[var(--primary)]"
-                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                          }`}
+                        className={`border-b-2 pb-1 transition ${
+                          demoTheme === opt.id
+                            ? "border-[#C42B1B] text-[var(--primary)]"
+                            : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                        }`}
                       >
                         {opt.label}
                       </button>
@@ -620,20 +339,22 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setDemoFont("display")}
-                      className={`border-b-2 pb-1 transition ${demoFont === "display"
-                        ? "border-[#C42B1B] text-[var(--primary)]"
-                        : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                        }`}
+                      className={`border-b-2 pb-1 transition ${
+                        demoFont === "display"
+                          ? "border-[#C42B1B] text-[var(--primary)]"
+                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                      }`}
                     >
                       Modern Display
                     </button>
                     <button
                       type="button"
                       onClick={() => setDemoFont("serif")}
-                      className={`border-b-2 pb-1 transition ${demoFont === "serif"
-                        ? "border-[#C42B1B] text-[var(--primary)]"
-                        : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                        }`}
+                      className={`border-b-2 pb-1 transition ${
+                        demoFont === "serif"
+                          ? "border-[#C42B1B] text-[var(--primary)]"
+                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                      }`}
                     >
                       Editorial Serif
                     </button>
@@ -661,10 +382,10 @@ export default function HomePage() {
                 />
                 <div className="p-8">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-75">
-                    {activePreset.city}
+                    {activeCity}
                   </p>
                   <h3 className="mt-2 text-3xl font-extrabold tracking-tight">
-                    {displayTitle}
+                    {sampleName.trim() || "City Care Dental Clinic"}
                   </h3>
                   <p className="mt-2.5 max-w-lg text-sm leading-relaxed opacity-85">
                     Every heading, service card, and enquiry button updates across your whole website immediately—with draft and published kept separate.
