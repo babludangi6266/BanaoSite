@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { SiteRendererClient } from "@/components/SiteRendererClient";
+import { PublishedSiteLoader } from "@/components/PublishedSiteLoader";
 import { API_BASE } from "@/lib/api";
 import type { PuckData, SiteTheme } from "@/lib/types";
+
+export const dynamic = "force-dynamic";
 
 interface PublicSiteResponse {
   site: {
@@ -23,19 +26,24 @@ export default async function PublishedSitePage({
   const { subdomain } = await params;
 
   let payload: PublicSiteResponse | null = null;
+  let serverNotFound = false;
+
   try {
     const res = await fetch(
       `${API_BASE}/api/sites/public/${encodeURIComponent(subdomain)}`,
-      { cache: "no-store" },
     );
     if (res.ok) {
       payload = (await res.json()) as PublicSiteResponse;
+    } else if (res.status === 404) {
+      serverNotFound = true;
     }
   } catch {
+    // On *.workers.dev, Cloudflare blocks Worker-to-Worker *.workers.dev fetch (Error 1042);
+    // fall back to client-side fetch in PublishedSiteLoader.
     payload = null;
   }
 
-  if (!payload?.site) {
+  if (serverNotFound) {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center bg-[#F0E4CC] px-4 text-center text-[#1A4433]">
         <h1 className="font-display text-3xl font-extrabold">
@@ -52,6 +60,10 @@ export default async function PublishedSitePage({
         </Link>
       </main>
     );
+  }
+
+  if (!payload?.site) {
+    return <PublishedSiteLoader subdomain={subdomain} />;
   }
 
   return (
