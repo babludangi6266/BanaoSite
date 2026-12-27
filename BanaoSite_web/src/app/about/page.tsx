@@ -51,19 +51,22 @@ export default function AboutPage() {
                 src: "/images/clinic-hero.jpg",
                 alt: "Dental and family clinic",
                 label: "Clinics & Doctors",
-                tag: "OPD Ready",
+                location: "OPD & Appointments",
+                href: "/templates",
               },
               {
                 src: "/images/medical-hero.jpg",
                 alt: "Neighbourhood pharmacy counter",
                 label: "Medical Stores",
-                tag: "Catalogue",
+                location: "Catalogue & Enquiry",
+                href: "/templates",
               },
               {
                 src: "/images/salon-hero.jpg",
                 alt: "Boutique salon studio",
                 label: "Salons & Studios",
-                tag: "Bookings",
+                location: "Rate Card & Slots",
+                href: "/templates",
               },
             ]}
           />

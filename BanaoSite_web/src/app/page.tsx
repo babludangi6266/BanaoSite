@@ -5,18 +5,17 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
-  CheckCircle2,
+  Laptop,
   MapPin,
   MessageCircle,
   Phone,
   QrCode,
-  Sparkles,
+  Smartphone,
 } from "lucide-react";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import { LetterGridLoader } from "@/components/LetterGridLoader";
 import { PourSection } from "@/components/PourSection";
-import { HeroGravityBlocks } from "@/components/HeroGravityBlocks";
 import { FilmGrain } from "@/components/effects/FilmGrain";
 import { HeroZoom } from "@/components/effects/HeroZoom";
 import { ParallaxLayers } from "@/components/effects/ParallaxLayers";
@@ -33,11 +32,14 @@ const HERO_PRESETS = [
   {
     id: "clinic",
     label: "Clinic",
-    defaultName: "Shanti Dental Clinic",
+    defaultName: "City Care Dental Clinic",
     city: "Indiranagar, Bengaluru",
-    hours: "Open Today · 9:30 AM – 8:30 PM",
+    hours: "Mon–Sat · 9:30 AM – 8:30 PM",
     cta: "Book Appointment",
-    services: ["OPD Checkup · ₹400", "Dental Scaling · ₹800"],
+    services: [
+      { name: "General OPD Consultation", price: "₹400" },
+      { name: "Dental Scaling & Polish", price: "₹800" },
+    ],
     photo: "/images/clinic-hero.jpg",
   },
   {
@@ -45,19 +47,25 @@ const HERO_PRESETS = [
     label: "Cafe",
     defaultName: "Banyan Filter Cafe",
     city: "Koramangala, Bengaluru",
-    hours: "Open Today · 7:30 AM – 10:30 PM",
+    hours: "Tue–Sun · 7:30 AM – 10:30 PM",
     cta: "Reserve a Table",
-    services: ["Filter Kaapi · ₹50", "Warm Bun Maska · ₹75"],
+    services: [
+      { name: "Madras Filter Coffee", price: "₹50" },
+      { name: "Warm Irani Bun Maska", price: "₹75" },
+    ],
     photo: "/images/cafe-hero.jpg",
   },
   {
     id: "medical",
-    label: "Medical",
+    label: "Pharmacy",
     defaultName: "Seva Medical Store",
     city: "Station Road, Pune",
     hours: "Open Daily · 8:00 AM – 11:00 PM",
     cta: "Check Stock on WhatsApp",
-    services: ["Chronic Care · In Stock", "First Aid · In Stock"],
+    services: [
+      { name: "Diabetes & BP Care", price: "In Stock" },
+      { name: "Surgical & First Aid", price: "In Stock" },
+    ],
     photo: "/images/medical-hero.jpg",
   },
   {
@@ -66,8 +74,11 @@ const HERO_PRESETS = [
     defaultName: "Glow & Trim Salon",
     city: "C-Scheme, Jaipur",
     hours: "Open Daily · 10:00 AM – 9:00 PM",
-    cta: "Book Styling Slot",
-    services: ["Haircut & Blowdry · ₹499", "Glow Facial · ₹1,499"],
+    cta: "Request Booking Slot",
+    services: [
+      { name: "Haircut & Blowdry", price: "₹499" },
+      { name: "Hydra Glow Facial", price: "₹1,499" },
+    ],
     photo: "/images/salon-hero.jpg",
   },
 ] as const;
@@ -79,7 +90,7 @@ const TEMPLATE_SHOWCASE = [
     slug: "clinic",
     title: "Clinic & Dental Practice",
     description:
-      "Doctor profile, clear consultation fees, OPD morning/evening timings, and instant WhatsApp appointment booking.",
+      "Doctor profile, clear consultation fees, OPD morning and evening timings, and instant WhatsApp appointment booking.",
     image: "/images/clinic-hero.jpg",
   },
   {
@@ -88,7 +99,7 @@ const TEMPLATE_SHOWCASE = [
     slug: "medical-store",
     title: "Pharmacy & Wellness Store",
     description:
-      "Product categories, store hours, pharmacist desk contact, and WhatsApp stock check—without online medicine checkout.",
+      "Product categories, store hours, pharmacist desk contact, and WhatsApp stock check—kept strictly as a catalogue and enquiry site.",
     image: "/images/medical-hero.jpg",
   },
   {
@@ -115,7 +126,7 @@ const TEMPLATE_SHOWCASE = [
     slug: "portfolio",
     title: "Independent & Creative Portfolio",
     description:
-      "Clean bio, skills & packages, project gallery, resume download link, and client enquiry inbox.",
+      "Clean bio, skills and packages, project gallery, resume download link, and client enquiry inbox.",
     image:
       "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
   },
@@ -125,7 +136,9 @@ export default function HomePage() {
   const [showLoader, setShowLoader] = useState(false);
   const [presetIdx, setPresetIdx] = useState(0);
   const [sampleName, setSampleName] = useState<string>(HERO_PRESETS[0].defaultName);
-  const [demoTheme, setDemoTheme] = useState<"green" | "red" | "warm">("green");
+  const [heroViewport, setHeroViewport] = useState<"desktop" | "mobile">("desktop");
+  const [demoTheme, setDemoTheme] = useState<"green" | "plum" | "ivory">("green");
+  const [demoFont, setDemoFont] = useState<"display" | "serif">("display");
 
   useEffect(() => {
     const seen = window.sessionStorage.getItem("banaosite_loader_seen");
@@ -145,8 +158,9 @@ export default function HomePage() {
   }
 
   const activePreset = HERO_PRESETS[presetIdx];
+  const displayTitle = sampleName.trim() || activePreset.defaultName;
   const previewSlug =
-    (sampleName || activePreset.defaultName)
+    displayTitle
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
@@ -154,10 +168,10 @@ export default function HomePage() {
 
   const demoPalette =
     demoTheme === "green"
-      ? { bg: "#1A4433", btn: "#F23D2A", text: "#FBF7EE" }
-      : demoTheme === "red"
-        ? { bg: "#581C38", btn: "#C42B1B", text: "#FFFFFF" }
-        : { bg: "#FBF7EE", btn: "#1A4433", text: "#1C1F1D" };
+      ? { bg: "#1A4433", surface: "#123023", btn: "#F23D2A", text: "#F0E4CC" }
+      : demoTheme === "plum"
+        ? { bg: "#581C38", surface: "#411228", btn: "#F23D2A", text: "#FFFFFF" }
+        : { bg: "#FBF7EE", surface: "#F0E4CC", btn: "#1A4433", text: "#1C1F1D" };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -170,229 +184,241 @@ export default function HomePage() {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Hero with Architectural Grid, Dual-Device Stage, HeroZoom, RisingLines & Gravity */}
+        {/* Editorial Interactive Hero — Zero Chips, Clean Hierarchy, Live Studio Stage */}
         <section
-          className="relative overflow-hidden border-b border-[var(--border)]"
+          className="relative overflow-hidden"
           style={{
-            backgroundImage:
-              "radial-gradient(circle at 80% 20%, rgba(242, 61, 42, 0.08), transparent 45%), radial-gradient(circle at 15% 10%, rgba(26, 68, 51, 0.09), transparent 45%), linear-gradient(to right, rgba(26, 68, 51, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(26, 68, 51, 0.045) 1px, transparent 1px)",
-            backgroundSize: "100% 100%, 100% 100%, 48px 48px, 48px 48px",
+            background:
+              "radial-gradient(ellipse 70% 55% at 75% 25%, rgba(251, 247, 238, 0.85), transparent 70%), radial-gradient(ellipse 50% 45% at 15% 15%, rgba(26, 68, 51, 0.06), transparent 65%)",
           }}
         >
-          <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 md:pb-24 md:pt-16">
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-              {/* Left Hero Copy + Metrics + Gravity Tray */}
-              <div className="lg:col-span-6">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1A4433] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#F0E4CC]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F23D2A]" />
-                    Form-first builder for India
-                  </span>
-                  <span className="text-xs font-semibold text-[var(--muted)]">
-                    Live:{" "}
-                    <LinkPreview
-                      href="/site/citycare"
-                      title="City Care Dental Clinic"
-                      subtitle="Clinic template · Indiranagar, Bengaluru"
-                      image="/images/clinic-hero.jpg"
-                      className="font-bold text-[var(--accent-strong)] underline"
-                    >
-                      City Care
-                    </LinkPreview>
-                    {" · "}
-                    <LinkPreview
-                      href="/site/banyancafe"
-                      title="Banyan Tree Filter Cafe"
-                      subtitle="Cafe template · Koramangala, Bengaluru"
-                      image="/images/cafe-hero.jpg"
-                      className="font-bold text-[var(--accent-strong)] underline"
-                    >
-                      Banyan Cafe
-                    </LinkPreview>
-                  </span>
-                </div>
+          <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-18">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+              {/* Left Editorial Copy */}
+              <div className="lg:col-span-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
+                  BanaoSite · Made for Indian Businesses
+                </p>
 
                 <RisingLines
                   as="h1"
-                  lines={["Your business website,", "banao in minutes"]}
-                  className="hero-headline mt-5 text-[var(--primary)]"
+                  lines={["Your business website,", "banao in minutes."]}
+                  className="hero-headline mt-4 text-[var(--primary)]"
                 />
 
-                <p className="mt-5 max-w-xl text-lg text-[var(--text)]/85">
-                  Pick a template, fill one 5-minute form, publish. WhatsApp, Google Maps, timings, and UPI QR flow into every section automatically.
+                <p className="mt-6 text-lg leading-relaxed text-[var(--text)]/80">
+                  Pick an industry template, fill one 5-minute form, and publish a fast website with WhatsApp, Google Maps, timings, and UPI QR built in.
                 </p>
 
-                {/* Proof Stats Row */}
-                <div className="mt-6 grid grid-cols-3 gap-3">
-                  {[
-                    { value: "5 min", label: "One-form setup" },
-                    { value: "5", label: "Shop templates" },
-                    { value: "₹0", label: "Free to publish" },
-                  ].map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/90 px-3.5 py-3 shadow-xs"
-                    >
-                      <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
-                        {stat.value}
-                      </p>
-                      <p className="text-[11px] font-semibold text-[var(--muted)]">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <div className="mt-8 flex flex-wrap items-center gap-5">
                   <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
                     <Link
                       href="/builder/new"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#C42B1B] px-6 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-[#a82214]"
+                      className="inline-flex items-center gap-2.5 rounded-xl bg-[#C42B1B] px-7 py-4 text-base font-bold text-white shadow-md transition hover:bg-[#a82214]"
                     >
                       Start free
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </motion.div>
-                  <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                    <LinkPreview
-                      href="/templates"
-                      title="5 Industry Templates"
-                      subtitle="Clinic, Medical store, Cafe, Portfolio & Salon"
-                      image="/images/salon-hero.jpg"
-                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-base font-bold text-[var(--primary)] transition hover:opacity-90"
-                    >
-                      See templates
-                    </LinkPreview>
-                  </motion.div>
+
+                  <LinkPreview
+                    href="/templates"
+                    title="5 Industry Templates"
+                    subtitle="Clinic, Medical store, Cafe, Portfolio & Salon"
+                    image="/images/salon-hero.jpg"
+                    className="text-base font-bold text-[var(--primary)] underline decoration-[var(--border)] underline-offset-8 transition hover:decoration-[#C42B1B]"
+                  >
+                    Explore templates
+                  </LinkPreview>
                 </div>
 
-                <HeroGravityBlocks />
+                {/* Clean Typographic Proof Strip (No Box/Chip Clutter) */}
+                <div className="mt-12 grid grid-cols-3 gap-6 border-t border-[var(--border)] pt-6">
+                  <div>
+                    <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
+                      5 min
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                      One-form setup
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
+                      12 blocks
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                      Drag &amp; drop ready
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
+                      ₹0
+                    </p>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                      Free to publish
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              {/* Right Dual-Device Live Preview Stage */}
-              <div className="relative lg:col-span-6">
-                <div className="absolute -top-8 -right-3 z-20 hidden text-[var(--primary)] sm:block">
-                  <CurvedTextBadge size={114} />
-                </div>
-
+              {/* Right Interactive Live Website Studio */}
+              <div className="lg:col-span-7">
                 <HeroZoom className="rounded-3xl">
-                  <div className="bs-card p-4 shadow-xl sm:p-5">
-                    {/* Interactive Type-Your-Shop Bar */}
-                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                      <input
-                        id="hero-sample-name"
-                        type="text"
-                        value={sampleName}
-                        onChange={(e) => setSampleName(e.target.value)}
-                        placeholder="Type your shop or clinic name..."
-                        aria-label="Try typing your shop or clinic name"
-                        className="flex-1 rounded-xl border border-[var(--border)] bg-white px-3.5 py-2.5 text-sm font-bold text-[#1C1F1D] shadow-inner outline-none focus:ring-2 focus:ring-[#1A4433]"
-                      />
-                      <div className="flex flex-wrap gap-1.5">
+                  <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_60px_-15px_rgba(26,68,51,0.18)]">
+                    {/* Interactive Controls Header */}
+                    <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-5 overflow-x-auto text-xs font-bold">
                         {HERO_PRESETS.map((preset, idx) => (
                           <button
                             key={preset.id}
                             type="button"
                             onClick={() => selectPreset(idx)}
-                            className={`rounded-lg px-2.5 py-2 text-[11px] font-bold transition ${
+                            className={`whitespace-nowrap border-b-2 pb-1 transition ${
                               presetIdx === idx
-                                ? "bg-[#C42B1B] text-white shadow-xs"
-                                : "border border-[var(--border)] bg-[var(--bg)] text-[var(--primary)] hover:opacity-85"
+                                ? "border-[#C42B1B] text-[var(--primary)]"
+                                : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
                             }`}
                           >
                             {preset.label}
                           </button>
                         ))}
                       </div>
+
+                      <div className="flex items-center gap-3">
+                        <input
+                          id="hero-sample-name"
+                          type="text"
+                          value={sampleName}
+                          onChange={(e) => setSampleName(e.target.value)}
+                          placeholder="Type your business name..."
+                          aria-label="Try typing your business name"
+                          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1F1D] outline-none focus:border-[#1A4433] sm:w-48"
+                        />
+                        <div className="flex shrink-0 items-center gap-1 border-l border-[var(--border)] pl-3 text-[var(--muted)]">
+                          <button
+                            type="button"
+                            onClick={() => setHeroViewport("desktop")}
+                            aria-label="Desktop preview"
+                            className={`rounded-md p-1.5 transition ${
+                              heroViewport === "desktop"
+                                ? "bg-[#1A4433] text-[#F0E4CC]"
+                                : "hover:text-[var(--primary)]"
+                            }`}
+                          >
+                            <Laptop className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setHeroViewport("mobile")}
+                            aria-label="Mobile preview"
+                            className={`rounded-md p-1.5 transition ${
+                              heroViewport === "mobile"
+                                ? "bg-[#1A4433] text-[#F0E4CC]"
+                                : "hover:text-[var(--primary)]"
+                            }`}
+                          >
+                            <Smartphone className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </div>
                     </div>
 
-                    {/* Desktop + Overlapping Mobile Phone Stage */}
-                    <div className="relative mt-4 pb-6 sm:pr-10">
-                      {/* Desktop Browser Mockup */}
-                      <div className="overflow-hidden rounded-2xl border border-black/15 bg-[#FBF7EE] text-[#1C1F1D] shadow-md">
-                        <div className="flex items-center justify-between border-b border-black/10 bg-[#F0E4CC] px-3.5 py-2">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2.5 w-2.5 rounded-full bg-[#F23D2A]" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                            <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
-                          </div>
-                          <span className="truncate rounded-md bg-white/85 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#1A4433]">
+                    {/* Live Rendered Website Canvas */}
+                    <div className="bg-[var(--bg)]/60 p-4 sm:p-6">
+                      <motion.div
+                        layout
+                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        className={`mx-auto overflow-hidden rounded-2xl border border-black/10 bg-[#FBF7EE] text-[#1C1F1D] shadow-lg ${
+                          heroViewport === "mobile" ? "max-w-[330px]" : "w-full"
+                        }`}
+                      >
+                        {/* Browser Address Bar */}
+                        <div className="flex items-center justify-between border-b border-black/10 bg-[#F0E4CC]/80 px-4 py-2 text-[11px] text-[#1A4433]">
+                          <span className="font-mono font-semibold truncate">
                             {previewSlug}.banaosite.in
                           </span>
-                          <span className="rounded bg-[#1A4433] px-2 py-0.5 text-[10px] font-bold text-[#F0E4CC]">
-                            LIVE
+                          <Link
+                            href="/site/citycare"
+                            className="shrink-0 font-bold text-[#C42B1B] hover:underline"
+                          >
+                            Open live demo →
+                          </Link>
+                        </div>
+
+                        {/* Mini Site Navbar */}
+                        <div className="flex items-center justify-between border-b border-black/5 px-5 py-3">
+                          <span className="font-display text-sm font-extrabold text-[#1A4433] truncate">
+                            {displayTitle}
+                          </span>
+                          <span className="text-xs font-bold text-[#C42B1B]">
+                            {activePreset.cta}
                           </span>
                         </div>
 
-                        <div className="relative h-56 sm:h-64">
-                          <img
-                            src={activePreset.photo}
-                            alt={activePreset.label}
-                            className="h-full w-full object-cover"
-                          />
+                        {/* Mini Site Hero Photo + Overlay */}
+                        <div className="relative h-56 overflow-hidden sm:h-64">
+                          <AnimatePresence mode="wait">
+                            <motion.img
+                              key={activePreset.photo}
+                              src={activePreset.photo}
+                              alt={activePreset.label}
+                              initial={{ opacity: 0.3, scale: 1.04 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0.3 }}
+                              transition={{ duration: 0.4 }}
+                              className="h-full w-full object-cover"
+                            />
+                          </AnimatePresence>
                           <div className="absolute inset-0 bg-gradient-to-t from-[#10241B] via-[#10241B]/45 to-transparent" />
-                          <div className="absolute inset-x-4 bottom-4 text-[#F0E4CC]">
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-[#F23D2A]">
-                              {activePreset.hours}
+                          <div className="absolute inset-x-5 bottom-5 text-[#F0E4CC]">
+                            <p className="text-[11px] font-medium tracking-wide text-[#F0E4CC]/80">
+                              {activePreset.city} · {activePreset.hours}
                             </p>
                             <h2 className="font-display mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">
-                              {sampleName || activePreset.defaultName}
+                              {displayTitle}
                             </h2>
-                            <p className="mt-1 text-xs text-[#F0E4CC]/85">
-                              {activePreset.city}
-                            </p>
-                            <div className="mt-3 flex flex-wrap gap-2">
-                              <span className="rounded-lg bg-[#F23D2A] px-3 py-1.5 text-xs font-bold text-white">
+                            <div className="mt-3.5 flex items-center gap-4 text-xs font-bold">
+                              <span className="rounded-lg bg-[#F23D2A] px-3.5 py-2 text-white">
                                 {activePreset.cta}
                               </span>
-                              <span className="rounded-lg border border-white/30 bg-black/25 px-3 py-1.5 text-xs font-bold backdrop-blur-xs">
-                                Call Desk
+                              <span className="text-[#F0E4CC] underline underline-offset-4">
+                                Call or Map
                               </span>
                             </div>
                           </div>
                         </div>
 
-                        {/* Service Cards Row */}
-                        <div className="grid grid-cols-2 gap-2.5 bg-white p-3.5 text-xs">
+                        {/* Clean Service & UPI Strip */}
+                        <div
+                          className={`grid divide-y divide-black/10 bg-white text-xs sm:divide-y-0 ${
+                            heroViewport === "mobile"
+                              ? "grid-cols-1"
+                              : "sm:grid-cols-3 sm:divide-x"
+                          }`}
+                        >
                           {activePreset.services.map((svc) => (
                             <div
-                              key={svc}
-                              className="flex items-center gap-1.5 rounded-xl border border-black/10 bg-[#FBF7EE] px-3 py-2 font-bold text-[#1A4433]"
+                              key={svc.name}
+                              className="flex items-center justify-between px-4 py-3.5"
                             >
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#C42B1B]" />
-                              <span className="truncate">{svc}</span>
+                              <span className="font-semibold text-[#1C1F1D]">
+                                {svc.name}
+                              </span>
+                              <span className="font-bold text-[#1A4433]">
+                                {svc.price}
+                              </span>
                             </div>
                           ))}
-                        </div>
-                      </div>
-
-                      {/* Floating Mobile Phone Preview */}
-                      <div className="mt-4 rounded-2xl border-2 border-[#1A4433] bg-[#1A4433] p-3 text-[#F0E4CC] shadow-2xl sm:absolute sm:right-0 sm:bottom-0 sm:mt-0 sm:w-52">
-                        <div className="flex items-center justify-between border-b border-white/15 pb-2 text-[10px] font-bold">
-                          <span className="truncate">
-                            {sampleName || activePreset.defaultName}
-                          </span>
-                          <span className="rounded bg-[#F23D2A] px-1.5 py-0.5 text-[9px] text-white">
-                            360px
-                          </span>
-                        </div>
-                        <div className="mt-2.5 flex items-center gap-2.5">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#1A4433]">
-                            <QrCode className="h-6 w-6" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-[10px] font-bold uppercase tracking-wide text-[#F23D2A]">
-                              UPI QR Ready
-                            </p>
-                            <p className="truncate text-xs font-semibold">
+                          <div className="flex items-center justify-between px-4 py-3.5">
+                            <span className="font-semibold text-[#1C1F1D]">
+                              Pay at desk
+                            </span>
+                            <span className="font-mono text-[11px] font-bold text-[#C42B1B]">
                               {previewSlug}@upi
-                            </p>
-                            <p className="text-[10px] opacity-75">
-                              WhatsApp &amp; Map inside
-                            </p>
+                            </span>
                           </div>
                         </div>
-                      </div>
+                      </motion.div>
                     </div>
                   </div>
                 </HeroZoom>
@@ -401,29 +427,29 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Curved Wave Text Band */}
+        {/* Curved Wave Text Ribbon */}
         <CurvedWaveText />
 
-        {/* Parallax Layers Showcase */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-6">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+        {/* Parallax Editorial Showcase */}
+        <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 md:pt-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
-                Real Shops Online
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                Built for Real Shops
               </p>
               <RisingLines
-                lines={["Warm, trustworthy sites", "for neighbourhood businesses"]}
-                className="section-heading mt-1 text-[var(--primary)]"
+                lines={["Warm, credible websites", "that feel like your business"]}
+                className="section-heading mt-2 text-[var(--primary)]"
               />
             </div>
             <LinkPreview
-              href="/templates"
-              title="Browse Templates"
-              subtitle="Filter by Clinic, Medical Store, Cafe, Portfolio, or Salon"
-              image="/images/medical-hero.jpg"
-              className="text-sm font-bold text-[var(--accent-strong)] underline"
+              href="/site/citycare"
+              title="City Care Dental Clinic"
+              subtitle="Live published BanaoSite website"
+              image="/images/clinic-hero.jpg"
+              className="text-sm font-bold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--accent-strong)]"
             >
-              Explore all templates →
+              Visit a live site →
             </LinkPreview>
           </div>
 
@@ -433,37 +459,37 @@ export default function HomePage() {
                 src: "/images/clinic-hero.jpg",
                 alt: "Neighbourhood dental clinic reception",
                 label: "City Care Clinic",
-                tag: "Clinic",
-                metric: "OPD Slot Confirmed",
+                location: "Indiranagar, Bengaluru",
+                href: "/site/citycare",
               },
               {
                 src: "/images/cafe-hero.jpg",
                 alt: "South Indian filter coffee cafe table",
                 label: "Banyan Filter Cafe",
-                tag: "Cafe",
-                metric: "Table Enquiry · 6 Guests",
+                location: "Koramangala, Bengaluru",
+                href: "/site/banyancafe",
               },
               {
                 src: "/images/salon-hero.jpg",
                 alt: "Boutique salon interior with arched mirrors",
                 label: "Glow & Trim Salon",
-                tag: "Salon",
-                metric: "UPI QR · ₹499 Paid",
+                location: "C-Scheme, Jaipur",
+                href: "/templates",
               },
             ]}
           />
         </section>
 
-        {/* Pour Section 1: How it works */}
+        {/* Pour Section 1: 3-Step Flow */}
         <PourSection color="#1A4433">
           <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#F0E4CC]/75">
-              How it works
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0E4CC]/70">
+              How It Works
             </p>
             <h2 className="section-heading mt-2 text-[#F0E4CC]">
               1. Choose a template · 2. Fill your details · 3. Publish and share
             </h2>
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="mt-12 grid gap-8 border-t border-[#F0E4CC]/20 pt-10 md:grid-cols-3">
               {[
                 {
                   step: "01",
@@ -481,25 +507,26 @@ export default function HomePage() {
                   desc: "Go live on your own subdomain in one click, preview on mobile and desktop, and receive customer enquiries.",
                 },
               ].map((card) => (
-                <div
-                  key={card.step}
-                  className="rounded-2xl border border-[#F0E4CC]/20 bg-white/5 p-6"
-                >
-                  <span className="font-display text-2xl font-extrabold text-[#F23D2A]">
+                <div key={card.step}>
+                  <span className="font-display text-3xl font-extrabold text-[#F23D2A]">
                     {card.step}
                   </span>
-                  <h3 className="font-display mt-2 text-xl font-bold">{card.title}</h3>
-                  <p className="mt-2 text-sm text-[#F0E4CC]/85">{card.desc}</p>
+                  <h3 className="font-display mt-3 text-xl font-bold text-[#F0E4CC]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#F0E4CC]/80">
+                    {card.desc}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </PourSection>
 
-        {/* Scroll Video Reel */}
+        {/* Scroll-Scrubbed Launch Reel */}
         <ScrollVideoReel />
 
-        {/* Sticky Titles + Photo Cards for the 5 Templates */}
+        {/* Sticky Titles + Template Rows */}
         <StickyShowcase
           eyebrow="First 5 Templates"
           titleLines={["Made for your", "kind of business"]}
@@ -507,89 +534,120 @@ export default function HomePage() {
           items={TEMPLATE_SHOWCASE}
         />
 
-        {/* Live Editing Demo */}
-        <section className="border-y border-[var(--border)] bg-[var(--surface)] px-4 py-16 sm:px-6">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
-                Editing
+        {/* Interactive Brand & Theme Studio */}
+        <section className="border-y border-[var(--border)] bg-[var(--surface)] px-4 py-20 sm:px-6">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                Live Customizer
               </p>
               <RisingLines
                 lines={["Change anything.", "See it live."]}
-                className="section-heading mt-1 text-[var(--primary)]"
+                className="section-heading mt-2 text-[var(--primary)]"
               />
-              <p className="mt-3 text-base text-[var(--muted)]">
-                Drag and drop sections on desktop, or edit from your phone with a quick form. Switch colours and fonts across your entire website in one click.
+              <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
+                Switch your whole site&apos;s palette and typography in one click, or rearrange sections safely in draft mode without touching your live site.
               </p>
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setDemoTheme("green")}
-                  className={`rounded-xl border px-4 py-2 text-xs font-bold ${
-                    demoTheme === "green"
-                      ? "border-[#1A4433] bg-[#1A4433] text-white"
-                      : "border-[var(--border)]"
-                  }`}
-                >
-                  Alpine Green
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDemoTheme("red")}
-                  className={`rounded-xl border px-4 py-2 text-xs font-bold ${
-                    demoTheme === "red"
-                      ? "border-[#581C38] bg-[#581C38] text-white"
-                      : "border-[var(--border)]"
-                  }`}
-                >
-                  Salon Plum
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDemoTheme("warm")}
-                  className={`rounded-xl border px-4 py-2 text-xs font-bold ${
-                    demoTheme === "warm"
-                      ? "border-[#1C1F1D] bg-[#F0E4CC] text-[#1C1F1D]"
-                      : "border-[var(--border)]"
-                  }`}
-                >
-                  Panna Cotta Light
-                </button>
+
+              <div className="mt-8 space-y-5 border-t border-[var(--border)] pt-6">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                    Site Palette
+                  </p>
+                  <div className="mt-2.5 flex gap-5 text-sm font-bold">
+                    {[
+                      { id: "green" as const, label: "Alpine Green" },
+                      { id: "plum" as const, label: "Salon Plum" },
+                      { id: "ivory" as const, label: "Warm Ivory" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setDemoTheme(opt.id)}
+                        className={`border-b-2 pb-1 transition ${
+                          demoTheme === opt.id
+                            ? "border-[#C42B1B] text-[var(--primary)]"
+                            : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                    Typography
+                  </p>
+                  <div className="mt-2.5 flex gap-5 text-sm font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setDemoFont("display")}
+                      className={`border-b-2 pb-1 transition ${
+                        demoFont === "display"
+                          ? "border-[#C42B1B] text-[var(--primary)]"
+                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                      }`}
+                    >
+                      Modern Display
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDemoFont("serif")}
+                      className={`border-b-2 pb-1 transition ${
+                        demoFont === "serif"
+                          ? "border-[#C42B1B] text-[var(--primary)]"
+                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                      }`}
+                    >
+                      Editorial Serif
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="md:col-span-6">
+            <div className="md:col-span-7">
               <div
-                style={{ backgroundColor: demoPalette.bg, color: demoPalette.text }}
-                className="overflow-hidden rounded-2xl border border-[var(--border)] shadow-sm transition-colors duration-300"
+                style={{
+                  backgroundColor: demoPalette.bg,
+                  color: demoPalette.text,
+                  fontFamily:
+                    demoFont === "serif"
+                      ? "Georgia, 'Times New Roman', serif"
+                      : undefined,
+                }}
+                className="overflow-hidden rounded-3xl border border-[var(--border)] shadow-lg transition-colors duration-300"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
-                  alt="Business owner editing website on laptop"
-                  className="h-44 w-full object-cover"
+                  src="/images/cafe-hero.jpg"
+                  alt="Local cafe showcase"
+                  className="h-56 w-full object-cover"
                 />
-                <div className="p-7">
-                  <p className="text-xs font-bold uppercase tracking-wider opacity-75">
-                    Live Theme Preview
+                <div className="p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-75">
+                    {activePreset.city}
                   </p>
-                  <h3 className="font-display mt-2 text-3xl font-extrabold">
-                    {sampleName || "Your Local Business"}
+                  <h3 className="mt-2 text-3xl font-extrabold tracking-tight">
+                    {displayTitle}
                   </h3>
-                  <p className="mt-2 text-sm opacity-85">
-                    Every heading, service card, and button updates immediately—without breaking your published site.
+                  <p className="mt-2.5 max-w-lg text-sm leading-relaxed opacity-85">
+                    Every heading, service card, and enquiry button updates across your whole website immediately—with draft and published kept separate.
                   </p>
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    <span
-                      style={{ backgroundColor: demoPalette.btn }}
-                      className="rounded-xl px-4 py-2 text-xs font-bold text-white"
-                    >
-                      Book Appointment
-                    </span>
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
                     <Link
-                      href="/site/citycare"
-                      className="rounded-xl border border-current/30 px-4 py-2 text-xs font-bold"
+                      href="/builder/new"
+                      style={{ backgroundColor: demoPalette.btn }}
+                      className="rounded-xl px-5 py-3 text-xs font-bold text-white transition hover:opacity-90"
                     >
-                      View Live Demo Site
+                      Customize yours free
+                    </Link>
+                    <Link
+                      href="/site/banyancafe"
+                      className="text-xs font-bold underline underline-offset-4"
+                    >
+                      View live Cafe demo →
                     </Link>
                   </div>
                 </div>
@@ -598,46 +656,54 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Local Tools */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
-              Local tools
-            </p>
-            <h2 className="section-heading mt-1 text-[var(--primary)]">
-              WhatsApp, call, map and UPI QR, ready on every site
-            </h2>
+        {/* Architectural 4-Column Local Capabilities Grid */}
+        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
+                Local Tools Built In
+              </p>
+              <RisingLines
+                lines={["WhatsApp, call, map and UPI QR,", "ready on every site"]}
+                className="section-heading mt-2 text-[var(--primary)]"
+              />
+            </div>
+            <div className="hidden text-[var(--primary)] sm:block">
+              <CurvedTextBadge size={108} />
+            </div>
           </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid divide-y divide-[var(--border)] border-y border-[var(--border)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             {[
               {
                 icon: MessageCircle,
-                title: "WhatsApp Button",
-                text: "Pre-filled enquiry chats straight to your phone.",
+                title: "WhatsApp Desk",
+                text: "Pre-filled enquiry chats route straight to your business phone.",
               },
               {
                 icon: Phone,
                 title: "One-Tap Call",
-                text: "Mobile visitors call your desk in a single tap.",
+                text: "Mobile visitors connect with your front desk in a single tap.",
               },
               {
                 icon: MapPin,
-                title: "Google Map Link",
-                text: "Clear directions so neighbourhood customers find you.",
+                title: "Google Maps",
+                text: "Direct store coordinates so neighbourhood customers find you fast.",
               },
               {
                 icon: QrCode,
                 title: "Instant UPI QR",
-                text: "Auto-generated QR from your UPI ID on every contact section.",
+                text: "Auto-generated scannable QR from your UPI ID on every contact block.",
               },
             ].map((item) => (
-              <div key={item.title} className="bs-card p-5">
-                <item.icon className="h-6 w-6 text-[#C42B1B]" />
-                <h3 className="font-display mt-3 text-lg font-bold text-[var(--primary)]">
+              <div key={item.title} className="py-7 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+                <item.icon className="h-5 w-5 text-[#C42B1B]" />
+                <h3 className="font-display mt-4 text-xl font-bold text-[var(--primary)]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-sm text-[var(--muted)]">{item.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+                  {item.text}
+                </p>
               </div>
             ))}
           </div>
@@ -646,25 +712,27 @@ export default function HomePage() {
         {/* Pour Section 2: Final Call */}
         <PourSection color="#1A4433">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-            <Sparkles className="h-7 w-7 text-[#F23D2A]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F0E4CC]/70">
+              Launch Today
+            </p>
             <h2 className="section-heading mt-3 text-[#F0E4CC]">
               Your customers are searching. Let them find you.
             </h2>
-            <p className="mt-3 max-w-xl text-base text-[#F0E4CC]/85">
-              Launch your first site free today. Keep draft and published separate so edits never break your live shop.
+            <p className="mt-4 max-w-xl text-base text-[#F0E4CC]/85">
+              Start free with 1 website on your own subdomain. Upgrade only when you need more sites or your custom domain.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/builder/new"
-                className="rounded-xl bg-[#F23D2A] px-7 py-3.5 text-base font-bold text-white hover:bg-[#d93322]"
+                className="rounded-xl bg-[#F23D2A] px-8 py-4 text-base font-bold text-white transition hover:bg-[#d93322]"
               >
                 Start free
               </Link>
               <Link
                 href="/pricing"
-                className="rounded-xl border border-[#F0E4CC]/30 px-7 py-3.5 text-base font-bold text-[#F0E4CC] hover:bg-white/10"
+                className="rounded-xl border border-[#F0E4CC]/30 px-8 py-4 text-base font-bold text-[#F0E4CC] transition hover:bg-white/10"
               >
-                See plans
+                Compare plans
               </Link>
             </div>
           </div>

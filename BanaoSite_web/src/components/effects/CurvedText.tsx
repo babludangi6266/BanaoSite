@@ -5,7 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 
 export function CurvedTextBadge({
   text = "APNA BUSINESS • APNI WEBSITE • BANAOSITE • ",
-  size = 124,
+  size = 116,
   className = "",
 }: {
   text?: string;
@@ -19,13 +19,13 @@ export function CurvedTextBadge({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 240]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 220]);
 
   return (
     <div
       ref={ref}
       style={{ width: size, height: size }}
-      className={`relative inline-flex items-center justify-center rounded-full bg-[var(--surface)]/95 p-1 shadow-md ring-1 ring-[var(--border)] backdrop-blur-sm select-none ${className}`}
+      className={`relative inline-flex items-center justify-center select-none ${className}`}
     >
       <motion.svg
         viewBox="0 0 140 140"
@@ -41,12 +41,12 @@ export function CurvedTextBadge({
         </defs>
         <text
           fill="currentColor"
-          className="font-display text-[10.5px] font-extrabold uppercase tracking-[0.2em]"
+          className="font-display text-[10px] font-bold uppercase tracking-[0.22em]"
         >
           <textPath href={`#circle-${id}`}>{text}</textPath>
         </text>
       </motion.svg>
-      <span className="font-display absolute flex h-10 w-10 items-center justify-center rounded-full bg-[#C42B1B] text-xs font-extrabold text-white shadow">
+      <span className="font-display absolute text-xs font-extrabold tracking-widest text-[var(--accent-strong)]">
         IN
       </span>
     </div>
@@ -54,7 +54,7 @@ export function CurvedTextBadge({
 }
 
 export function CurvedWaveText({
-  text = "ONE FORM • LIVE IN 5 MINUTES • WHATSAPP READY • UPI QR • GOOGLE MAPS • ",
+  text = "ONE FORM • LIVE IN MINUTES • WHATSAPP READY • UPI QR • GOOGLE MAPS • ",
 }: {
   text?: string;
 }) {
@@ -62,18 +62,18 @@ export function CurvedWaveText({
   const reduce = useReducedMotion();
 
   return (
-    <div className="w-full overflow-hidden border-y border-[#F0E4CC]/15 bg-[#1A4433] py-2.5 text-[#F0E4CC] select-none">
-      <svg viewBox="0 0 1200 100" className="h-16 w-full sm:h-20" aria-hidden="true">
+    <div className="w-full overflow-hidden border-y border-[var(--border)] bg-[var(--surface)] py-2 text-[var(--primary)]/75 select-none">
+      <svg viewBox="0 0 1200 90" className="h-14 w-full sm:h-16" aria-hidden="true">
         <defs>
           <path
             id={`wave-${id}`}
-            d="M -100 54 Q 150 14, 400 54 T 900 54 T 1400 54"
+            d="M -100 48 Q 150 14, 400 48 T 900 48 T 1400 48"
             fill="none"
           />
         </defs>
         <text
           fill="currentColor"
-          className="font-display text-[18px] font-extrabold uppercase tracking-[0.22em]"
+          className="font-display text-[16px] font-bold uppercase tracking-[0.24em]"
         >
           <textPath href={`#wave-${id}`} startOffset="0%">
             {text.repeat(2)}
@@ -82,7 +82,7 @@ export function CurvedWaveText({
                 attributeName="startOffset"
                 from="0%"
                 to="-50%"
-                dur="16s"
+                dur="20s"
                 repeatCount="indefinite"
               />
             )}
