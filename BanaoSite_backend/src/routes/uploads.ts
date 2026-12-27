@@ -3,15 +3,9 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import multer from "multer";
-import { v2 as cloudinary } from "cloudinary";
 import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
-
-const UPLOADS_DIR = path.resolve(process.cwd(), "uploads");
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
-}
 
 const ALLOWED_MIMES = new Set([
   "image/jpeg",
@@ -40,6 +34,46 @@ function hasCloudinary(): boolean {
   );
 }
 
+async function uploadToCloudinary(
+  buffer: Buffer,
+  mimetype: string,
+): Promise<string> {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME!;
+  const apiKey = process.env.CLOUDINARY_API_KEY!;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET!;
+  const timestamp = String(Math.floor(Date.now() / 1000));
+  const folder = "banaosite";
+
+  // Cloudinary signed upload signature: alphabetical params joined by & + api_secret
+  const signaturePayload = `folder=${folder}&format=webp&timestamp=${timestamp}${apiSecret}`;
+  const signature = crypto
+    .createHash("sha1")
+    .update(signaturePayload)
+    .digest("hex");
+
+  const formData = new FormData();
+  const bytes = new Uint8Array(buffer);
+  formData.append("file", new Blob([bytes], { type: mimetype }), "upload.png");
+  formData.append("api_key", apiKey);
+  formData.append("timestamp", timestamp);
+  formData.append("folder", folder);
+  formData.append("format", "webp");
+  formData.append("signature", signature);
+
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`,
+    { method: "POST", body: formData },
+  );
+  const data = (await res.json()) as {
+    secure_url?: string;
+    error?: { message?: string };
+  };
+  if (!res.ok || !data.secure_url) {
+    throw new Error(data.error?.message || "Cloudinary upload failed");
+  }
+  return data.secure_url;
+}
+
 router.post(
   "/",
   requireAuth,
@@ -51,30 +85,16 @@ router.post(
     }
 
     if (hasCloudinary()) {
-      cloudinary.config({
-        cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-        api_key: process.env.CLOUDINARY_API_KEY,
-        api_secret: process.env.CLOUDINARY_API_SECRET,
-      });
-
-      const uploadedUrl = await new Promise<string>((resolve, reject) => {
-        const stream = cloudinary.uploader.upload_stream(
-          { folder: "banaosite", resource_type: "image", format: "webp" },
-          (error, result) => {
-            if (error || !result?.secure_url) {
-              reject(error ?? new Error("Cloudinary upload failed"));
-              return;
-            }
-            resolve(result.secure_url);
-          },
-        );
-        stream.end(req.file!.buffer);
-      });
-
-      res.json({ url: uploadedUrl, storage: "cloudinary" });
+      const url = await uploadToCloudinary(req.file.buffer, req.file.mimetype);
+      res.json({ url, storage: "cloudinary" });
       return;
     }
 
+    // Local Node disk fallback (development only)
+    const uploadsDir = path.resolve(process.cwd(), "uploads");
+    if (!fs.existsSync(uploadsDir)) {
+      fs.mkdirSync(uploadsDir, { recursive: true });
+    }
     const ext =
       req.file.mimetype === "image/png"
         ? "png"
@@ -84,7 +104,7 @@ router.post(
             ? "avif"
             : "jpg";
     const filename = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    fs.writeFileSync(path.join(UPLOADS_DIR, filename), req.file.buffer);
+    fs.writeFileSync(path.join(uploadsDir, filename), req.file.buffer);
 
     const baseUrl = `${req.protocol}://${req.get("host")}`;
     res.json({ url: `${baseUrl}/uploads/${filename}`, storage: "local" });

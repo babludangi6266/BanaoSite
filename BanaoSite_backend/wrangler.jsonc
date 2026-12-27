@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "banaosite-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "NODE_ENV": "production",
+    "ALLOW_DEMO_LOGIN": "true",
+    "FRONTEND_URL": "https://banaosite.babludangi2000.workers.dev"
+  }
+}

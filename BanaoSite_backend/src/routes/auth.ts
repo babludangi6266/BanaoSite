@@ -26,15 +26,16 @@ const GoogleAuthSchema = z.object({
 });
 
 function setAuthCookie(res: import("express").Response, token: string): void {
+  const isProd = process.env.NODE_ENV === "production";
   res.cookie("banaosite_token", token, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
     maxAge: 14 * 24 * 60 * 60 * 1000,
   });
 }
 
-router.post("/request-otp", (req, res) => {
+router.post("/request-otp", async (req, res) => {
   const parsed = RequestOtpSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Please enter a valid email address" });
@@ -42,7 +43,7 @@ router.post("/request-otp", (req, res) => {
   }
 
   const code = String(crypto.randomInt(100000, 999999));
-  store.setOtp(parsed.data.email, code);
+  await store.setOtp(parsed.data.email, code);
 
   const isDev = process.env.NODE_ENV !== "production";
   console.log(`[auth] OTP for ${parsed.data.email}: ${code}`);
@@ -61,7 +62,7 @@ router.post("/verify-otp", async (req, res) => {
     return;
   }
 
-  const valid = store.verifyOtp(parsed.data.email, parsed.data.code);
+  const valid = await store.verifyOtp(parsed.data.email, parsed.data.code);
   if (!valid) {
     res.status(400).json({ error: "Invalid or expired OTP code" });
     return;

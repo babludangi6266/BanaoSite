@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import mongoose from "mongoose";
+import { MongoClient, type Db, type Filter } from "mongodb";
 import type {
   EnquiryRecord,
   OtpChallenge,
@@ -9,6 +9,7 @@ import type {
   ReportRecord,
   SiteRecord,
   SubscriptionRecord,
+  TemplateCategory,
   TemplateRecord,
   UserRecord,
 } from "../types.js";
@@ -22,111 +23,6 @@ interface LocalDbSchema {
   subscriptions: SubscriptionRecord[];
   reports: ReportRecord[];
 }
-
-const DATA_DIR = path.resolve(process.cwd(), "data");
-const DB_FILE = path.join(DATA_DIR, "db.json");
-
-// Mongoose models (used only when MONGODB_URI is configured)
-const UserSchema = new mongoose.Schema<UserRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    plan: { type: String, enum: ["free", "starter", "pro"], default: "free" },
-    createdAt: { type: String, required: true },
-  },
-  { versionKey: false },
-);
-
-const TemplateSchema = new mongoose.Schema<TemplateRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    slug: { type: String, required: true, unique: true },
-    name: { type: String, required: true },
-    category: { type: String, required: true },
-    description: { type: String, required: true },
-    specialSections: { type: [String], default: [] },
-    thumbnail: { type: String, required: true },
-    theme: { type: mongoose.Schema.Types.Mixed, required: true },
-    data: { type: mongoose.Schema.Types.Mixed, required: true },
-    defaultBusinessInfo: { type: mongoose.Schema.Types.Mixed, required: true },
-  },
-  { versionKey: false },
-);
-
-const SiteSchema = new mongoose.Schema<SiteRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    ownerId: { type: String, required: true, index: true },
-    templateId: { type: String, required: true },
-    subdomain: { type: String, required: true, unique: true },
-    businessInfo: { type: mongoose.Schema.Types.Mixed, required: true },
-    draft: { type: mongoose.Schema.Types.Mixed, required: true },
-    published: { type: mongoose.Schema.Types.Mixed, default: null },
-    theme: { type: mongoose.Schema.Types.Mixed, required: true },
-    publishedAt: { type: String, default: null },
-    createdAt: { type: String, required: true },
-    updatedAt: { type: String, required: true },
-  },
-  { versionKey: false },
-);
-
-const EnquirySchema = new mongoose.Schema<EnquiryRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    siteId: { type: String, required: true, index: true },
-    subdomain: { type: String, required: true },
-    name: { type: String, required: true },
-    phone: { type: String, required: true },
-    message: { type: String, required: true },
-    date: { type: String, required: true },
-  },
-  { versionKey: false },
-);
-
-const SubscriptionSchema = new mongoose.Schema<SubscriptionRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    userId: { type: String, required: true, index: true },
-    plan: { type: String, enum: ["free", "starter", "pro"], required: true },
-    billingCycle: { type: String, enum: ["monthly", "yearly"], required: true },
-    razorpayId: { type: String, required: true },
-    status: { type: String, enum: ["active", "cancelled"], default: "active" },
-    expiry: { type: String, required: true },
-    createdAt: { type: String, required: true },
-  },
-  { versionKey: false },
-);
-
-const ReportSchema = new mongoose.Schema<ReportRecord>(
-  {
-    id: { type: String, required: true, unique: true },
-    subdomain: { type: String, required: true },
-    reason: { type: String, required: true },
-    details: { type: String, default: "" },
-    createdAt: { type: String, required: true },
-  },
-  { versionKey: false },
-);
-
-const UserModel =
-  (mongoose.models.User as mongoose.Model<UserRecord>) ||
-  mongoose.model<UserRecord>("User", UserSchema);
-const TemplateModel =
-  (mongoose.models.Template as mongoose.Model<TemplateRecord>) ||
-  mongoose.model<TemplateRecord>("Template", TemplateSchema);
-const SiteModel =
-  (mongoose.models.Site as mongoose.Model<SiteRecord>) ||
-  mongoose.model<SiteRecord>("Site", SiteSchema);
-const EnquiryModel =
-  (mongoose.models.Enquiry as mongoose.Model<EnquiryRecord>) ||
-  mongoose.model<EnquiryRecord>("Enquiry", EnquirySchema);
-const SubscriptionModel =
-  (mongoose.models.Subscription as mongoose.Model<SubscriptionRecord>) ||
-  mongoose.model<SubscriptionRecord>("Subscription", SubscriptionSchema);
-const ReportModel =
-  (mongoose.models.Report as mongoose.Model<ReportRecord>) ||
-  mongoose.model<ReportRecord>("Report", ReportSchema);
 
 function buildInitialSeed(): LocalDbSchema {
   const now = new Date().toISOString();
@@ -216,23 +112,67 @@ function buildInitialSeed(): LocalDbSchema {
 }
 
 class Store {
-  private useMongo = false;
+  private client: MongoClient | null = null;
+  private db: Db | null = null;
+  private seededMongo = false;
+  private initPromise: Promise<"mongodb" | "local"> | null = null;
   private otpMap = new Map<string, OtpChallenge>();
+
+  private getLocalPaths() {
+    const dataDir = path.resolve(process.cwd(), "data");
+    return {
+      dataDir,
+      dbFile: path.join(dataDir, "db.json"),
+    };
+  }
+
+  async ensureInitialized(): Promise<"mongodb" | "local"> {
+    if (this.db) return "mongodb";
+    if (!this.initPromise) {
+      this.initPromise = this.init().catch((err) => {
+        this.initPromise = null;
+        throw err;
+      });
+    }
+    return this.initPromise;
+  }
 
   async init(): Promise<"mongodb" | "local"> {
     const mongoUri = process.env.MONGODB_URI?.trim();
+    const isWorker = process.env.CLOUDFLARE_WORKER === "true";
+
     if (mongoUri) {
       try {
-        await mongoose.connect(mongoUri);
-        this.useMongo = true;
-        await this.ensureMongoSeed();
+        if (!this.client) {
+          this.client = new MongoClient(mongoUri, {
+            serverSelectionTimeoutMS: 8000,
+            maxPoolSize: isWorker ? 3 : 10,
+          });
+          await this.client.connect();
+        }
+        this.db = this.client.db();
+        if (!this.seededMongo) {
+          await this.ensureMongoSeed(this.db);
+          this.seededMongo = true;
+        }
         return "mongodb";
       } catch (err) {
+        this.client = null;
+        this.db = null;
+        if (isWorker) {
+          throw new Error(
+            `MongoDB connection failed on Worker: ${(err as Error).message}`,
+          );
+        }
         console.warn(
           "[store] Failed to connect to MONGODB_URI, falling back to local JSON store:",
           (err as Error).message,
         );
       }
+    } else if (isWorker) {
+      throw new Error(
+        "MONGODB_URI secret is required when running on Cloudflare Workers",
+      );
     }
 
     this.ensureLocalFile();
@@ -240,75 +180,103 @@ class Store {
   }
 
   getMode(): "mongodb" | "local" {
-    return this.useMongo ? "mongodb" : "local";
+    return this.db ? "mongodb" : "local";
   }
 
   private ensureLocalFile(): void {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+    const { dataDir, dbFile } = this.getLocalPaths();
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
     }
-    if (!fs.existsSync(DB_FILE)) {
+    if (!fs.existsSync(dbFile)) {
       const seed = buildInitialSeed();
-      fs.writeFileSync(DB_FILE, JSON.stringify(seed, null, 2), "utf-8");
+      fs.writeFileSync(dbFile, JSON.stringify(seed, null, 2), "utf-8");
     }
   }
 
   private readLocal(): LocalDbSchema {
     this.ensureLocalFile();
-    const raw = fs.readFileSync(DB_FILE, "utf-8");
+    const { dbFile } = this.getLocalPaths();
+    const raw = fs.readFileSync(dbFile, "utf-8");
     return JSON.parse(raw) as LocalDbSchema;
   }
 
   private writeLocal(data: LocalDbSchema): void {
     this.ensureLocalFile();
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), "utf-8");
+    const { dbFile } = this.getLocalPaths();
+    fs.writeFileSync(dbFile, JSON.stringify(data, null, 2), "utf-8");
   }
 
-  private async ensureMongoSeed(): Promise<void> {
-    const count = await TemplateModel.countDocuments();
+  private async ensureMongoSeed(db: Db): Promise<void> {
+    const count = await db.collection("templates").countDocuments();
     if (count === 0) {
       const seed = buildInitialSeed();
-      await TemplateModel.insertMany(seed.templates);
-      await UserModel.insertMany(seed.users);
-      await SiteModel.insertMany(seed.sites);
-      await EnquiryModel.insertMany(seed.enquiries);
-      await SubscriptionModel.insertMany(seed.subscriptions);
+      await db.collection("templates").insertMany(seed.templates);
+      await db.collection("users").insertMany(seed.users);
+      await db.collection("sites").insertMany(seed.sites);
+      await db.collection("enquiries").insertMany(seed.enquiries);
+      await db.collection("subscriptions").insertMany(seed.subscriptions);
     }
   }
 
-  // OTP challenges (in-memory with 10 min TTL)
-  setOtp(email: string, code: string): void {
-    this.otpMap.set(email.toLowerCase(), {
-      email: email.toLowerCase(),
-      code,
-      expiresAt: Date.now() + 10 * 60 * 1000,
-    });
+  // OTP challenges (MongoDB when connected, in-memory fallback locally)
+  async setOtp(email: string, code: string): Promise<void> {
+    const normalized = email.toLowerCase();
+    const expiresAt = Date.now() + 10 * 60 * 1000;
+    if (this.db) {
+      await this.db
+        .collection<OtpChallenge>("otpchallenges")
+        .updateOne(
+          { email: normalized },
+          { $set: { email: normalized, code, expiresAt } },
+          { upsert: true },
+        );
+      return;
+    }
+    this.otpMap.set(normalized, { email: normalized, code, expiresAt });
   }
 
-  verifyOtp(email: string, code: string): boolean {
-    const challenge = this.otpMap.get(email.toLowerCase());
+  async verifyOtp(email: string, code: string): Promise<boolean> {
+    const normalized = email.toLowerCase();
+    if (this.db) {
+      const col = this.db.collection<OtpChallenge>("otpchallenges");
+      const challenge = await col.findOne({ email: normalized });
+      if (!challenge) return false;
+      if (Date.now() > challenge.expiresAt) {
+        await col.deleteOne({ email: normalized });
+        return false;
+      }
+      if (challenge.code !== code) return false;
+      await col.deleteOne({ email: normalized });
+      return true;
+    }
+    const challenge = this.otpMap.get(normalized);
     if (!challenge) return false;
     if (Date.now() > challenge.expiresAt) {
-      this.otpMap.delete(email.toLowerCase());
+      this.otpMap.delete(normalized);
       return false;
     }
     if (challenge.code !== code) return false;
-    this.otpMap.delete(email.toLowerCase());
+    this.otpMap.delete(normalized);
     return true;
   }
 
   // Users
   async findUserById(id: string): Promise<UserRecord | null> {
-    if (this.useMongo) {
-      return UserModel.findOne({ id }).lean<UserRecord>().exec();
+    if (this.db) {
+      return this.db
+        .collection<UserRecord>("users")
+        .findOne({ id }, { projection: { _id: 0 } });
     }
     return this.readLocal().users.find((u) => u.id === id) ?? null;
   }
 
   async findUserByEmail(email: string): Promise<UserRecord | null> {
     const normalized = email.toLowerCase();
-    if (this.useMongo) {
-      return UserModel.findOne({ email: normalized }).lean<UserRecord>().exec();
+    if (this.db) {
+      return this.db
+        .collection<UserRecord>("users")
+        .findOne({ email: normalized }, { projection: { _id: 0 } });
     }
     return this.readLocal().users.find((u) => u.email.toLowerCase() === normalized) ?? null;
   }
@@ -325,8 +293,8 @@ class Store {
       plan: "free",
       createdAt: new Date().toISOString(),
     };
-    if (this.useMongo) {
-      await UserModel.create(user);
+    if (this.db) {
+      await this.db.collection<UserRecord>("users").insertOne({ ...user });
       return user;
     }
     const db = this.readLocal();
@@ -336,10 +304,14 @@ class Store {
   }
 
   async updateUserPlan(userId: string, plan: PlanTier): Promise<UserRecord | null> {
-    if (this.useMongo) {
-      return UserModel.findOneAndUpdate({ id: userId }, { plan }, { new: true })
-        .lean<UserRecord>()
-        .exec();
+    if (this.db) {
+      return this.db
+        .collection<UserRecord>("users")
+        .findOneAndUpdate(
+          { id: userId },
+          { $set: { plan } },
+          { returnDocument: "after", projection: { _id: 0 } },
+        );
     }
     const db = this.readLocal();
     const user = db.users.find((u) => u.id === userId);
@@ -351,9 +323,15 @@ class Store {
 
   // Templates
   async listTemplates(category?: string): Promise<TemplateRecord[]> {
-    if (this.useMongo) {
-      const filter = category && category !== "all" ? { category } : {};
-      return TemplateModel.find(filter).lean<TemplateRecord[]>().exec();
+    if (this.db) {
+      const filter: Filter<TemplateRecord> =
+        category && category !== "all"
+          ? { category: category as TemplateCategory }
+          : {};
+      return this.db
+        .collection<TemplateRecord>("templates")
+        .find(filter, { projection: { _id: 0 } })
+        .toArray();
     }
     const all = this.readLocal().templates;
     if (!category || category === "all") return all;
@@ -361,12 +339,13 @@ class Store {
   }
 
   async getTemplate(idOrSlug: string): Promise<TemplateRecord | null> {
-    if (this.useMongo) {
-      return TemplateModel.findOne({
-        $or: [{ id: idOrSlug }, { slug: idOrSlug }],
-      })
-        .lean<TemplateRecord>()
-        .exec();
+    if (this.db) {
+      return this.db
+        .collection<TemplateRecord>("templates")
+        .findOne(
+          { $or: [{ id: idOrSlug }, { slug: idOrSlug as TemplateCategory }] },
+          { projection: { _id: 0 } },
+        );
     }
     return (
       this.readLocal().templates.find(
@@ -377,8 +356,12 @@ class Store {
 
   // Sites
   async listSitesByOwner(ownerId: string): Promise<SiteRecord[]> {
-    if (this.useMongo) {
-      return SiteModel.find({ ownerId }).sort({ updatedAt: -1 }).lean<SiteRecord[]>().exec();
+    if (this.db) {
+      return this.db
+        .collection<SiteRecord>("sites")
+        .find({ ownerId }, { projection: { _id: 0 } })
+        .sort({ updatedAt: -1 })
+        .toArray();
     }
     return this.readLocal()
       .sites.filter((s) => s.ownerId === ownerId)
@@ -386,23 +369,27 @@ class Store {
   }
 
   async getSiteById(id: string): Promise<SiteRecord | null> {
-    if (this.useMongo) {
-      return SiteModel.findOne({ id }).lean<SiteRecord>().exec();
+    if (this.db) {
+      return this.db
+        .collection<SiteRecord>("sites")
+        .findOne({ id }, { projection: { _id: 0 } });
     }
     return this.readLocal().sites.find((s) => s.id === id) ?? null;
   }
 
   async getSiteBySubdomain(subdomain: string): Promise<SiteRecord | null> {
     const normalized = subdomain.toLowerCase();
-    if (this.useMongo) {
-      return SiteModel.findOne({ subdomain: normalized }).lean<SiteRecord>().exec();
+    if (this.db) {
+      return this.db
+        .collection<SiteRecord>("sites")
+        .findOne({ subdomain: normalized }, { projection: { _id: 0 } });
     }
     return this.readLocal().sites.find((s) => s.subdomain === normalized) ?? null;
   }
 
   async createSite(site: SiteRecord): Promise<SiteRecord> {
-    if (this.useMongo) {
-      await SiteModel.create(site);
+    if (this.db) {
+      await this.db.collection<SiteRecord>("sites").insertOne({ ...site });
       return site;
     }
     const db = this.readLocal();
@@ -412,14 +399,14 @@ class Store {
   }
 
   async updateSite(id: string, patch: Partial<SiteRecord>): Promise<SiteRecord | null> {
-    if (this.useMongo) {
-      return SiteModel.findOneAndUpdate(
-        { id },
-        { ...patch, updatedAt: new Date().toISOString() },
-        { new: true },
-      )
-        .lean<SiteRecord>()
-        .exec();
+    if (this.db) {
+      return this.db
+        .collection<SiteRecord>("sites")
+        .findOneAndUpdate(
+          { id },
+          { $set: { ...patch, updatedAt: new Date().toISOString() } },
+          { returnDocument: "after", projection: { _id: 0 } },
+        );
     }
     const db = this.readLocal();
     const idx = db.sites.findIndex((s) => s.id === id);
@@ -434,8 +421,8 @@ class Store {
   }
 
   async deleteSite(id: string): Promise<boolean> {
-    if (this.useMongo) {
-      const res = await SiteModel.deleteOne({ id }).exec();
+    if (this.db) {
+      const res = await this.db.collection<SiteRecord>("sites").deleteOne({ id });
       return res.deletedCount > 0;
     }
     const db = this.readLocal();
@@ -448,8 +435,8 @@ class Store {
 
   // Enquiries
   async createEnquiry(enquiry: EnquiryRecord): Promise<EnquiryRecord> {
-    if (this.useMongo) {
-      await EnquiryModel.create(enquiry);
+    if (this.db) {
+      await this.db.collection<EnquiryRecord>("enquiries").insertOne({ ...enquiry });
       return enquiry;
     }
     const db = this.readLocal();
@@ -461,19 +448,22 @@ class Store {
   async listEnquiriesForOwner(ownerId: string): Promise<EnquiryRecord[]> {
     const sites = await this.listSitesByOwner(ownerId);
     const siteIds = new Set(sites.map((s) => s.id));
-    if (this.useMongo) {
-      return EnquiryModel.find({ siteId: { $in: Array.from(siteIds) } })
+    if (this.db) {
+      return this.db
+        .collection<EnquiryRecord>("enquiries")
+        .find({ siteId: { $in: Array.from(siteIds) } }, { projection: { _id: 0 } })
         .sort({ date: -1 })
-        .lean<EnquiryRecord[]>()
-        .exec();
+        .toArray();
     }
     return this.readLocal().enquiries.filter((e) => siteIds.has(e.siteId));
   }
 
   // Subscriptions
   async createSubscription(sub: SubscriptionRecord): Promise<SubscriptionRecord> {
-    if (this.useMongo) {
-      await SubscriptionModel.create(sub);
+    if (this.db) {
+      await this.db
+        .collection<SubscriptionRecord>("subscriptions")
+        .insertOne({ ...sub });
       return sub;
     }
     const db = this.readLocal();
@@ -483,11 +473,13 @@ class Store {
   }
 
   async getLatestSubscription(userId: string): Promise<SubscriptionRecord | null> {
-    if (this.useMongo) {
-      return SubscriptionModel.findOne({ userId })
-        .sort({ createdAt: -1 })
-        .lean<SubscriptionRecord>()
-        .exec();
+    if (this.db) {
+      return this.db
+        .collection<SubscriptionRecord>("subscriptions")
+        .findOne(
+          { userId },
+          { sort: { createdAt: -1 }, projection: { _id: 0 } },
+        );
     }
     return (
       this.readLocal().subscriptions.find((s) => s.userId === userId) ?? null
@@ -496,8 +488,8 @@ class Store {
 
   // Reports
   async createReport(report: ReportRecord): Promise<ReportRecord> {
-    if (this.useMongo) {
-      await ReportModel.create(report);
+    if (this.db) {
+      await this.db.collection<ReportRecord>("reports").insertOne({ ...report });
       return report;
     }
     const db = this.readLocal();

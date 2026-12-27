@@ -5,11 +5,13 @@ node_modules/
 dist/
 .next/
 out/
+.wrangler/
 
 # Environment & secrets
 .env
 .env.local
 .env.*.local
+.dev.vars
 
 # Local runtime data & uploads
 BanaoSite_backend/data/

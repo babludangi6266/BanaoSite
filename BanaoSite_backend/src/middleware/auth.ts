@@ -7,11 +7,14 @@ export interface AuthenticatedRequest extends Request {
   user?: UserRecord;
 }
 
-const JWT_SECRET =
-  process.env.JWT_SECRET || "banaosite-local-dev-secret-change-in-production";
+function getJwtSecret(): string {
+  return (
+    process.env.JWT_SECRET || "banaosite-local-dev-secret-change-in-production"
+  );
+}
 
 export function signAuthToken(userId: string): string {
-  return jwt.sign({ sub: userId }, JWT_SECRET, { expiresIn: "14d" });
+  return jwt.sign({ sub: userId }, getJwtSecret(), { expiresIn: "14d" });
 }
 
 export function extractToken(req: Request): string | null {
@@ -38,7 +41,7 @@ export async function requireAuth(
   }
 
   try {
-    const payload = jwt.verify(token, JWT_SECRET) as { sub?: string };
+    const payload = jwt.verify(token, getJwtSecret()) as { sub?: string };
     if (!payload.sub) {
       res.status(401).json({ error: "Invalid token" });
       return;

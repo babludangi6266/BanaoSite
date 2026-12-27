@@ -1,6 +1,5 @@
-import { Router } from "express";
+import { Router, type NextFunction, type Request, type Response } from "express";
 import crypto from "node:crypto";
-import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { store } from "../db/store.js";
 import {
@@ -11,13 +10,35 @@ import { sanitizeText } from "../utils/sanitize.js";
 
 const router = Router();
 
-const publicEnquiryLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 15,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: "Too many enquiries sent. Please wait a few minutes." },
-});
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function publicEnquiryLimiter(req: Request, res: Response, next: NextFunction): void {
+  const key =
+    (req.headers["cf-connecting-ip"] as string) ||
+    req.ip ||
+    req.socket?.remoteAddress ||
+    "unknown";
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const max = 15;
+
+  const entry = rateBuckets.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateBuckets.set(key, { count: 1, resetAt: now + windowMs });
+    next();
+    return;
+  }
+
+  if (entry.count >= max) {
+    res.status(429).json({
+      error: "Too many enquiries sent. Please wait a few minutes.",
+    });
+    return;
+  }
+
+  entry.count += 1;
+  next();
+}
 
 const CreateEnquirySchema = z.object({
   subdomain: z.string().min(2).max(40),
