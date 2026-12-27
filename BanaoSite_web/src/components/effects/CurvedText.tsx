@@ -19,13 +19,13 @@ export function CurvedTextBadge({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 180]);
+  const rotate = useTransform(scrollYProgress, [0, 1], [0, 240]);
 
   return (
     <div
       ref={ref}
       style={{ width: size, height: size }}
-      className={`relative inline-flex items-center justify-center select-none ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-full bg-[var(--surface)]/95 p-1 shadow-md ring-1 ring-[var(--border)] backdrop-blur-sm select-none ${className}`}
     >
       <motion.svg
         viewBox="0 0 140 140"
@@ -46,7 +46,7 @@ export function CurvedTextBadge({
           <textPath href={`#circle-${id}`}>{text}</textPath>
         </text>
       </motion.svg>
-      <span className="font-display absolute flex h-9 w-9 items-center justify-center rounded-full bg-[#C42B1B] text-xs font-extrabold text-white shadow-sm">
+      <span className="font-display absolute flex h-10 w-10 items-center justify-center rounded-full bg-[#C42B1B] text-xs font-extrabold text-white shadow">
         IN
       </span>
     </div>
@@ -54,7 +54,7 @@ export function CurvedTextBadge({
 }
 
 export function CurvedWaveText({
-  text = "ONE FORM • LIVE IN MINUTES • WHATSAPP READY • UPI QR • GOOGLE MAPS • ",
+  text = "ONE FORM • LIVE IN 5 MINUTES • WHATSAPP READY • UPI QR • GOOGLE MAPS • ",
 }: {
   text?: string;
 }) {
@@ -62,18 +62,18 @@ export function CurvedWaveText({
   const reduce = useReducedMotion();
 
   return (
-    <div className="w-full overflow-hidden py-3 text-[var(--primary)]/80 select-none">
-      <svg viewBox="0 0 1200 110" className="h-20 w-full" aria-hidden="true">
+    <div className="w-full overflow-hidden border-y border-[#F0E4CC]/15 bg-[#1A4433] py-2.5 text-[#F0E4CC] select-none">
+      <svg viewBox="0 0 1200 100" className="h-16 w-full sm:h-20" aria-hidden="true">
         <defs>
           <path
             id={`wave-${id}`}
-            d="M -100 58 Q 150 12, 400 58 T 900 58 T 1400 58"
+            d="M -100 54 Q 150 14, 400 54 T 900 54 T 1400 54"
             fill="none"
           />
         </defs>
         <text
           fill="currentColor"
-          className="font-display text-[18px] font-bold uppercase tracking-[0.22em]"
+          className="font-display text-[18px] font-extrabold uppercase tracking-[0.22em]"
         >
           <textPath href={`#wave-${id}`} startOffset="0%">
             {text.repeat(2)}
@@ -82,7 +82,7 @@ export function CurvedWaveText({
                 attributeName="startOffset"
                 from="0%"
                 to="-50%"
-                dur="18s"
+                dur="16s"
                 repeatCount="indefinite"
               />
             )}

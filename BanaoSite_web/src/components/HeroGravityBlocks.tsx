@@ -6,27 +6,27 @@ import { useReducedMotion } from "motion/react";
 const LABELS = [
   "WhatsApp",
   "UPI QR",
-  "Map",
+  "Google Map",
   "Timings",
   "Menu",
-  "Call",
-  "Hindi",
+  "One-Tap Call",
+  "Hindi Ready",
 ];
 
 export function HeroGravityBlocks() {
   const canvasRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
+  const [desktopPhysics, setDesktopPhysics] = useState(false);
 
   useEffect(() => {
     if (reduce) return;
     if (typeof window === "undefined") return;
     if (window.innerWidth < 1024) return; // Switched off on small phones/tablets per plan
-    setEnabled(true);
+    setDesktopPhysics(true);
   }, [reduce]);
 
   useEffect(() => {
-    if (!enabled || !canvasRef.current) return;
+    if (!desktopPhysics || !canvasRef.current) return;
 
     let cleanup: (() => void) | undefined;
 
@@ -35,8 +35,8 @@ export function HeroGravityBlocks() {
       const container = canvasRef.current;
       if (!container) return;
 
-      const width = container.clientWidth || 440;
-      const height = 160;
+      const width = container.clientWidth || 520;
+      const height = 148;
 
       const engine = Matter.Engine.create();
       const render = Matter.Render.create({
@@ -63,23 +63,29 @@ export function HeroGravityBlocks() {
         render: { visible: false },
       });
 
-      const colors = ["#1A4433", "#F23D2A", "#C42B1B", "#265E47"];
-      const blocks = LABELS.map((label, idx) =>
-        Matter.Bodies.rectangle(
+      const styles = [
+        { fill: "#F0E4CC", text: "#1A4433" },
+        { fill: "#F23D2A", text: "#FFFFFF" },
+        { fill: "#FBF7EE", text: "#1A4433" },
+        { fill: "#C42B1B", text: "#FFFFFF" },
+      ];
+
+      const blocks = LABELS.map((label, idx) => {
+        const palette = styles[idx % styles.length];
+        const blockW = Math.max(76, label.length * 8.5 + 22);
+        return Matter.Bodies.rectangle(
           55 + idx * ((width - 110) / LABELS.length),
-          -20 - idx * 25,
-          68,
-          30,
+          -20 - idx * 24,
+          blockW,
+          32,
           {
-            restitution: 0.45,
-            chamfer: { radius: 8 },
+            restitution: 0.48,
+            chamfer: { radius: 10 },
             label,
-            render: {
-              fillStyle: colors[idx % colors.length],
-            },
+            render: { fillStyle: palette.fill },
           },
-        ),
-      );
+        );
+      });
 
       const mouse = Matter.Mouse.create(render.canvas);
       const mouseConstraint = Matter.MouseConstraint.create(engine, {
@@ -95,20 +101,20 @@ export function HeroGravityBlocks() {
         mouseConstraint,
       ]);
 
-      // Draw crisp labels inside each falling block
       Matter.Events.on(render, "afterRender", () => {
         const ctx = render.context;
-        ctx.font = "600 12px Inter, sans-serif";
+        ctx.font = "700 12px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "#FBF7EE";
-        for (const body of blocks) {
+        blocks.forEach((body, idx) => {
+          const palette = styles[idx % styles.length];
+          ctx.fillStyle = palette.text;
           ctx.save();
           ctx.translate(body.position.x, body.position.y);
           ctx.rotate(body.angle);
           ctx.fillText(body.label, 0, 0);
           ctx.restore();
-        }
+        });
       });
 
       const runner = Matter.Runner.create();
@@ -125,19 +131,36 @@ export function HeroGravityBlocks() {
     })();
 
     return () => cleanup?.();
-  }, [enabled]);
-
-  if (!enabled) return null;
+  }, [desktopPhysics]);
 
   return (
-    <div className="mt-4 hidden lg:block">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-        Drag &amp; toss the building blocks
-      </p>
-      <div
-        ref={canvasRef}
-        className="h-[160px] w-full overflow-hidden rounded-[14px] border border-[var(--border)] bg-[var(--surface)]/70"
-      />
+    <div className="mt-6">
+      <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+        <span>Included blocks — drag &amp; toss on desktop</span>
+        <span className="text-[var(--accent-strong)]">12 Puck Blocks</span>
+      </div>
+
+      {desktopPhysics ? (
+        <div
+          ref={canvasRef}
+          className="mt-2 hidden h-[148px] w-full cursor-grab overflow-hidden rounded-2xl border border-[#1A4433]/20 bg-[#1A4433] shadow-inner active:cursor-grabbing lg:block"
+        />
+      ) : (
+        <div className="mt-2 flex flex-wrap gap-2 rounded-2xl border border-[#1A4433]/20 bg-[#1A4433] p-3.5 lg:hidden">
+          {LABELS.map((label, idx) => (
+            <span
+              key={label}
+              className={`rounded-lg px-3 py-1 text-xs font-bold ${
+                idx % 2 === 0
+                  ? "bg-[#F0E4CC] text-[#1A4433]"
+                  : "bg-[#F23D2A] text-white"
+              }`}
+            >
+              {label}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
