@@ -12,153 +12,27 @@ import {
 } from "lucide-react";
 import { EnquiryFormClient } from "@/components/EnquiryFormClient";
 import { UpiQrCard } from "@/components/UpiQrCard";
-import { api } from "@/lib/api";
-import { useState } from "react";
+import {
+  AnimatedSection,
+  HiddenPlaceholder,
+  ImageField,
+  commonSectionFields,
+  getSectionStyle,
+  type ScrollAnimPreset,
+  type SectionPadding,
+} from "./fields";
+import { ScrollReelBlock, type ScrollReelFrame } from "./blocks/ScrollReelBlock";
+import {
+  FaqAccordionView,
+  MenuCatalogueView,
+  ParallaxGalleryView,
+  type CatalogueItem,
+} from "./blocks/InteractiveBlocks";
 
 export interface PuckSiteContext {
   subdomain?: string;
   showBadge?: boolean;
   onReportClick?: () => void;
-}
-
-function ColorField({
-  value,
-  onChange,
-  label,
-}: {
-  value: string;
-  onChange: (val: string) => void;
-  label?: string;
-}) {
-  const hexValue = /^#[0-9a-fA-F]{6}$/.test(value || "") ? value : "#1A4433";
-  return (
-    <div className="space-y-1.5">
-      {label && <div className="text-xs font-medium text-slate-600">{label}</div>}
-      <div className="flex items-center gap-2">
-        <input
-          type="color"
-          value={hexValue}
-          onChange={(e) => onChange(e.target.value)}
-          className="h-9 w-11 cursor-pointer rounded border border-slate-300 bg-white p-0.5"
-        />
-        <input
-          type="text"
-          value={value || ""}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder="#1A4433 or linear-gradient(...)"
-          className="w-full rounded border border-slate-300 px-2.5 py-1.5 text-xs"
-        />
-      </div>
-    </div>
-  );
-}
-
-function ImageField({
-  value,
-  onChange,
-}: {
-  value: string;
-  onChange: (val: string) => void;
-}) {
-  const [uploading, setUploading] = useState(false);
-
-  async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    try {
-      const res = await api.uploadImage(file);
-      onChange(res.url);
-    } catch {
-      // ignore upload error if unauthenticated in preview
-    } finally {
-      setUploading(false);
-    }
-  }
-
-  return (
-    <div className="space-y-1.5">
-      <input
-        type="text"
-        value={value || ""}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder="https://... or upload below"
-        className="w-full rounded border border-slate-300 px-2.5 py-1.5 text-xs"
-      />
-      <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
-        <input
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/avif"
-          onChange={handleFile}
-          className="hidden"
-        />
-        {uploading ? "Uploading..." : "Upload photo"}
-      </label>
-    </div>
-  );
-}
-
-function getSectionStyle(background?: string, backgroundImage?: string): React.CSSProperties {
-  const style: React.CSSProperties = {};
-  if (background) {
-    if (background.includes("gradient")) {
-      style.backgroundImage = background;
-    } else {
-      style.backgroundColor = background;
-    }
-  }
-  if (backgroundImage) {
-    style.backgroundImage = background
-      ? `linear-gradient(rgba(16,36,27,0.68), rgba(16,36,27,0.68)), url(${backgroundImage})`
-      : `url(${backgroundImage})`;
-    style.backgroundSize = "cover";
-    style.backgroundPosition = "center";
-  }
-  return style;
-}
-
-function isDarkBg(bg?: string): boolean {
-  if (!bg) return false;
-  const hex = bg.replace("#", "").trim();
-  if (!/^[0-9a-fA-F]{6}$/.test(hex)) return false;
-  const r = parseInt(hex.slice(0, 2), 16);
-  const g = parseInt(hex.slice(2, 4), 16);
-  const b = parseInt(hex.slice(4, 6), 16);
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance < 0.5;
-}
-
-const commonSectionFields = {
-  background: {
-    type: "custom" as const,
-    label: "Background colour / gradient",
-    render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
-      <ColorField value={value} onChange={onChange} />
-    ),
-  },
-  backgroundImage: {
-    type: "custom" as const,
-    label: "Background image (optional)",
-    render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
-      <ImageField value={value} onChange={onChange} />
-    ),
-  },
-  hidden: {
-    type: "radio" as const,
-    label: "Visibility",
-    options: [
-      { label: "Visible", value: false },
-      { label: "Hidden", value: true },
-    ],
-  },
-};
-
-function HiddenPlaceholder({ name }: { name: string }) {
-  return (
-    <div className="border-y border-dashed border-amber-500/60 bg-amber-50 px-4 py-3 text-center text-xs font-semibold text-amber-900">
-      {name} section is hidden (will not show on published site)
-    </div>
-  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -169,8 +43,23 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
         label: "Navbar",
         fields: {
           brandName: { type: "text", label: "Business name" },
+          logoUrl: {
+            type: "custom",
+            label: "Logo image (optional)",
+            render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
+              <ImageField value={value} onChange={onChange} />
+            ),
+          },
           ctaText: { type: "text", label: "Button text" },
           ctaHref: { type: "text", label: "Button link" },
+          sticky: {
+            type: "radio",
+            label: "Sticky header",
+            options: [
+              { label: "Sticky", value: true },
+              { label: "Static", value: false },
+            ],
+          },
           links: {
             type: "array",
             label: "Navigation links",
@@ -183,53 +72,76 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
         },
         defaultProps: {
           brandName: "Your Business",
+          logoUrl: "",
           ctaText: "Contact Us",
           ctaHref: "#contact",
+          sticky: true,
           links: [
             { label: "Services", href: "#services" },
             { label: "Timings", href: "#timings" },
             { label: "Contact", href: "#contact" },
           ],
           background: "#FFFFFF",
+          textColor: "",
           backgroundImage: "",
           hidden: false,
         },
         render: ({
           brandName = "Your Business",
+          logoUrl,
           ctaText = "Contact Us",
           ctaHref = "#contact",
+          sticky = true,
           links = [],
           background,
+          textColor,
           hidden,
           puck,
         }: {
           brandName?: string;
+          logoUrl?: string;
           ctaText?: string;
           ctaHref?: string;
+          sticky?: boolean;
           links?: Array<{ label: string; href: string }>;
           background?: string;
+          textColor?: string;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Navbar" /> : <></>;
           }
-          const dark = isDarkBg(background);
           return (
             <header
-              style={getSectionStyle(background)}
-              className={`border-b border-black/10 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              style={getSectionStyle(background, undefined, textColor)}
+              className={`${
+                sticky ? "sticky top-0 z-30 backdrop-blur-md" : ""
+              } w-full border-b border-current/12`}
             >
-              <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-                <span
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-lg font-extrabold tracking-tight"
-                >
-                  {brandName}
-                </span>
-                <nav className="hidden items-center gap-6 text-sm font-semibold sm:flex">
+              <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
+                <a href="#" className="flex items-center gap-3">
+                  {logoUrl && (
+                    <img
+                      src={logoUrl}
+                      alt={brandName}
+                      className="h-9 w-9 rounded-lg object-cover"
+                    />
+                  )}
+                  <span
+                    style={{ fontFamily: "var(--site-display-font)" }}
+                    className="text-xl font-extrabold tracking-tight"
+                  >
+                    {brandName}
+                  </span>
+                </a>
+                <nav className="hidden items-center gap-8 text-sm font-semibold md:flex">
                   {links.map((l, idx) => (
-                    <a key={idx} href={l.href || "#"} className="hover:opacity-75">
+                    <a
+                      key={idx}
+                      href={l.href || "#"}
+                      className="opacity-80 transition hover:opacity-100"
+                    >
                       {l.label}
                     </a>
                   ))}
@@ -238,7 +150,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                   <a
                     href={ctaHref || "#contact"}
                     style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
-                    className="rounded-xl px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+                    className="rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:opacity-90"
                   >
                     {ctaText}
                   </a>
@@ -252,13 +164,22 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
       Hero: {
         label: "Hero Banner",
         fields: {
-          badge: { type: "text", label: "Top badge" },
+          layout: {
+            type: "select",
+            label: "Hero layout",
+            options: [
+              { label: "Editorial Split", value: "split" },
+              { label: "Full-Bleed Cinema", value: "fullbleed" },
+              { label: "Centered Showcase", value: "center" },
+            ],
+          },
+          badge: { type: "text", label: "Eyebrow text" },
           title: { type: "text", label: "Headline" },
           subtitle: { type: "textarea", label: "Subtitle" },
           buttonText: { type: "text", label: "Primary button text" },
           buttonHref: { type: "text", label: "Primary button link" },
-          secondaryText: { type: "text", label: "Secondary button text" },
-          secondaryHref: { type: "text", label: "Secondary button link" },
+          secondaryText: { type: "text", label: "Secondary link text" },
+          secondaryHref: { type: "text", label: "Secondary link URL" },
           imageUrl: {
             type: "custom",
             label: "Hero photo",
@@ -266,31 +187,41 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               <ImageField value={value} onChange={onChange} />
             ),
           },
-          align: {
-            type: "radio",
-            label: "Alignment",
-            options: [
-              { label: "Left", value: "left" },
-              { label: "Center", value: "center" },
-            ],
+          videoUrl: {
+            type: "text",
+            label: "Hero looping MP4 video URL (optional)",
+          },
+          stats: {
+            type: "array",
+            label: "Bottom highlight numbers (optional)",
+            arrayFields: {
+              value: { type: "text", label: "Value (e.g. 11+ yrs)" },
+              label: { type: "text", label: "Label" },
+            },
           },
           ...commonSectionFields,
         },
         defaultProps: {
+          layout: "split",
           badge: "Open Today",
           title: "Your Business Name",
-          subtitle: "Trusted local service right in your neighbourhood.",
+          subtitle: "Trusted local expertise crafted for your neighbourhood.",
           buttonText: "Chat on WhatsApp",
           buttonHref: "#contact",
           secondaryText: "Call Now",
           secondaryHref: "#contact",
           imageUrl: "",
-          align: "left",
+          videoUrl: "",
+          stats: [],
           background: "#1A4433",
+          textColor: "#FBF7EE",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "spacious",
           hidden: false,
         },
         render: ({
+          layout = "split",
           badge,
           title = "Your Business",
           subtitle = "",
@@ -299,12 +230,17 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           secondaryText,
           secondaryHref,
           imageUrl,
-          align,
+          videoUrl,
+          stats = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "spacious",
           hidden,
           puck,
         }: {
+          layout?: "split" | "fullbleed" | "center";
           badge?: string;
           title?: string;
           subtitle?: string;
@@ -313,58 +249,66 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           secondaryText?: string;
           secondaryHref?: string;
           imageUrl?: string;
-          align?: "left" | "center";
+          videoUrl?: string;
+          stats?: Array<{ value: string; label: string }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Hero" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
-          const centered = align === "center" || !imageUrl;
-          return (
-            <section
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 md:py-20 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
-            >
-              <div
-                className={`mx-auto grid max-w-6xl items-center gap-10 ${
-                  imageUrl && align !== "center" ? "md:grid-cols-12" : ""
-                }`}
+
+          const hasMedia = Boolean(videoUrl || imageUrl);
+
+          if (layout === "fullbleed" && hasMedia) {
+            return (
+              <section
+                style={getSectionStyle(background, undefined, textColor || "#FBF7EE")}
+                className="relative flex min-h-[82vh] w-full items-end overflow-hidden px-5 py-16 sm:px-8 lg:px-12 lg:py-24"
               >
-                <div
-                  className={`${
-                    imageUrl && align !== "center"
-                      ? "md:col-span-7"
-                      : centered
-                        ? "mx-auto max-w-3xl text-center"
-                        : "max-w-3xl"
-                  }`}
-                >
+                {videoUrl ? (
+                  <video
+                    src={videoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={imageUrl}
+                    alt={title}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+                <div className="relative z-10 mx-auto w-full max-w-7xl">
                   {badge && (
-                    <span className="inline-block rounded-full border border-current/25 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wide">
+                    <p className="text-xs font-bold uppercase tracking-[0.24em] text-white/80">
                       {badge}
-                    </span>
+                    </p>
                   )}
                   <h1
                     style={{ fontFamily: "var(--site-display-font)" }}
-                    className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl"
+                    className="mt-3 max-w-4xl text-4xl font-extrabold leading-[1.03] tracking-tight text-white sm:text-6xl lg:text-7xl"
                   >
                     {title}
                   </h1>
-                  <p className="mt-4 text-base opacity-90 sm:text-lg">{subtitle}</p>
-                  <div
-                    className={`mt-7 flex flex-wrap gap-3 ${
-                      centered && !imageUrl ? "justify-center" : ""
-                    }`}
-                  >
+                  <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-xl">
+                    {subtitle}
+                  </p>
+                  <div className="mt-8 flex flex-wrap items-center gap-5">
                     {buttonText && (
                       <a
                         href={buttonHref || "#contact"}
                         style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
-                        className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+                        className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white transition hover:opacity-90"
                       >
                         <MessageCircle className="h-4 w-4" />
                         {buttonText}
@@ -373,25 +317,229 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                     {secondaryText && (
                       <a
                         href={secondaryHref || "#contact"}
-                        className="inline-flex items-center gap-2 rounded-xl border border-current/30 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"
+                        className="inline-flex items-center gap-2 text-sm font-bold text-white underline underline-offset-8"
                       >
                         <Phone className="h-4 w-4" />
                         {secondaryText}
                       </a>
                     )}
                   </div>
+                  {stats.length > 0 && (
+                    <div className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/25 pt-6 sm:grid-cols-3">
+                      {stats.map((st, idx) => (
+                        <div key={idx}>
+                          <p
+                            style={{ fontFamily: "var(--site-display-font)" }}
+                            className="text-2xl font-extrabold text-white sm:text-3xl"
+                          >
+                            {st.value}
+                          </p>
+                          <p className="text-xs text-white/75">{st.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                {imageUrl && (
-                  <div className="md:col-span-5">
-                    <img
-                      src={imageUrl}
-                      alt={title}
-                      className="h-64 w-full rounded-2xl object-cover shadow-lg sm:h-80"
-                    />
+              </section>
+            );
+          }
+
+          const isCentered = layout === "center" || !hasMedia;
+
+          return (
+            <AnimatedSection
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <div
+                className={`grid items-center gap-12 ${
+                  !isCentered && hasMedia ? "lg:grid-cols-12" : ""
+                }`}
+              >
+                <div
+                  className={
+                    !isCentered && hasMedia
+                      ? "lg:col-span-6"
+                      : "mx-auto max-w-4xl text-center"
+                  }
+                >
+                  {badge && (
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] opacity-75">
+                      {badge}
+                    </p>
+                  )}
+                  <h1
+                    style={{ fontFamily: "var(--site-display-font)" }}
+                    className="mt-4 text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-6xl"
+                  >
+                    {title}
+                  </h1>
+                  <p className="mt-5 text-base leading-relaxed opacity-85 sm:text-lg">
+                    {subtitle}
+                  </p>
+                  <div
+                    className={`mt-8 flex flex-wrap items-center gap-5 ${
+                      isCentered ? "justify-center" : ""
+                    }`}
+                  >
+                    {buttonText && (
+                      <a
+                        href={buttonHref || "#contact"}
+                        style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
+                        className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        {buttonText}
+                      </a>
+                    )}
+                    {secondaryText && (
+                      <a
+                        href={secondaryHref || "#contact"}
+                        className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-8 opacity-90 hover:opacity-100"
+                      >
+                        <Phone className="h-4 w-4" />
+                        {secondaryText}
+                      </a>
+                    )}
+                  </div>
+
+                  {stats.length > 0 && (
+                    <div
+                      className={`mt-10 grid grid-cols-2 gap-6 border-t border-current/20 pt-6 sm:grid-cols-3 ${
+                        isCentered ? "mx-auto max-w-2xl" : ""
+                      }`}
+                    >
+                      {stats.map((st, idx) => (
+                        <div key={idx}>
+                          <p
+                            style={{ fontFamily: "var(--site-display-font)" }}
+                            className="text-2xl font-extrabold sm:text-3xl"
+                          >
+                            {st.value}
+                          </p>
+                          <p className="text-xs opacity-75">{st.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {hasMedia && (
+                  <div
+                    className={
+                      isCentered
+                        ? "mx-auto mt-4 w-full max-w-5xl"
+                        : "lg:col-span-6"
+                    }
+                  >
+                    <div className="overflow-hidden rounded-3xl border border-current/15 shadow-2xl">
+                      {videoUrl ? (
+                        <video
+                          src={videoUrl}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="h-72 w-full object-cover sm:h-[440px]"
+                        />
+                      ) : (
+                        <img
+                          src={imageUrl}
+                          alt={title}
+                          className="h-72 w-full object-cover sm:h-[440px]"
+                        />
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
-            </section>
+            </AnimatedSection>
+          );
+        },
+      },
+
+      ScrollReel: {
+        label: "Scroll Video / Showcase Reel",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Section heading" },
+          videoUrl: {
+            type: "text",
+            label: "MP4/WebM video URL to scrub on scroll (optional)",
+          },
+          frames: {
+            type: "array",
+            label: "Showcase scenes (used when no video URL)",
+            arrayFields: {
+              label: { type: "text", label: "Step label (e.g. 01 · Craft)" },
+              headline: { type: "text", label: "Scene title" },
+              caption: { type: "textarea", label: "Scene description" },
+              imageUrl: {
+                type: "custom",
+                label: "Scene photo",
+                render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
+                  <ImageField value={value} onChange={onChange} />
+                ),
+              },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Inside Our Craft",
+          heading: "Scroll to explore how we work",
+          videoUrl: "",
+          frames: [
+            {
+              label: "01 · Experience",
+              headline: "Thoughtful service, clear pricing",
+              caption: "Every visitor sees what matters first—no clutter, no guesswork.",
+              imageUrl:
+                "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+            },
+          ],
+          background: "#11241B",
+          textColor: "#FBF7EE",
+          backgroundImage: "",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          videoUrl,
+          frames = [],
+          background,
+          textColor,
+          backgroundImage,
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          videoUrl?: string;
+          frames?: ScrollReelFrame[];
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? <HiddenPlaceholder name="Scroll Reel" /> : <></>;
+          }
+          return (
+            <ScrollReelBlock
+              eyebrow={eyebrow}
+              heading={heading}
+              videoUrl={videoUrl}
+              frames={frames}
+              background={background}
+              textColor={textColor}
+              backgroundImage={backgroundImage}
+            />
           );
         },
       },
@@ -399,11 +547,20 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
       About: {
         label: "About Section",
         fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
           heading: { type: "text", label: "Heading" },
           body: { type: "textarea", label: "Story / description" },
+          imageSide: {
+            type: "radio",
+            label: "Photo position",
+            options: [
+              { label: "Left", value: "left" },
+              { label: "Right", value: "right" },
+            ],
+          },
           highlights: {
             type: "array",
-            label: "Highlights",
+            label: "Key points",
             arrayFields: {
               text: { type: "text" },
             },
@@ -418,94 +575,133 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           ...commonSectionFields,
         },
         defaultProps: {
+          eyebrow: "Our Story",
           heading: "About Us",
           body: "Serving our local neighbourhood with honest prices and warm service.",
-          highlights: ["Trusted by local families", "UPI & cash accepted"],
+          imageSide: "left",
+          highlights: ["Trusted by local families", "UPI & cards accepted"],
           imageUrl: "",
           background: "#FBF7EE",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
+          eyebrow = "About",
           heading = "About Us",
           body = "",
+          imageSide = "left",
           highlights = [],
           imageUrl,
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
+          eyebrow?: string;
           heading?: string;
           body?: string;
+          imageSide?: "left" | "right";
           highlights?: Array<string | { text: string }>;
           imageUrl?: string;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="About" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="about"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-12">
+              <div className="grid items-center gap-12 lg:grid-cols-12">
                 {imageUrl && (
-                  <div className="md:col-span-5">
-                    <img
-                      src={imageUrl}
-                      alt={heading}
-                      className="h-64 w-full rounded-2xl object-cover shadow"
-                    />
+                  <div
+                    className={`lg:col-span-5 ${
+                      imageSide === "right" ? "lg:order-2" : ""
+                    }`}
+                  >
+                    <div className="overflow-hidden rounded-3xl border border-current/15 shadow-md">
+                      <img
+                        src={imageUrl}
+                        alt={heading}
+                        className="h-72 w-full object-cover sm:h-96"
+                      />
+                    </div>
                   </div>
                 )}
-                <div className={imageUrl ? "md:col-span-7" : "md:col-span-12"}>
+                <div className={imageUrl ? "lg:col-span-7" : "lg:col-span-12"}>
+                  {eyebrow && (
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] opacity-65">
+                      {eyebrow}
+                    </p>
+                  )}
                   <h2
                     style={{ fontFamily: "var(--site-display-font)" }}
-                    className="text-2xl font-bold sm:text-3xl"
+                    className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl"
                   >
                     {heading}
                   </h2>
-                  <p className="mt-3 text-base leading-relaxed opacity-90">{body}</p>
+                  <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-85 sm:text-lg">
+                    {body}
+                  </p>
                   {highlights.length > 0 && (
-                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                    <div className="mt-8 grid gap-4 border-t border-current/15 pt-6 sm:grid-cols-2">
                       {highlights.map((item, idx) => {
                         const label = typeof item === "string" ? item : item.text;
                         return (
-                          <li
+                          <div
                             key={idx}
-                            className="flex items-center gap-2 rounded-xl border border-current/15 bg-black/5 px-3.5 py-2 text-sm font-semibold"
+                            className="flex items-start gap-3 text-sm font-semibold"
                           >
                             <span
                               style={{ color: "var(--site-accent, #C42B1B)" }}
-                              aria-hidden="true"
+                              className="font-mono text-xs font-extrabold"
                             >
-                              ✓
+                              {String(idx + 1).padStart(2, "0")}
                             </span>
                             <span>{label}</span>
-                          </li>
+                          </div>
                         );
                       })}
-                    </ul>
+                    </div>
                   )}
                 </div>
               </div>
-            </section>
+            </AnimatedSection>
           );
         },
       },
 
       Services: {
-        label: "Services & Prices",
+        label: "Services & Rate Card",
         fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
           heading: { type: "text", label: "Heading" },
           subheading: { type: "text", label: "Subheading" },
+          layout: {
+            type: "radio",
+            label: "Display layout",
+            options: [
+              { label: "Editorial List", value: "editorial-list" },
+              { label: "2-Column Grid", value: "grid" },
+            ],
+          },
           items: {
             type: "array",
             label: "Services",
@@ -518,73 +714,127 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           ...commonSectionFields,
         },
         defaultProps: {
-          heading: "Our Services",
-          subheading: "Clear, transparent pricing.",
+          eyebrow: "What We Offer",
+          heading: "Services & Pricing",
+          subheading: "Clear, transparent pricing with zero hidden charges.",
+          layout: "editorial-list",
           items: [
             { title: "Consultation", price: "₹400", description: "Complete checkup." },
           ],
           background: "#FFFFFF",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
+          eyebrow = "Offerings",
           heading = "Our Services",
           subheading,
+          layout = "editorial-list",
           items = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
+          eyebrow?: string;
           heading?: string;
           subheading?: string;
+          layout?: "editorial-list" | "grid";
           items?: Array<{ title: string; description: string; price: string }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Services" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="services"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-6xl">
-                <h2
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-2xl font-bold sm:text-3xl"
-                >
-                  {heading}
-                </h2>
-                {subheading && <p className="mt-2 text-sm opacity-80">{subheading}</p>}
-                <div className="mt-7 grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-col justify-between gap-4 border-b border-current/15 pb-6 md:flex-row md:items-end">
+                <div>
+                  {eyebrow && (
+                    <p className="text-xs font-bold uppercase tracking-[0.22em] opacity-65">
+                      {eyebrow}
+                    </p>
+                  )}
+                  <h2
+                    style={{ fontFamily: "var(--site-display-font)" }}
+                    className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl"
+                  >
+                    {heading}
+                  </h2>
+                </div>
+                {subheading && (
+                  <p className="max-w-md text-sm opacity-80">{subheading}</p>
+                )}
+              </div>
+
+              {layout === "grid" ? (
+                <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start justify-between gap-4 rounded-2xl border border-black/10 bg-white/90 p-5 text-[#1C1F1D] shadow-sm"
+                      className="flex flex-col justify-between rounded-2xl border border-current/15 p-6 transition hover:border-current/35"
                     >
                       <div>
-                        <h3 className="text-base font-bold">{item.title}</h3>
-                        <p className="mt-1 text-sm text-slate-600">{item.description}</p>
+                        <span className="font-mono text-xs font-bold opacity-55">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <h3 className="mt-2 text-xl font-bold">{item.title}</h3>
+                        <p className="mt-2 text-sm opacity-75">{item.description}</p>
                       </div>
                       {item.price && (
-                        <span
-                          style={{ color: "var(--site-primary, #1A4433)" }}
-                          className="shrink-0 rounded-lg bg-emerald-50 px-3 py-1 text-sm font-bold"
+                        <p
+                          style={{ color: "var(--site-accent, #C42B1B)" }}
+                          className="mt-5 font-mono text-base font-extrabold"
                         >
                           {item.price}
-                        </span>
+                        </p>
                       )}
                     </div>
                   ))}
                 </div>
-              </div>
-            </section>
+              ) : (
+                <div className="divide-y divide-current/15 border-b border-current/15">
+                  {items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="grid items-baseline gap-4 py-6 sm:grid-cols-12"
+                    >
+                      <span className="font-mono text-xs font-bold opacity-50 sm:col-span-1">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="text-xl font-bold sm:col-span-4">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm opacity-75 sm:col-span-5">
+                        {item.description}
+                      </p>
+                      <span className="font-mono text-base font-extrabold sm:col-span-2 sm:text-right">
+                        {item.price}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </AnimatedSection>
           );
         },
       },
@@ -598,8 +848,8 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             type: "radio",
             label: "Display mode",
             options: [
-              { label: "Cafe Menu", value: "menu" },
-              { label: "Store Catalogue", value: "catalogue" },
+              { label: "Menu / Pricing", value: "menu" },
+              { label: "Catalogue + WhatsApp Enquiry", value: "catalogue" },
             ],
           },
           whatsapp: { type: "text", label: "WhatsApp number (digits)" },
@@ -611,13 +861,20 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               name: { type: "text", label: "Item name" },
               price: { type: "text", label: "Price / Status" },
               description: { type: "textarea", label: "Description" },
+              imageUrl: {
+                type: "custom",
+                label: "Thumbnail photo (optional)",
+                render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
+                  <ImageField value={value} onChange={onChange} />
+                ),
+              },
             },
           },
           ...commonSectionFields,
         },
         defaultProps: {
           heading: "Menu & Catalogue",
-          subheading: "Message on WhatsApp for availability or orders.",
+          subheading: "Filter by category or enquire directly on WhatsApp.",
           mode: "menu",
           whatsapp: "",
           items: [
@@ -629,7 +886,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             },
           ],
           background: "#F0E4CC",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
@@ -639,7 +899,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           whatsapp,
           items = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
@@ -647,14 +910,12 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           subheading?: string;
           mode?: "menu" | "catalogue";
           whatsapp?: string;
-          items?: Array<{
-            category?: string;
-            name: string;
-            description: string;
-            price: string;
-          }>;
+          items?: CatalogueItem[];
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
@@ -665,58 +926,23 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               <></>
             );
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
-          const cleanWa = (whatsapp || "").replace(/[^0-9]/g, "");
           return (
-            <section
+            <AnimatedSection
               id="catalogue"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-6xl">
-                <h2
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-2xl font-bold sm:text-3xl"
-                >
-                  {heading}
-                </h2>
-                {subheading && <p className="mt-2 text-sm opacity-85">{subheading}</p>}
-                <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                  {items.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="flex flex-col justify-between gap-3 rounded-2xl border border-black/10 bg-white p-5 text-[#1C1F1D] shadow-sm"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div>
-                          {item.category && (
-                            <span className="text-xs font-bold uppercase tracking-wider text-emerald-800">
-                              {item.category}
-                            </span>
-                          )}
-                          <h3 className="mt-0.5 text-base font-bold">{item.name}</h3>
-                          <p className="mt-1 text-sm text-slate-600">{item.description}</p>
-                        </div>
-                        <span className="shrink-0 rounded-lg bg-[#F0E4CC] px-2.5 py-1 text-sm font-bold text-[#1A4433]">
-                          {item.price}
-                        </span>
-                      </div>
-                      {mode === "catalogue" && cleanWa && (
-                        <a
-                          href={`https://wa.me/${cleanWa}?text=${encodeURIComponent(`Hi, is ${item.name} available?`)}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex w-fit items-center gap-1.5 text-xs font-bold text-[#1A4433] underline"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" />
-                          Enquire on WhatsApp
-                        </a>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+              <MenuCatalogueView
+                heading={heading}
+                subheading={subheading}
+                mode={mode}
+                whatsapp={whatsapp}
+                items={items}
+              />
+            </AnimatedSection>
           );
         },
       },
@@ -725,6 +951,15 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
         label: "Photo Gallery",
         fields: {
           heading: { type: "text", label: "Heading" },
+          subheading: { type: "text", label: "Subheading" },
+          layout: {
+            type: "radio",
+            label: "Gallery motion",
+            options: [
+              { label: "Parallax Depth", value: "parallax" },
+              { label: "Clean Grid", value: "grid" },
+            ],
+          },
           images: {
             type: "array",
             label: "Photos",
@@ -743,70 +978,66 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
         },
         defaultProps: {
           heading: "Gallery",
+          subheading: "",
+          layout: "parallax",
           images: [],
           background: "#FBF7EE",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
           heading = "Gallery",
+          subheading,
+          layout = "parallax",
           images = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
           heading?: string;
+          subheading?: string;
+          layout?: "parallax" | "grid";
           images?: Array<{ url: string; caption?: string }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Gallery" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="gallery"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-6xl">
-                <h2
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-2xl font-bold sm:text-3xl"
-                >
-                  {heading}
-                </h2>
-                <div className="mt-7 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-                  {images.map((img, idx) => (
-                    <figure
-                      key={idx}
-                      className="overflow-hidden rounded-2xl border border-black/10 bg-white text-[#1C1F1D] shadow-sm"
-                    >
-                      <img
-                        src={img.url}
-                        alt={img.caption || `Photo ${idx + 1}`}
-                        className="h-52 w-full object-cover"
-                      />
-                      {img.caption && (
-                        <figcaption className="px-4 py-2.5 text-sm font-semibold">
-                          {img.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            </section>
+              <ParallaxGalleryView
+                heading={heading}
+                subheading={subheading}
+                images={images}
+                layout={layout}
+              />
+            </AnimatedSection>
           );
         },
       },
 
       Team: {
-        label: "Team / Doctors",
+        label: "Team / Specialists",
         fields: {
           heading: { type: "text", label: "Heading" },
           members: {
@@ -828,24 +1059,30 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           ...commonSectionFields,
         },
         defaultProps: {
-          heading: "Our Team",
+          heading: "Meet the Team",
           members: [
             {
-              name: "Dr. Ananya Sharma",
-              role: "Lead Specialist",
-              bio: "Dedicated to patient-first care.",
+              name: "Lead Specialist",
+              role: "Founder",
+              bio: "Dedicated to quality and personal attention.",
               photoUrl: "",
             },
           ],
           background: "#F4F8F6",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
           heading = "Our Team",
           members = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
@@ -857,52 +1094,65 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             photoUrl?: string;
           }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Team" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="team"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-6xl">
-                <h2
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-2xl font-bold sm:text-3xl"
-                >
-                  {heading}
-                </h2>
-                <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                  {members.map((m, idx) => (
-                    <div
-                      key={idx}
-                      className="flex flex-col gap-4 rounded-2xl border border-black/10 bg-white p-5 text-[#1C1F1D] shadow-sm sm:flex-row sm:items-center"
-                    >
-                      {m.photoUrl && (
-                        <img
-                          src={m.photoUrl}
-                          alt={m.name}
-                          className="h-20 w-20 shrink-0 rounded-2xl object-cover"
-                        />
-                      )}
-                      <div>
-                        <h3 className="text-lg font-bold">{m.name}</h3>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
-                          {m.role}
-                        </p>
-                        <p className="mt-1.5 text-sm text-slate-600">{m.bio}</p>
-                      </div>
+              <h2
+                style={{ fontFamily: "var(--site-display-font)" }}
+                className="border-b border-current/15 pb-6 text-3xl font-extrabold tracking-tight sm:text-5xl"
+              >
+                {heading}
+              </h2>
+              <div className="mt-10 grid gap-10 md:grid-cols-2">
+                {members.map((m, idx) => (
+                  <div
+                    key={idx}
+                    className="flex flex-col gap-6 sm:flex-row sm:items-center"
+                  >
+                    {m.photoUrl && (
+                      <img
+                        src={m.photoUrl}
+                        alt={m.name}
+                        className="h-36 w-36 shrink-0 rounded-2xl border border-current/15 object-cover"
+                      />
+                    )}
+                    <div>
+                      <p
+                        style={{ color: "var(--site-accent, #C42B1B)" }}
+                        className="text-xs font-bold uppercase tracking-widest"
+                      >
+                        {m.role}
+                      </p>
+                      <h3
+                        style={{ fontFamily: "var(--site-display-font)" }}
+                        className="mt-1 text-2xl font-bold"
+                      >
+                        {m.name}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed opacity-80">
+                        {m.bio}
+                      </p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-            </section>
+            </AnimatedSection>
           );
         },
       },
@@ -927,7 +1177,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           note: "Walk-ins welcome.",
           slots: [{ day: "Monday – Saturday", hours: "9:30 AM – 8:30 PM" }],
           background: "#FFFFFF",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
@@ -935,7 +1188,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           note,
           slots = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
@@ -943,46 +1199,55 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           note?: string;
           slots?: Array<{ day: string; hours: string }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Timings" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="timings"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-4xl">
-                <div className="rounded-2xl border border-black/10 bg-white p-6 text-[#1C1F1D] shadow-sm sm:p-8">
-                  <div className="flex items-center gap-2.5">
-                    <Clock className="h-5 w-5 text-[#C42B1B]" />
-                    <h2
-                      style={{ fontFamily: "var(--site-display-font)" }}
-                      className="text-2xl font-bold"
+              <div className="grid gap-10 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] opacity-70">
+                    <Clock className="h-4 w-4" />
+                    <span>Visiting Hours</span>
+                  </div>
+                  <h2
+                    style={{ fontFamily: "var(--site-display-font)" }}
+                    className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+                  >
+                    {heading}
+                  </h2>
+                  {note && (
+                    <p className="mt-3 text-sm leading-relaxed opacity-80">{note}</p>
+                  )}
+                </div>
+
+                <div className="divide-y divide-current/15 border-y border-current/15 lg:col-span-7">
+                  {slots.map((s, idx) => (
+                    <div
+                      key={idx}
+                      className="flex flex-wrap items-center justify-between gap-3 py-5 text-base"
                     >
-                      {heading}
-                    </h2>
-                  </div>
-                  {note && <p className="mt-2 text-sm text-slate-600">{note}</p>}
-                  <div className="mt-5 divide-y divide-slate-200">
-                    {slots.map((s, idx) => (
-                      <div
-                        key={idx}
-                        className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
-                      >
-                        <span className="font-semibold">{s.day}</span>
-                        <span className="font-bold text-[#1A4433]">{s.hours}</span>
-                      </div>
-                    ))}
-                  </div>
+                      <span className="font-semibold">{s.day}</span>
+                      <span className="font-mono text-sm font-bold">{s.hours}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </section>
+            </AnimatedSection>
           );
         },
       },
@@ -1003,7 +1268,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           ...commonSectionFields,
         },
         defaultProps: {
-          heading: "Customer Reviews",
+          heading: "Customer Stories",
           reviews: [
             {
               author: "Meera N.",
@@ -1012,68 +1277,80 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             },
           ],
           background: "#F4F8F6",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
           heading = "Customer Reviews",
           reviews = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
           heading?: string;
           reviews?: Array<{ author: string; rating: string; quote: string }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Reviews" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="reviews"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-6xl">
-                <h2
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-2xl font-bold sm:text-3xl"
-                >
-                  {heading}
-                </h2>
-                <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                  {reviews.map((r, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-2xl border border-black/10 bg-white p-5 text-[#1C1F1D] shadow-sm"
-                    >
-                      <div className="flex items-center gap-1 text-amber-500">
-                        <Star className="h-4 w-4 fill-current" />
-                        <span className="text-xs font-bold text-slate-700">
-                          {r.rating}
-                        </span>
-                      </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
-                        &ldquo;{r.quote}&rdquo;
-                      </p>
-                      <p className="mt-3 text-sm font-bold">{r.author}</p>
+              <h2
+                style={{ fontFamily: "var(--site-display-font)" }}
+                className="border-b border-current/15 pb-6 text-3xl font-extrabold tracking-tight sm:text-5xl"
+              >
+                {heading}
+              </h2>
+              <div className="mt-10 grid divide-y divide-current/15 md:grid-cols-2 md:divide-x md:divide-y-0">
+                {reviews.map((r, idx) => (
+                  <div
+                    key={idx}
+                    className="py-6 md:px-8 first:md:pl-0 last:md:pr-0"
+                  >
+                    <div className="flex items-center gap-1.5 text-amber-500">
+                      <Star className="h-4 w-4 fill-current" />
+                      <span className="text-xs font-bold opacity-80">{r.rating}</span>
                     </div>
-                  ))}
-                </div>
+                    <p
+                      style={{ fontFamily: "var(--site-display-font)" }}
+                      className="mt-4 text-xl font-bold leading-snug sm:text-2xl"
+                    >
+                      &ldquo;{r.quote}&rdquo;
+                    </p>
+                    <p className="mt-4 text-sm font-semibold opacity-75">
+                      — {r.author}
+                    </p>
+                  </div>
+                ))}
               </div>
-            </section>
+            </AnimatedSection>
           );
         },
       },
 
       FAQ: {
-        label: "FAQ",
+        label: "FAQ Accordion",
         fields: {
           heading: { type: "text", label: "Heading" },
           items: {
@@ -1095,54 +1372,47 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             },
           ],
           background: "#F0E4CC",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
           heading = "Frequently Asked Questions",
           items = [],
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
           heading?: string;
           items?: Array<{ question: string; answer: string }>;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="FAQ" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           return (
-            <section
+            <AnimatedSection
               id="faq"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto max-w-4xl">
-                <h2
-                  style={{ fontFamily: "var(--site-display-font)" }}
-                  className="text-2xl font-bold sm:text-3xl"
-                >
-                  {heading}
-                </h2>
-                <div className="mt-6 space-y-3">
-                  {items.map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="rounded-2xl border border-black/10 bg-white p-5 text-[#1C1F1D] shadow-sm"
-                    >
-                      <h3 className="text-base font-bold">{item.question}</h3>
-                      <p className="mt-1.5 text-sm text-slate-600">{item.answer}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+              <FaqAccordionView heading={heading} items={items} />
+            </AnimatedSection>
           );
         },
       },
@@ -1154,7 +1424,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           subheading: { type: "text", label: "Subheading" },
           phone: { type: "text", label: "Phone number" },
           whatsapp: { type: "text", label: "WhatsApp number (digits)" },
-          address: { type: "textarea", label: "Shop / clinic address" },
+          address: { type: "textarea", label: "Business address" },
           mapUrl: { type: "text", label: "Google Maps link" },
           upiId: { type: "text", label: "UPI ID for QR (optional)" },
           ctaLabel: { type: "text", label: "Form submit button label" },
@@ -1170,7 +1440,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           upiId: "",
           ctaLabel: "Send Enquiry",
           background: "#FFFFFF",
+          textColor: "",
           backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
           hidden: false,
         },
         render: ({
@@ -1183,7 +1456,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           upiId,
           ctaLabel,
           background,
+          textColor,
           backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
           hidden,
           puck,
         }: {
@@ -1196,53 +1472,68 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           upiId?: string;
           ctaLabel?: string;
           background?: string;
+          textColor?: string;
           backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Contact" /> : <></>;
           }
-          const dark = isDarkBg(background) || Boolean(backgroundImage);
           const cleanWa = (whatsapp || phone || "").replace(/[^0-9]/g, "");
           return (
-            <section
+            <AnimatedSection
               id="contact"
-              style={getSectionStyle(background, backgroundImage)}
-              className={`px-4 py-14 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
             >
-              <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-12">
-                <div className="space-y-5 md:col-span-6">
-                  <h2
-                    style={{ fontFamily: "var(--site-display-font)" }}
-                    className="text-2xl font-bold sm:text-3xl"
-                  >
-                    {heading}
-                  </h2>
-                  {subheading && <p className="text-sm opacity-85">{subheading}</p>}
+              <div className="grid gap-12 lg:grid-cols-12">
+                <div className="space-y-6 lg:col-span-6">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-65">
+                      Get in touch
+                    </p>
+                    <h2
+                      style={{ fontFamily: "var(--site-display-font)" }}
+                      className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl"
+                    >
+                      {heading}
+                    </h2>
+                    {subheading && (
+                      <p className="mt-3 text-base opacity-80">{subheading}</p>
+                    )}
+                  </div>
 
-                  <div className="space-y-3 rounded-2xl border border-black/10 bg-white p-5 text-sm text-[#1C1F1D] shadow-sm">
+                  <div className="space-y-4 border-y border-current/15 py-6 text-sm">
                     {address && (
-                      <p className="flex items-start gap-2.5">
-                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C42B1B]" />
+                      <p className="flex items-start gap-3">
+                        <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                         <span>{address}</span>
                       </p>
                     )}
                     {phone && (
-                      <p className="flex items-center gap-2.5 font-semibold">
-                        <Phone className="h-4 w-4 shrink-0 text-[#1A4433]" />
-                        <a href={`tel:${phone.replace(/\s+/g, "")}`} className="underline">
+                      <p className="flex items-center gap-3 font-bold">
+                        <Phone className="h-4 w-4 shrink-0" />
+                        <a
+                          href={`tel:${phone.replace(/\s+/g, "")}`}
+                          className="underline underline-offset-4"
+                        >
                           {phone}
                         </a>
                       </p>
                     )}
-                    <div className="flex flex-wrap gap-2.5 pt-2">
+                    <div className="flex flex-wrap gap-3 pt-2">
                       {cleanWa && (
                         <a
                           href={`https://wa.me/${cleanWa}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800"
+                          className="inline-flex items-center gap-2 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-800"
                         >
                           <MessageCircle className="h-4 w-4" />
                           WhatsApp Us
@@ -1253,7 +1544,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                           href={mapUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-50"
+                          className="inline-flex items-center gap-2 rounded-full border border-current/25 px-5 py-2.5 text-xs font-bold hover:opacity-80"
                         >
                           <ExternalLink className="h-4 w-4" />
                           Open Google Maps
@@ -1265,10 +1556,15 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                   {upiId && <UpiQrCard upiId={upiId} businessName={heading} />}
                 </div>
 
-                <div className="md:col-span-6">
-                  <div className="rounded-2xl border border-black/10 bg-[#FBF7EE] p-6 text-[#1C1F1D] shadow-sm">
-                    <h3 className="text-lg font-bold">Quick Enquiry Form</h3>
-                    <div className="mt-4">
+                <div className="lg:col-span-6">
+                  <div className="rounded-3xl border border-black/10 bg-[#FBF7EE] p-7 text-[#1C1F1D] shadow-sm sm:p-8">
+                    <h3
+                      style={{ fontFamily: "var(--site-display-font)" }}
+                      className="text-2xl font-bold"
+                    >
+                      Quick Enquiry
+                    </h3>
+                    <div className="mt-5">
                       <EnquiryFormClient
                         subdomain={siteContext.subdomain}
                         ctaLabel={ctaLabel}
@@ -1277,7 +1573,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                   </div>
                 </div>
               </div>
-            </section>
+            </AnimatedSection>
           );
         },
       },
@@ -1293,6 +1589,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           businessName: "Your Business",
           tagline: "Thank you for visiting",
           background: "#1A4433",
+          textColor: "#FBF7EE",
           backgroundImage: "",
           hidden: false,
         },
@@ -1300,39 +1597,40 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           businessName = "Your Business",
           tagline = "",
           background,
+          textColor,
           hidden,
           puck,
         }: {
           businessName?: string;
           tagline?: string;
           background?: string;
+          textColor?: string;
           hidden?: boolean;
           puck?: { isEditing?: boolean };
         }) => {
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Footer" /> : <></>;
           }
-          const dark = isDarkBg(background);
           return (
             <footer
-              style={getSectionStyle(background)}
-              className={`px-4 py-10 sm:px-6 ${dark ? "text-white" : "text-[#1C1F1D]"}`}
+              style={getSectionStyle(background, undefined, textColor)}
+              className="w-full border-t border-current/15 px-5 py-12 sm:px-8 lg:px-12"
             >
-              <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                   <p
                     style={{ fontFamily: "var(--site-display-font)" }}
-                    className="text-lg font-bold"
+                    className="text-xl font-bold"
                   >
                     {businessName}
                   </p>
-                  <p className="mt-1 text-xs opacity-80">{tagline}</p>
+                  <p className="mt-1 text-xs opacity-75">{tagline}</p>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 text-xs opacity-85">
+                <div className="flex flex-wrap items-center gap-5 text-xs opacity-80">
                   {siteContext.showBadge && (
                     <a
                       href="/"
-                      className="rounded-lg border border-current/25 px-3 py-1.5 font-semibold hover:opacity-100"
+                      className="rounded-full border border-current/25 px-3.5 py-1.5 font-semibold hover:opacity-100"
                     >
                       Made with BanaoSite
                     </a>
@@ -1341,7 +1639,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                     <button
                       type="button"
                       onClick={siteContext.onReportClick}
-                      className="inline-flex items-center gap-1 underline hover:opacity-100"
+                      className="inline-flex items-center gap-1.5 underline hover:opacity-100"
                     >
                       <Flag className="h-3.5 w-3.5" />
                       Report fake site

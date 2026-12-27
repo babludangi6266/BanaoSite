@@ -208,14 +208,30 @@ class Store {
   }
 
   private async ensureMongoSeed(db: Db): Promise<void> {
+    const seed = buildInitialSeed();
     const count = await db.collection("templates").countDocuments();
     if (count === 0) {
-      const seed = buildInitialSeed();
       await db.collection("templates").insertMany(seed.templates);
       await db.collection("users").insertMany(seed.users);
       await db.collection("sites").insertMany(seed.sites);
       await db.collection("enquiries").insertMany(seed.enquiries);
       await db.collection("subscriptions").insertMany(seed.subscriptions);
+      return;
+    }
+
+    // Refresh built-in templates when template blocks are upgraded (never touches user sites)
+    const sample = await db
+      .collection<TemplateRecord>("templates")
+      .findOne({ id: "tpl-clinic" });
+    const hasScrollReel = sample?.data?.content?.some(
+      (b) => b.type === "ScrollReel",
+    );
+    if (!hasScrollReel) {
+      for (const tpl of seed.templates) {
+        await db
+          .collection<TemplateRecord>("templates")
+          .updateOne({ id: tpl.id }, { $set: tpl }, { upsert: true });
+      }
     }
   }
 

@@ -27,12 +27,13 @@ export function buildSeedTemplates(): TemplateRecord[] {
       name: "City Care Clinic",
       category: "clinic",
       description:
-        "Built for doctors, dental clinics, and physiotherapy centres with doctor profile, OPD timings, services, and appointment requests.",
+        "Editorial healthcare layout with full-bleed clinic hero, doctor profile, scroll walkthrough, OPD timings, and appointment requests.",
       specialSections: [
+        "Hero + stats",
+        "Scroll reel",
         "Doctor profile",
         "OPD timings",
-        "Treatments & fees",
-        "Appointment request",
+        "Appointment form",
       ],
       thumbnail:
         "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80",
@@ -77,6 +78,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
               brandName: "City Care Clinic",
               ctaText: "Book Visit",
               ctaHref: "#contact",
+              sticky: true,
               links: [
                 { label: "Treatments", href: "#services" },
                 { label: "Doctors", href: "#team" },
@@ -91,19 +93,24 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Hero",
             props: {
               id: makeBlockId("Hero", 2),
-              badge: "Indiranagar · Open Today",
+              layout: "fullbleed",
+              badge: "Indiranagar · Same-Day OPD",
               title: "City Care Dental & Family Clinic",
               subtitle:
                 "Gentle, transparent healthcare for Indiranagar families. Same-day OPD slots and WhatsApp appointment confirmation.",
-              buttonText: "Book Appointment on WhatsApp",
+              buttonText: "Book on WhatsApp",
               buttonHref: "https://wa.me/919845011223",
               secondaryText: "Call +91 98450 11223",
               secondaryHref: "tel:+919845011223",
-              background: "#0F766E",
+              background: "#0F3D37",
               textColor: "#FFFFFF",
-              align: "left",
               imageUrl:
-                "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "11+ yrs", label: "Clinical experience" },
+                { value: "4.9 / 5", label: "Patient rating" },
+                { value: "₹400", label: "OPD consultation" },
+              ],
               hidden: false,
             },
           },
@@ -111,8 +118,10 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "About",
             props: {
               id: makeBlockId("About", 3),
+              eyebrow: "Our Practice",
               heading: "Care you can trust, close to home",
               body: "Established in 2016, City Care Clinic brings senior family physicians and dental specialists under one roof with clear consultation fees and zero unnecessary tests.",
+              imageSide: "left",
               highlights: [
                 "Digital X-ray & painless procedures",
                 "UPI & cashless receipts accepted",
@@ -125,11 +134,40 @@ export function buildSeedTemplates(): TemplateRecord[] {
             },
           },
           {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 4),
+              eyebrow: "Inside the Clinic",
+              heading: "Modern care without hospital rush",
+              background: "#0E2A26",
+              textColor: "#F4F8F6",
+              frames: [
+                {
+                  label: "01 · Sterile Operatory",
+                  headline: "Hospital-grade sterilization & calm rooms",
+                  caption: "Every dental instrument passes a 4-step autoclave cycle.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Family OPD",
+                  headline: "Morning & evening slots for working families",
+                  caption: "Zero long queues—confirm your token in 1 minute on WhatsApp.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
             type: "Services",
             props: {
-              id: makeBlockId("Services", 4),
+              id: makeBlockId("Services", 5),
+              eyebrow: "Rate Card",
               heading: "Treatments & Consultation Fees",
               subheading: "Upfront pricing with no hidden charges.",
+              layout: "editorial-list",
               items: [
                 {
                   title: "General Consultation",
@@ -159,7 +197,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Team",
             props: {
-              id: makeBlockId("Team", 5),
+              id: makeBlockId("Team", 6),
               heading: "Meet Your Doctors",
               members: [
                 {
@@ -184,7 +222,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Timings",
             props: {
-              id: makeBlockId("Timings", 6),
+              id: makeBlockId("Timings", 7),
               heading: "Clinic & OPD Timings",
               note: "Walk-ins welcome. Morning token counter opens at 9:15 AM.",
               slots: [
@@ -199,7 +237,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Reviews",
             props: {
-              id: makeBlockId("Reviews", 7),
+              id: makeBlockId("Reviews", 8),
               heading: "What Patients Say",
               reviews: [
                 {
@@ -222,7 +260,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Contact",
             props: {
-              id: makeBlockId("Contact", 8),
+              id: makeBlockId("Contact", 9),
               heading: "Book an Appointment",
               subheading: "Send a request or message us directly on WhatsApp.",
               phone: "+91 98450 11223",
@@ -238,10 +276,11 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Footer",
             props: {
-              id: makeBlockId("Footer", 9),
+              id: makeBlockId("Footer", 10),
               businessName: "City Care Dental & Family Clinic",
               tagline: "Indiranagar, Bengaluru · +91 98450 11223",
-              background: "#0F766E",
+              background: "#0F3D37",
+              textColor: "#FFFFFF",
               hidden: false,
             },
           },
@@ -254,11 +293,12 @@ export function buildSeedTemplates(): TemplateRecord[] {
       name: "Seva Medical Store",
       category: "medical-store",
       description:
-        "Catalogue & WhatsApp enquiry template for pharmacies and medical stores—built cleanly without online medicine checkout.",
+        "Full-width catalogue & WhatsApp enquiry template for pharmacies and stores—built cleanly without online medicine checkout.",
       specialSections: [
-        "Product categories",
-        "Store timings",
-        "WhatsApp enquiry",
+        "Split hero",
+        "Scroll reel",
+        "Filterable catalogue",
+        "WhatsApp stock check",
         "UPI QR & map",
       ],
       thumbnail:
@@ -300,9 +340,11 @@ export function buildSeedTemplates(): TemplateRecord[] {
               brandName: "Seva Medical Store",
               ctaText: "WhatsApp Desk",
               ctaHref: "https://wa.me/919820144556",
+              sticky: true,
               links: [
                 { label: "Categories", href: "#catalogue" },
                 { label: "Timings", href: "#timings" },
+                { label: "FAQ", href: "#faq" },
                 { label: "Location & UPI", href: "#contact" },
               ],
               background: "#FBF7EE",
@@ -313,6 +355,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Hero",
             props: {
               id: makeBlockId("Hero", 2),
+              layout: "split",
               badge: "Licensed Pharmacy · Open till 11 PM",
               title: "Seva Jan Aushadhi & Medical Store",
               subtitle:
@@ -323,9 +366,13 @@ export function buildSeedTemplates(): TemplateRecord[] {
               secondaryHref: "tel:+919820144556",
               background: "#1A4433",
               textColor: "#FBF7EE",
-              align: "left",
               imageUrl:
                 "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80",
+              stats: [
+                { value: "8 AM–11 PM", label: "Open all 7 days" },
+                { value: "100%", label: "Batch-verified stock" },
+                { value: "5 min", label: "WhatsApp reply" },
+              ],
               hidden: false,
             },
           },
@@ -369,9 +416,36 @@ export function buildSeedTemplates(): TemplateRecord[] {
             },
           },
           {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 4),
+              eyebrow: "Counter Promise",
+              heading: "Registered pharmacist guidance on every order",
+              background: "#1A4433",
+              textColor: "#F0E4CC",
+              frames: [
+                {
+                  label: "01 · Cold-Chain Care",
+                  headline: "Temperature-monitored storage",
+                  caption: "Insulins and delicate drops stored strictly within range.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Instant Hold",
+                  headline: "Check stock before you step out",
+                  caption: "Message us on WhatsApp and pick up with zero wait.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
             type: "Timings",
             props: {
-              id: makeBlockId("Timings", 4),
+              id: makeBlockId("Timings", 5),
               heading: "Store Hours",
               note: "Open all 7 days including public holidays.",
               slots: [
@@ -385,7 +459,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "FAQ",
             props: {
-              id: makeBlockId("FAQ", 5),
+              id: makeBlockId("FAQ", 6),
               heading: "Store Information",
               items: [
                 {
@@ -406,7 +480,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Contact",
             props: {
-              id: makeBlockId("Contact", 6),
+              id: makeBlockId("Contact", 7),
               heading: "Visit or Send Enquiry",
               subheading: "Scan UPI at pickup or message us to hold your order.",
               phone: "+91 98201 44556",
@@ -422,10 +496,11 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Footer",
             props: {
-              id: makeBlockId("Footer", 7),
+              id: makeBlockId("Footer", 8),
               businessName: "Seva Jan Aushadhi & Medical Store",
               tagline: "Licensed Retail Pharmacy · Pune",
               background: "#1A4433",
+              textColor: "#FBF7EE",
               hidden: false,
             },
           },
@@ -438,8 +513,14 @@ export function buildSeedTemplates(): TemplateRecord[] {
       name: "Chai & Filter Cafe",
       category: "cafe",
       description:
-        "Menu with prices, food photo gallery, table enquiry, UPI QR payment, and Google Map directions for cafes & bakeries.",
-      specialSections: ["Menu with prices", "Photo gallery", "Table enquiry", "Map & UPI"],
+        "Full-bleed hospitality layout with scroll story, interactive category menu, parallax photo gallery, table enquiry, and UPI QR.",
+      specialSections: [
+        "Full-bleed hero",
+        "Interactive menu",
+        "Scroll reel",
+        "Parallax gallery",
+        "Table booking",
+      ],
       thumbnail:
         "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
       theme: {
@@ -483,6 +564,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
               brandName: "Banyan Tree Cafe",
               ctaText: "Reserve Table",
               ctaHref: "#contact",
+              sticky: true,
               links: [
                 { label: "Menu", href: "#catalogue" },
                 { label: "Gallery", href: "#gallery" },
@@ -497,19 +579,24 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Hero",
             props: {
               id: makeBlockId("Hero", 2),
-              badge: "Koramangala · Freshly Brewed",
+              layout: "fullbleed",
+              badge: "Koramangala · Freshly Roasted",
               title: "Banyan Tree Filter Cafe",
               subtitle:
-                "Fresh Chikmagalur filter coffee, warm Irani bun maska, and crispy snacks served under the trees.",
+                "Fresh Chikmagalur filter coffee, warm Irani bun maska, and crispy tiffin served under the courtyard trees.",
               buttonText: "Book a Table on WhatsApp",
               buttonHref: "https://wa.me/919711233445",
               secondaryText: "See Menu",
               secondaryHref: "#catalogue",
               background: "#1A4433",
               textColor: "#FBF7EE",
-              align: "left",
               imageUrl:
-                "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "₹50", label: "Classic filter kaapi" },
+                { value: "7:30 AM", label: "First pour daily" },
+                { value: "Free Wi-Fi", label: "Courtyard work tables" },
+              ],
               hidden: false,
             },
           },
@@ -552,10 +639,39 @@ export function buildSeedTemplates(): TemplateRecord[] {
             },
           },
           {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 4),
+              eyebrow: "From Estate to Davara",
+              heading: "Roasted every Monday, brewed fresh all week",
+              background: "#1A4433",
+              textColor: "#F0E4CC",
+              frames: [
+                {
+                  label: "01 · Single Origin",
+                  headline: "80:20 Chikmagalur peaberry roast",
+                  caption: "Slow-roasted in small batches for rich caramel crema.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Courtyard Seating",
+                  headline: "Quiet corners for morning catch-ups",
+                  caption: "Pet-friendly outdoor deck with fast Wi-Fi and power outlets.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
             type: "Gallery",
             props: {
-              id: makeBlockId("Gallery", 4),
+              id: makeBlockId("Gallery", 5),
               heading: "Inside the Cafe",
+              subheading: "Warm morning light and fresh brews.",
+              layout: "parallax",
               images: [
                 {
                   url: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
@@ -577,7 +693,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Timings",
             props: {
-              id: makeBlockId("Timings", 5),
+              id: makeBlockId("Timings", 6),
               heading: "Opening Hours",
               note: "Outdoor pet-friendly patio open all day.",
               slots: [
@@ -592,7 +708,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Contact",
             props: {
-              id: makeBlockId("Contact", 6),
+              id: makeBlockId("Contact", 7),
               heading: "Table Enquiry & Directions",
               subheading: "Coming with a group of 4+? Drop a quick enquiry below.",
               phone: "+91 97112 33445",
@@ -608,10 +724,11 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Footer",
             props: {
-              id: makeBlockId("Footer", 7),
+              id: makeBlockId("Footer", 8),
               businessName: "Banyan Tree Filter Cafe",
               tagline: "Koramangala, Bengaluru",
               background: "#1A4433",
+              textColor: "#F0E4CC",
               hidden: false,
             },
           },
@@ -624,8 +741,14 @@ export function buildSeedTemplates(): TemplateRecord[] {
       name: "Studio & Portfolio",
       category: "portfolio",
       description:
-        "Clean personal portfolio for freelancers, consultants, photographers, and designers with About, skills, projects, and resume link.",
-      specialSections: ["About me", "Skills & services", "Project gallery", "Resume & contact"],
+        "Modern editorial studio portfolio for freelancers, agencies, and consultants with scroll reel, parallax case studies, and rate packages.",
+      specialSections: [
+        "Centered showcase hero",
+        "Scroll reel",
+        "Parallax projects",
+        "Package rates",
+        "Contact & UPI",
+      ],
       thumbnail:
         "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
       theme: {
@@ -667,11 +790,12 @@ export function buildSeedTemplates(): TemplateRecord[] {
             props: {
               id: makeBlockId("Navbar", 1),
               brandName: "Aarav Mehta",
-              ctaText: "Download Resume",
-              ctaHref: "#about",
+              ctaText: "Book Intro Call",
+              ctaHref: "#contact",
+              sticky: true,
               links: [
                 { label: "About", href: "#about" },
-                { label: "Skills", href: "#services" },
+                { label: "Packages", href: "#services" },
                 { label: "Projects", href: "#gallery" },
                 { label: "Hire Me", href: "#contact" },
               ],
@@ -683,19 +807,24 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Hero",
             props: {
               id: makeBlockId("Hero", 2),
-              badge: "Mumbai · Open for Projects",
+              layout: "center",
+              badge: "Mumbai · Open for Q1 Projects",
               title: "Aarav Mehta — Product & Brand Designer",
               subtitle:
-                "Helping Indian startups and independent businesses craft fast, trustworthy websites and memorable brand identities.",
+                "Helping startups and independent businesses craft fast, trustworthy websites and memorable brand identities.",
               buttonText: "Chat on WhatsApp",
               buttonHref: "https://wa.me/919811177889",
               secondaryText: "View Projects",
               secondaryHref: "#gallery",
-              background: "#1E293B",
-              textColor: "#FFFFFF",
-              align: "left",
+              background: "#0F172A",
+              textColor: "#F8FAFC",
               imageUrl:
-                "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "40+", label: "Brands launched" },
+                { value: "7 yrs", label: "Product design" },
+                { value: "2 wks", label: "Sprint turnaround" },
+              ],
               hidden: false,
             },
           },
@@ -703,8 +832,10 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "About",
             props: {
               id: makeBlockId("About", 3),
-              heading: "About & Experience",
+              eyebrow: "Background",
+              heading: "Clear thinking, sharp execution",
               body: "Over 7 years working with 40+ D2C brands, clinics, and SaaS teams across Mumbai and Bengaluru. I turn messy ideas into clean, high-converting interfaces.",
+              imageSide: "right",
               highlights: [
                 "Figma, Next.js, Tailwind & Design Systems",
                 "Resume PDF available on request",
@@ -720,8 +851,10 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Services",
             props: {
               id: makeBlockId("Services", 4),
+              eyebrow: "Retainers",
               heading: "Skills & Packages",
-              subheading: "Fixed-scope retainers for founders and teams.",
+              subheading: "Fixed-scope engagements for founders and teams.",
+              layout: "grid",
               items: [
                 {
                   title: "Brand Identity & Logo",
@@ -753,6 +886,8 @@ export function buildSeedTemplates(): TemplateRecord[] {
             props: {
               id: makeBlockId("Gallery", 5),
               heading: "Selected Projects",
+              subheading: "Recent digital products and storefronts.",
+              layout: "parallax",
               images: [
                 {
                   url: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
@@ -772,9 +907,36 @@ export function buildSeedTemplates(): TemplateRecord[] {
             },
           },
           {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 6),
+              eyebrow: "Process",
+              heading: "How a two-week design sprint works",
+              background: "#0F172A",
+              textColor: "#F8FAFC",
+              frames: [
+                {
+                  label: "01 · Discovery",
+                  headline: "Audit your current flows & customer bottlenecks",
+                  caption: "48-hour teardown with crisp wireframe directions.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Delivery",
+                  headline: "Production Figma files & component specs",
+                  caption: "Ready for engineering handoff with zero guesswork.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
             type: "Contact",
             props: {
-              id: makeBlockId("Contact", 6),
+              id: makeBlockId("Contact", 7),
               heading: "Start a Project",
               subheading: "Share your timeline or book an intro call.",
               phone: "+91 98111 77889",
@@ -790,10 +952,11 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Footer",
             props: {
-              id: makeBlockId("Footer", 7),
+              id: makeBlockId("Footer", 8),
               businessName: "Aarav Mehta Studio",
               tagline: "Mumbai · aarav@mehtastudio.in",
-              background: "#1E293B",
+              background: "#0F172A",
+              textColor: "#F8FAFC",
               hidden: false,
             },
           },
@@ -806,12 +969,13 @@ export function buildSeedTemplates(): TemplateRecord[] {
       name: "Glow & Trim Salon",
       category: "salon",
       description:
-        "Services with rate card, lookbook gallery, stylist team, and instant WhatsApp/form booking request for salons & spas.",
+        "Luxury full-bleed salon & service studio template with rate card, scroll lookbook reel, parallax gallery, and instant booking.",
       specialSections: [
-        "Services with prices",
-        "Lookbook gallery",
-        "Stylists",
-        "Booking request",
+        "Full-bleed hero",
+        "Editorial rate card",
+        "Scroll reel",
+        "Parallax lookbook",
+        "Slot booking",
       ],
       thumbnail:
         "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
@@ -856,6 +1020,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
               brandName: "Glow & Trim",
               ctaText: "Book Slot",
               ctaHref: "#contact",
+              sticky: true,
               links: [
                 { label: "Rate Card", href: "#services" },
                 { label: "Gallery", href: "#gallery" },
@@ -870,6 +1035,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Hero",
             props: {
               id: makeBlockId("Hero", 2),
+              layout: "fullbleed",
               badge: "C-Scheme Jaipur · Walk-ins & Bookings",
               title: "Glow & Trim Unisex Salon",
               subtitle:
@@ -880,9 +1046,13 @@ export function buildSeedTemplates(): TemplateRecord[] {
               secondaryHref: "#services",
               background: "#581C38",
               textColor: "#FFFFFF",
-              align: "left",
               imageUrl:
-                "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
+                "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "₹499", label: "Signature haircut" },
+                { value: "10 AM–9 PM", label: "Open all 7 days" },
+                { value: "4.9 ★", label: "Local reviews" },
+              ],
               hidden: false,
             },
           },
@@ -890,8 +1060,10 @@ export function buildSeedTemplates(): TemplateRecord[] {
             type: "Services",
             props: {
               id: makeBlockId("Services", 3),
+              eyebrow: "Menu & Pricing",
               heading: "Salon Rate Card",
               subheading: "Transparent pricing with L'Oréal & Botanical care products.",
+              layout: "editorial-list",
               items: [
                 {
                   title: "Haircut & Wash + Blowdry",
@@ -919,10 +1091,39 @@ export function buildSeedTemplates(): TemplateRecord[] {
             },
           },
           {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 4),
+              eyebrow: "The Studio",
+              heading: "Calm chairs, senior stylists, zero rush",
+              background: "#411228",
+              textColor: "#FDF6F0",
+              frames: [
+                {
+                  label: "01 · Colour Bar",
+                  headline: "Ammonia-free gloss & balayage",
+                  caption: "Custom-blended tones tested for Indian hair textures.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Bridal Lounge",
+                  headline: "Private trial & wedding morning suite",
+                  caption: "Dedicated artist team for brides and families.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
             type: "Gallery",
             props: {
-              id: makeBlockId("Gallery", 4),
+              id: makeBlockId("Gallery", 5),
               heading: "Recent Looks",
+              subheading: "Work from our Jaipur studio.",
+              layout: "parallax",
               images: [
                 {
                   url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
@@ -944,7 +1145,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Timings",
             props: {
-              id: makeBlockId("Timings", 5),
+              id: makeBlockId("Timings", 6),
               heading: "Salon Timings",
               note: "Weekend slots fill fast—reserve 1 day ahead.",
               slots: [
@@ -958,7 +1159,7 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Contact",
             props: {
-              id: makeBlockId("Contact", 6),
+              id: makeBlockId("Contact", 7),
               heading: "Request a Booking",
               subheading: "Pick your service and preferred time—we confirm on WhatsApp.",
               phone: "+91 99280 55667",
@@ -974,10 +1175,11 @@ export function buildSeedTemplates(): TemplateRecord[] {
           {
             type: "Footer",
             props: {
-              id: makeBlockId("Footer", 7),
+              id: makeBlockId("Footer", 8),
               businessName: "Glow & Trim Unisex Salon",
               tagline: "C-Scheme, Jaipur · +91 99280 55667",
               background: "#581C38",
+              textColor: "#FFFFFF",
               hidden: false,
             },
           },
