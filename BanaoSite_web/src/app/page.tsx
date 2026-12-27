@@ -33,53 +33,65 @@ const HERO_PRESETS = [
     id: "clinic",
     label: "Clinic",
     defaultName: "City Care Dental Clinic",
+    tagline: "Gentle, transparent dental & family care with same-day OPD slots.",
     city: "Indiranagar, Bengaluru",
     hours: "Mon–Sat · 9:30 AM – 8:30 PM",
     cta: "Book Appointment",
     services: [
       { name: "General OPD Consultation", price: "₹400" },
       { name: "Dental Scaling & Polish", price: "₹800" },
+      { name: "Root Canal Treatment", price: "₹3,500" },
     ],
     photo: "/images/clinic-hero.jpg",
+    liveHref: "/site/citycare",
   },
   {
     id: "cafe",
     label: "Cafe",
     defaultName: "Banyan Filter Cafe",
+    tagline: "Fresh Chikmagalur filter coffee, warm bun maska & all-day tiffin.",
     city: "Koramangala, Bengaluru",
     hours: "Tue–Sun · 7:30 AM – 10:30 PM",
     cta: "Reserve a Table",
     services: [
       { name: "Madras Filter Coffee", price: "₹50" },
       { name: "Warm Irani Bun Maska", price: "₹75" },
+      { name: "Ghee Podi Mini Idli", price: "₹110" },
     ],
     photo: "/images/cafe-hero.jpg",
+    liveHref: "/site/banyancafe",
   },
   {
     id: "medical",
     label: "Pharmacy",
     defaultName: "Seva Medical Store",
+    tagline: "Genuine medicines, wellness essentials & surgical supplies near you.",
     city: "Station Road, Pune",
     hours: "Open Daily · 8:00 AM – 11:00 PM",
     cta: "Check Stock on WhatsApp",
     services: [
       { name: "Diabetes & BP Care", price: "In Stock" },
-      { name: "Surgical & First Aid", price: "In Stock" },
+      { name: "Baby Care & Nutrition", price: "In Stock" },
+      { name: "First Aid & Surgical", price: "In Stock" },
     ],
     photo: "/images/medical-hero.jpg",
+    liveHref: "/templates",
   },
   {
     id: "salon",
     label: "Salon",
     defaultName: "Glow & Trim Salon",
+    tagline: "Precision haircuts, botanical hair spa & bridal styling studio.",
     city: "C-Scheme, Jaipur",
     hours: "Open Daily · 10:00 AM – 9:00 PM",
     cta: "Request Booking Slot",
     services: [
       { name: "Haircut & Blowdry", price: "₹499" },
+      { name: "Global Hair Colour", price: "₹2,499" },
       { name: "Hydra Glow Facial", price: "₹1,499" },
     ],
     photo: "/images/salon-hero.jpg",
+    liveHref: "/templates",
   },
 ] as const;
 
@@ -184,244 +196,269 @@ export default function HomePage() {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Editorial Interactive Hero — Zero Chips, Clean Hierarchy, Live Studio Stage */}
+        {/* Centered Editorial Hero + Full-Width Interactive Live Website Studio */}
         <section
-          className="relative overflow-hidden"
+          className="relative overflow-hidden pb-16 pt-10 sm:pt-14 md:pb-24"
           style={{
             background:
-              "radial-gradient(ellipse 70% 55% at 75% 25%, rgba(251, 247, 238, 0.85), transparent 70%), radial-gradient(ellipse 50% 45% at 15% 15%, rgba(26, 68, 51, 0.06), transparent 65%)",
+              "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(251, 247, 238, 0.9), transparent 75%), linear-gradient(to right, rgba(26, 68, 51, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(26, 68, 51, 0.035) 1px, transparent 1px)",
+            backgroundSize: "100% 100%, 56px 56px, 56px 56px",
           }}
         >
-          <div className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-18">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-              {/* Left Editorial Copy */}
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-strong)]">
-                  BanaoSite · Made for Indian Businesses
-                </p>
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            {/* Centered Headline Block */}
+            <div className="mx-auto max-w-4xl text-center">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--accent-strong)]">
+                BanaoSite · Form-First Website Builder for India
+              </p>
 
-                <RisingLines
-                  as="h1"
-                  lines={["Your business website,", "banao in minutes."]}
-                  className="hero-headline mt-4 text-[var(--primary)]"
-                />
+              <RisingLines
+                as="h1"
+                accentLastLine
+                lines={["Your business website,", "banao in minutes."]}
+                className="hero-headline mt-4 text-[var(--primary)]"
+              />
 
-                <p className="mt-6 text-lg leading-relaxed text-[var(--text)]/80">
-                  Pick an industry template, fill one 5-minute form, and publish a fast website with WhatsApp, Google Maps, timings, and UPI QR built in.
-                </p>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text)]/80 sm:text-lg">
+                Pick an industry template, fill one 5-minute form, and publish a fast website with WhatsApp, Google Maps, timings, and UPI QR built in.
+              </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-5">
-                  <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
-                    <Link
-                      href="/builder/new"
-                      className="inline-flex items-center gap-2.5 rounded-xl bg-[#C42B1B] px-7 py-4 text-base font-bold text-white shadow-md transition hover:bg-[#a82214]"
-                    >
-                      Start free
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </motion.div>
-
-                  <LinkPreview
-                    href="/templates"
-                    title="5 Industry Templates"
-                    subtitle="Clinic, Medical store, Cafe, Portfolio & Salon"
-                    image="/images/salon-hero.jpg"
-                    className="text-base font-bold text-[var(--primary)] underline decoration-[var(--border)] underline-offset-8 transition hover:decoration-[#C42B1B]"
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
+                <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
+                  <Link
+                    href="/builder/new"
+                    className="inline-flex items-center gap-2.5 rounded-xl bg-[#C42B1B] px-7 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-[#a82214]"
                   >
-                    Explore templates
-                  </LinkPreview>
-                </div>
+                    Start free
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </motion.div>
 
-                {/* Clean Typographic Proof Strip (No Box/Chip Clutter) */}
-                <div className="mt-12 grid grid-cols-3 gap-6 border-t border-[var(--border)] pt-6">
-                  <div>
-                    <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
-                      5 min
-                    </p>
-                    <p className="mt-0.5 text-xs text-[var(--muted)]">
-                      One-form setup
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
-                      12 blocks
-                    </p>
-                    <p className="mt-0.5 text-xs text-[var(--muted)]">
-                      Drag &amp; drop ready
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-display text-2xl font-extrabold text-[var(--primary)]">
-                      ₹0
-                    </p>
-                    <p className="mt-0.5 text-xs text-[var(--muted)]">
-                      Free to publish
-                    </p>
-                  </div>
-                </div>
+                <LinkPreview
+                  href="/templates"
+                  title="5 Industry Templates"
+                  subtitle="Clinic, Medical store, Cafe, Portfolio & Salon"
+                  image="/images/salon-hero.jpg"
+                  className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 text-base font-bold text-[var(--primary)] transition hover:border-[var(--primary)]"
+                >
+                  Explore templates
+                </LinkPreview>
               </div>
+            </div>
 
-              {/* Right Interactive Live Website Studio */}
-              <div className="lg:col-span-7">
-                <HeroZoom className="rounded-3xl">
-                  <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_60px_-15px_rgba(26,68,51,0.18)]">
-                    {/* Interactive Controls Header */}
-                    <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="flex items-center gap-5 overflow-x-auto text-xs font-bold">
-                        {HERO_PRESETS.map((preset, idx) => (
-                          <button
-                            key={preset.id}
-                            type="button"
-                            onClick={() => selectPreset(idx)}
-                            className={`whitespace-nowrap border-b-2 pb-1 transition ${
-                              presetIdx === idx
-                                ? "border-[#C42B1B] text-[var(--primary)]"
-                                : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                            }`}
-                          >
-                            {preset.label}
-                          </button>
-                        ))}
-                      </div>
-
-                      <div className="flex items-center gap-3">
-                        <input
-                          id="hero-sample-name"
-                          type="text"
-                          value={sampleName}
-                          onChange={(e) => setSampleName(e.target.value)}
-                          placeholder="Type your business name..."
-                          aria-label="Try typing your business name"
-                          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1F1D] outline-none focus:border-[#1A4433] sm:w-48"
-                        />
-                        <div className="flex shrink-0 items-center gap-1 border-l border-[var(--border)] pl-3 text-[var(--muted)]">
-                          <button
-                            type="button"
-                            onClick={() => setHeroViewport("desktop")}
-                            aria-label="Desktop preview"
-                            className={`rounded-md p-1.5 transition ${
-                              heroViewport === "desktop"
-                                ? "bg-[#1A4433] text-[#F0E4CC]"
-                                : "hover:text-[var(--primary)]"
-                            }`}
-                          >
-                            <Laptop className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setHeroViewport("mobile")}
-                            aria-label="Mobile preview"
-                            className={`rounded-md p-1.5 transition ${
-                              heroViewport === "mobile"
-                                ? "bg-[#1A4433] text-[#F0E4CC]"
-                                : "hover:text-[var(--primary)]"
-                            }`}
-                          >
-                            <Smartphone className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </div>
+            {/* Wide Interactive Live Website Studio Stage */}
+            <div className="mx-auto mt-10 max-w-5xl">
+              <HeroZoom className="rounded-3xl">
+                <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_28px_70px_-18px_rgba(26,68,51,0.22)]">
+                  {/* Studio Control Toolbar */}
+                  <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 py-3.5 md:flex-row md:items-center md:justify-between">
+                    <div className="flex items-center gap-6 overflow-x-auto text-xs font-bold">
+                      {HERO_PRESETS.map((preset, idx) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => selectPreset(idx)}
+                          className={`whitespace-nowrap border-b-2 pb-1 transition ${
+                            presetIdx === idx
+                              ? "border-[#C42B1B] text-[var(--primary)]"
+                              : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
                     </div>
 
-                    {/* Live Rendered Website Canvas */}
-                    <div className="bg-[var(--bg)]/60 p-4 sm:p-6">
-                      <motion.div
-                        layout
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        className={`mx-auto overflow-hidden rounded-2xl border border-black/10 bg-[#FBF7EE] text-[#1C1F1D] shadow-lg ${
-                          heroViewport === "mobile" ? "max-w-[330px]" : "w-full"
-                        }`}
-                      >
-                        {/* Browser Address Bar */}
-                        <div className="flex items-center justify-between border-b border-black/10 bg-[#F0E4CC]/80 px-4 py-2 text-[11px] text-[#1A4433]">
-                          <span className="font-mono font-semibold truncate">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <label htmlFor="hero-sample-name" className="sr-only">
+                        Business name
+                      </label>
+                      <input
+                        id="hero-sample-name"
+                        type="text"
+                        value={sampleName}
+                        onChange={(e) => setSampleName(e.target.value)}
+                        placeholder="Type your shop name..."
+                        className="min-w-[180px] flex-1 rounded-lg border border-[var(--border)] bg-white px-3 py-1.5 text-xs font-semibold text-[#1C1F1D] outline-none focus:border-[#1A4433] md:w-56 md:flex-none"
+                      />
+
+                      <div className="flex items-center gap-1 border-l border-[var(--border)] pl-3 text-[var(--muted)]">
+                        <button
+                          type="button"
+                          onClick={() => setHeroViewport("desktop")}
+                          aria-label="Desktop preview"
+                          className={`rounded-md p-1.5 transition ${
+                            heroViewport === "desktop"
+                              ? "bg-[#1A4433] text-[#F0E4CC]"
+                              : "hover:text-[var(--primary)]"
+                          }`}
+                        >
+                          <Laptop className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setHeroViewport("mobile")}
+                          aria-label="Mobile preview"
+                          className={`rounded-md p-1.5 transition ${
+                            heroViewport === "mobile"
+                              ? "bg-[#1A4433] text-[#F0E4CC]"
+                              : "hover:text-[var(--primary)]"
+                          }`}
+                        >
+                          <Smartphone className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Live Rendered Website Preview */}
+                  <div className="bg-[var(--bg)]/55 p-4 sm:p-6">
+                    <motion.div
+                      layout
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className={`mx-auto overflow-hidden rounded-2xl border border-black/10 bg-[#FBF7EE] text-[#1C1F1D] shadow-xl ${
+                        heroViewport === "mobile" ? "max-w-[340px]" : "w-full"
+                      }`}
+                    >
+                      {/* Browser Chrome */}
+                      <div className="flex items-center justify-between border-b border-black/10 bg-[#F0E4CC]/85 px-4 py-2 text-[11px] text-[#1A4433]">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="hidden gap-1 sm:flex" aria-hidden="true">
+                            <span className="h-2 w-2 rounded-full bg-[#F23D2A]" />
+                            <span className="h-2 w-2 rounded-full bg-amber-400" />
+                            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                          </span>
+                          <span className="truncate font-mono font-semibold">
                             {previewSlug}.banaosite.in
                           </span>
-                          <Link
-                            href="/site/citycare"
-                            className="shrink-0 font-bold text-[#C42B1B] hover:underline"
-                          >
-                            Open live demo →
-                          </Link>
                         </div>
+                        <Link
+                          href={activePreset.liveHref}
+                          className="shrink-0 font-bold text-[#C42B1B] hover:underline"
+                        >
+                          Open live example →
+                        </Link>
+                      </div>
 
-                        {/* Mini Site Navbar */}
-                        <div className="flex items-center justify-between border-b border-black/5 px-5 py-3">
-                          <span className="font-display text-sm font-extrabold text-[#1A4433] truncate">
-                            {displayTitle}
-                          </span>
-                          <span className="text-xs font-bold text-[#C42B1B]">
+                      {/* Mini Site Header */}
+                      <div className="flex items-center justify-between border-b border-black/5 bg-white px-5 py-3">
+                        <span className="font-display truncate text-sm font-extrabold text-[#1A4433]">
+                          {displayTitle}
+                        </span>
+                        <div className="flex items-center gap-5 text-xs font-semibold text-[#1C1F1D]/70">
+                          {heroViewport === "desktop" && (
+                            <>
+                              <span className="hidden sm:inline">Services</span>
+                              <span className="hidden sm:inline">Timings</span>
+                              <span className="hidden sm:inline">Contact</span>
+                            </>
+                          )}
+                          <span className="font-bold text-[#C42B1B]">
                             {activePreset.cta}
                           </span>
                         </div>
+                      </div>
 
-                        {/* Mini Site Hero Photo + Overlay */}
-                        <div className="relative h-56 overflow-hidden sm:h-64">
+                      {/* Split Mini-Website Body */}
+                      <div
+                        className={`grid items-stretch bg-[#1A4433] text-[#F0E4CC] ${
+                          heroViewport === "mobile" ? "grid-cols-1" : "md:grid-cols-12"
+                        }`}
+                      >
+                        <div
+                          className={`flex flex-col justify-between p-6 sm:p-7 ${
+                            heroViewport === "mobile" ? "" : "md:col-span-6"
+                          }`}
+                        >
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F0E4CC]/75">
+                              {activePreset.city} · {activePreset.hours}
+                            </p>
+                            <h2 className="font-display mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">
+                              {displayTitle}
+                            </h2>
+                            <p className="mt-2.5 text-xs leading-relaxed text-[#F0E4CC]/85 sm:text-sm">
+                              {activePreset.tagline}
+                            </p>
+                          </div>
+
+                          <div className="mt-6 flex flex-wrap items-center gap-4">
+                            <span className="rounded-lg bg-[#F23D2A] px-4 py-2 text-xs font-bold text-white">
+                              {activePreset.cta}
+                            </span>
+                            <span className="text-xs font-bold text-[#F0E4CC] underline underline-offset-4">
+                              Call or Directions
+                            </span>
+                          </div>
+                        </div>
+
+                        <div
+                          className={`relative min-h-[210px] overflow-hidden ${
+                            heroViewport === "mobile" ? "" : "md:col-span-6"
+                          }`}
+                        >
                           <AnimatePresence mode="wait">
                             <motion.img
                               key={activePreset.photo}
                               src={activePreset.photo}
                               alt={activePreset.label}
-                              initial={{ opacity: 0.3, scale: 1.04 }}
+                              initial={{ opacity: 0.25, scale: 1.04 }}
                               animate={{ opacity: 1, scale: 1 }}
-                              exit={{ opacity: 0.3 }}
-                              transition={{ duration: 0.4 }}
+                              exit={{ opacity: 0.25 }}
+                              transition={{ duration: 0.35 }}
                               className="h-full w-full object-cover"
                             />
                           </AnimatePresence>
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#10241B] via-[#10241B]/45 to-transparent" />
-                          <div className="absolute inset-x-5 bottom-5 text-[#F0E4CC]">
-                            <p className="text-[11px] font-medium tracking-wide text-[#F0E4CC]/80">
-                              {activePreset.city} · {activePreset.hours}
-                            </p>
-                            <h2 className="font-display mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">
-                              {displayTitle}
-                            </h2>
-                            <div className="mt-3.5 flex items-center gap-4 text-xs font-bold">
-                              <span className="rounded-lg bg-[#F23D2A] px-3.5 py-2 text-white">
-                                {activePreset.cta}
-                              </span>
-                              <span className="text-[#F0E4CC] underline underline-offset-4">
-                                Call or Map
-                              </span>
-                            </div>
-                          </div>
                         </div>
+                      </div>
 
-                        {/* Clean Service & UPI Strip */}
-                        <div
-                          className={`grid divide-y divide-black/10 bg-white text-xs sm:divide-y-0 ${
-                            heroViewport === "mobile"
-                              ? "grid-cols-1"
-                              : "sm:grid-cols-3 sm:divide-x"
-                          }`}
-                        >
-                          {activePreset.services.map((svc) => (
-                            <div
-                              key={svc.name}
-                              className="flex items-center justify-between px-4 py-3.5"
-                            >
-                              <span className="font-semibold text-[#1C1F1D]">
-                                {svc.name}
-                              </span>
-                              <span className="font-bold text-[#1A4433]">
-                                {svc.price}
-                              </span>
-                            </div>
-                          ))}
-                          <div className="flex items-center justify-between px-4 py-3.5">
+                      {/* Mini-Site Services & UPI Row */}
+                      <div
+                        className={`grid divide-y divide-black/10 bg-white text-xs sm:divide-y-0 ${
+                          heroViewport === "mobile"
+                            ? "grid-cols-1"
+                            : "sm:grid-cols-3 sm:divide-x"
+                        }`}
+                      >
+                        {activePreset.services.map((svc) => (
+                          <div
+                            key={svc.name}
+                            className="flex items-center justify-between px-4 py-3"
+                          >
                             <span className="font-semibold text-[#1C1F1D]">
-                              Pay at desk
+                              {svc.name}
                             </span>
-                            <span className="font-mono text-[11px] font-bold text-[#C42B1B]">
-                              {previewSlug}@upi
+                            <span className="font-bold text-[#1A4433]">
+                              {svc.price}
                             </span>
                           </div>
-                        </div>
-                      </motion.div>
-                    </div>
+                        ))}
+                      </div>
+                    </motion.div>
                   </div>
-                </HeroZoom>
+                </div>
+              </HeroZoom>
+            </div>
+
+            {/* Clean Architectural Proof Row */}
+            <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 divide-x divide-[var(--border)] border-y border-[var(--border)] py-5 text-center">
+              <div>
+                <p className="font-display text-2xl font-extrabold text-[var(--primary)] sm:text-3xl">
+                  5 min
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">One-form setup</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-extrabold text-[var(--primary)] sm:text-3xl">
+                  12 blocks
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">Drag &amp; drop editor</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-extrabold text-[var(--primary)] sm:text-3xl">
+                  ₹0
+                </p>
+                <p className="mt-0.5 text-xs text-[var(--muted)]">Free to publish</p>
               </div>
             </div>
           </div>
@@ -564,11 +601,10 @@ export default function HomePage() {
                         key={opt.id}
                         type="button"
                         onClick={() => setDemoTheme(opt.id)}
-                        className={`border-b-2 pb-1 transition ${
-                          demoTheme === opt.id
-                            ? "border-[#C42B1B] text-[var(--primary)]"
-                            : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                        }`}
+                        className={`border-b-2 pb-1 transition ${demoTheme === opt.id
+                          ? "border-[#C42B1B] text-[var(--primary)]"
+                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                          }`}
                       >
                         {opt.label}
                       </button>
@@ -584,22 +620,20 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setDemoFont("display")}
-                      className={`border-b-2 pb-1 transition ${
-                        demoFont === "display"
-                          ? "border-[#C42B1B] text-[var(--primary)]"
-                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                      }`}
+                      className={`border-b-2 pb-1 transition ${demoFont === "display"
+                        ? "border-[#C42B1B] text-[var(--primary)]"
+                        : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                        }`}
                     >
                       Modern Display
                     </button>
                     <button
                       type="button"
                       onClick={() => setDemoFont("serif")}
-                      className={`border-b-2 pb-1 transition ${
-                        demoFont === "serif"
-                          ? "border-[#C42B1B] text-[var(--primary)]"
-                          : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                      }`}
+                      className={`border-b-2 pb-1 transition ${demoFont === "serif"
+                        ? "border-[#C42B1B] text-[var(--primary)]"
+                        : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                        }`}
                     >
                       Editorial Serif
                     </button>
