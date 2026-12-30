@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 
 export function CurvedTextBadge({
@@ -15,6 +15,12 @@ export function CurvedTextBadge({
   const id = useId().replace(/:/g, "");
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -29,7 +35,7 @@ export function CurvedTextBadge({
     >
       <motion.svg
         viewBox="0 0 140 140"
-        style={reduce ? undefined : { rotate }}
+        style={mounted && !reduce ? { rotate } : undefined}
         className="h-full w-full"
         aria-hidden="true"
       >
@@ -60,6 +66,11 @@ export function CurvedWaveText({
 }) {
   const id = useId().replace(/:/g, "");
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <div className="w-full overflow-hidden border-y border-[var(--border)] bg-[var(--surface)] py-2 text-[var(--primary)]/75 select-none">
@@ -77,7 +88,7 @@ export function CurvedWaveText({
         >
           <textPath href={`#wave-${id}`} startOffset="0%">
             {text.repeat(2)}
-            {!reduce && (
+            {mounted && !reduce && (
               <animate
                 attributeName="startOffset"
                 from="0%"

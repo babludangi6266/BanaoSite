@@ -99,6 +99,13 @@ export const api = {
     setStoredToken(data.token);
     return data;
   },
+  getPublicConfig() {
+    return apiFetch<{
+      googleClientId: string | null;
+      razorpayKeyId: string | null;
+      demoLoginEnabled: boolean;
+    }>("/api/auth/config");
+  },
   me() {
     return apiFetch<{ user: UserRecord; subscription: SubscriptionRecord | null }>(
       "/api/auth/me",

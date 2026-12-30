@@ -29,7 +29,8 @@ declare global {
   }
 }
 
-const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim() || "";
+const BUILD_GOOGLE_CLIENT_ID =
+  process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID?.trim() || "";
 
 export function GoogleSignInButton({
   fallbackEmail,
@@ -45,8 +46,32 @@ export function GoogleSignInButton({
   onError: (msg: string) => void;
 }) {
   const buttonContainerRef = useRef<HTMLDivElement>(null);
+  const [clientId, setClientId] = useState<string>(BUILD_GOOGLE_CLIENT_ID);
+  const [configChecked, setConfigChecked] = useState<boolean>(
+    Boolean(BUILD_GOOGLE_CLIENT_ID),
+  );
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
+
+  // If NEXT_PUBLIC_GOOGLE_CLIENT_ID wasn't baked in at build time (e.g. set only as Runtime variable),
+  // fetch the public Google Client ID from the backend at runtime.
+  useEffect(() => {
+    if (BUILD_GOOGLE_CLIENT_ID) return;
+    let active = true;
+    api
+      .getPublicConfig()
+      .then((cfg) => {
+        if (!active) return;
+        if (cfg.googleClientId) setClientId(cfg.googleClientId);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setConfigChecked(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleCredential = useCallback(
     async (credential?: string) => {
@@ -71,11 +96,11 @@ export function GoogleSignInButton({
   const renderGoogleButton = useCallback(() => {
     const gsi = window.google?.accounts?.id;
     const container = buttonContainerRef.current;
-    if (!gsi || !container || !GOOGLE_CLIENT_ID) return;
+    if (!gsi || !container || !clientId) return;
 
     container.innerHTML = "";
     gsi.initialize({
-      client_id: GOOGLE_CLIENT_ID,
+      client_id: clientId,
       callback: (res) => {
         void handleCredential(res.credential);
       },
@@ -87,15 +112,15 @@ export function GoogleSignInButton({
       shape: "rectangular",
       width: Math.min(360, container.clientWidth || 340),
     });
-  }, [handleCredential]);
+  }, [clientId, handleCredential]);
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID) return;
+    if (!clientId) return;
     if (window.google?.accounts?.id) {
       setScriptLoaded(true);
       renderGoogleButton();
     }
-  }, [renderGoogleButton, scriptLoaded]);
+  }, [clientId, renderGoogleButton, scriptLoaded]);
 
   async function handleDevFallback() {
     setSigningIn(true);
@@ -113,7 +138,15 @@ export function GoogleSignInButton({
     }
   }
 
-  if (!GOOGLE_CLIENT_ID) {
+  if (!configChecked) {
+    return (
+      <div className="flex h-[44px] w-full items-center justify-center rounded-xl border border-[var(--border)] bg-white text-xs font-semibold text-[var(--muted)]">
+        Loading Google Sign-In...
+      </div>
+    );
+  }
+
+  if (!clientId) {
     return (
       <button
         type="button"

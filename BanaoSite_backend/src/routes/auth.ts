@@ -175,6 +175,16 @@ router.post("/google", async (req, res) => {
   }
 });
 
+router.get("/config", (_req, res) => {
+  res.json({
+    googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || null,
+    razorpayKeyId: process.env.RAZORPAY_KEY_ID?.trim() || null,
+    demoLoginEnabled:
+      process.env.NODE_ENV !== "production" ||
+      process.env.ALLOW_DEMO_LOGIN === "true",
+  });
+});
+
 router.get("/me", requireAuth, async (req: AuthenticatedRequest, res) => {
   const subscription = await store.getLatestSubscription(req.user!.id);
   res.json({ user: req.user, subscription });

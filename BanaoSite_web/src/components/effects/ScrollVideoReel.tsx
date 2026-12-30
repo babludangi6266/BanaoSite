@@ -61,7 +61,14 @@ const GRAVITY_WORDS = [
 function GravityTextCanvas() {
   const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const shouldReduce = mounted && Boolean(reduce);
 
   useEffect(() => {
     if (reduce || !stageRef.current) return;
@@ -197,7 +204,7 @@ function GravityTextCanvas() {
     return () => cleanup?.();
   }, [inView, reduce]);
 
-  if (reduce) {
+  if (shouldReduce) {
     return (
       <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-[#efe7d8]/80">
         {GRAVITY_WORDS.map((word) => (
