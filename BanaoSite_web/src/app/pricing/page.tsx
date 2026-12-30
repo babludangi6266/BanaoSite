@@ -104,14 +104,14 @@ export default function PricingPage() {
     setStatusMsg(null);
 
     try {
-      let currentUser = await api
+      const currentUser = await api
         .me()
         .then((r) => r.user)
         .catch(() => null);
 
       if (!currentUser) {
-        const demo = await api.demoLogin();
-        currentUser = demo.user;
+        router.push("/login");
+        return;
       }
 
       const checkout = await api.createCheckout(planId, billing);

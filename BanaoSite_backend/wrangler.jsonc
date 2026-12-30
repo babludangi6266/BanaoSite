@@ -7,7 +7,6 @@
   "keep_vars": true,
   "vars": {
     "NODE_ENV": "production",
-    "ALLOW_DEMO_LOGIN": "true",
     "FRONTEND_URL": "https://banaosite.babludangi2000.workers.dev"
   }
 }

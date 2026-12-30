@@ -21,6 +21,7 @@ import { SiteCard } from "@/components/dashboard/SiteCard";
 import { EnquiriesPanel } from "@/components/dashboard/EnquiriesPanel";
 import {
   ConfirmDeleteModal,
+  CustomDomainModal,
   QuickEditSiteModal,
   ShareQrModal,
 } from "@/components/dashboard/DashboardModals";
@@ -54,6 +55,7 @@ export default function DashboardPage() {
   const [toast, setToast] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
   const [editingSite, setEditingSite] = useState<SiteRecord | null>(null);
+  const [domainSite, setDomainSite] = useState<SiteRecord | null>(null);
   const [sharingSite, setSharingSite] = useState<SiteRecord | null>(null);
   const [deletingSite, setDeletingSite] = useState<SiteRecord | null>(null);
   const [deletingBusy, setDeletingBusy] = useState(false);
@@ -87,15 +89,6 @@ export default function DashboardPage() {
   useEffect(() => {
     void loadAll();
   }, []);
-
-  async function handleDemoSignIn() {
-    try {
-      await api.demoLogin();
-      await loadAll();
-    } catch (err) {
-      showToast((err as Error).message, "err");
-    }
-  }
 
   async function handlePublishToggle(site: SiteRecord) {
     setBusySiteId(site.id);
@@ -201,18 +194,11 @@ export default function DashboardPage() {
                 }}
               />
               <div className="flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleDemoSignIn}
-                  className="rounded-xl bg-[#1A4433] px-5 py-3 text-sm font-bold text-[#F0E4CC] hover:opacity-90"
-                >
-                  1-Click Demo Owner Sign-in
-                </button>
                 <Link
                   href="/login"
-                  className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-bold text-[#1C1F1D] hover:bg-slate-50"
+                  className="rounded-xl bg-[#1A4433] px-5 py-3 text-sm font-bold text-[#F0E4CC] hover:opacity-90"
                 >
-                  Email OTP Sign-in
+                  Sign in with Email OTP
                 </Link>
               </div>
             </div>
@@ -409,6 +395,7 @@ export default function DashboardPage() {
                         isBusy={busySiteId === site.id}
                         onPublishToggle={handlePublishToggle}
                         onQuickEdit={setEditingSite}
+                        onCustomDomain={setDomainSite}
                         onShare={setSharingSite}
                         onRequestDelete={setDeletingSite}
                       />
@@ -493,10 +480,26 @@ export default function DashboardPage() {
         />
       )}
 
+      {domainSite && (
+        <CustomDomainModal
+          site={domainSite}
+          onClose={() => setDomainSite(null)}
+          onUpdated={async (updated, message) => {
+            setDomainSite(updated);
+            if (message) showToast(message);
+            await loadAll();
+          }}
+        />
+      )}
+
       {sharingSite && (
         <ShareQrModal
           site={sharingSite}
-          liveUrl={`${origin}/site/${sharingSite.subdomain}`}
+          liveUrl={
+            sharingSite.customDomain && sharingSite.customDomainStatus === "active"
+              ? `https://${sharingSite.customDomain}`
+              : `${origin}/site/${sharingSite.subdomain}`
+          }
           onClose={() => setSharingSite(null)}
         />
       )}

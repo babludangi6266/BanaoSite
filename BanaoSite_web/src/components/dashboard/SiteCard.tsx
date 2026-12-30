@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Globe,
   Inbox,
+  Link2,
   QrCode,
   SlidersHorizontal,
   Trash2,
@@ -20,6 +21,7 @@ export function SiteCard({
   isBusy,
   onPublishToggle,
   onQuickEdit,
+  onCustomDomain,
   onShare,
   onRequestDelete,
 }: {
@@ -28,6 +30,7 @@ export function SiteCard({
   isBusy: boolean;
   onPublishToggle: (site: SiteRecord) => void;
   onQuickEdit: (site: SiteRecord) => void;
+  onCustomDomain: (site: SiteRecord) => void;
   onShare: (site: SiteRecord) => void;
   onRequestDelete: (site: SiteRecord) => void;
 }) {
@@ -80,7 +83,9 @@ export function SiteCard({
               {site.businessInfo.businessName}
             </h2>
             <p className="truncate font-mono text-xs text-white/85">
-              /site/{site.subdomain}
+              {site.customDomain
+                ? `${site.customDomain} · /site/${site.subdomain}`
+                : `/site/${site.subdomain}`}
             </p>
           </div>
         </div>
@@ -147,6 +152,15 @@ export function SiteCard({
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           Quick Edit
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onCustomDomain(site)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-white px-3.5 py-2 text-xs font-bold text-[#1C1F1D] transition hover:bg-slate-50"
+        >
+          <Link2 className="h-3.5 w-3.5" />
+          {site.customDomain ? "Domain" : "Connect Domain"}
         </button>
 
         <button

@@ -78,6 +78,8 @@ export interface SiteRecord {
   ownerId: string;
   templateId: string;
   subdomain: string;
+  customDomain?: string | null;
+  customDomainStatus?: "pending" | "active" | null;
   businessInfo: BusinessInfo;
   draft: PuckData;
   published: PuckData | null;

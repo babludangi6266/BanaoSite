@@ -54,10 +54,16 @@ export function middleware(req: NextRequest) {
         if (sub && sub !== "www" && !sub.includes(".")) {
           subdomain = sub;
         }
+      } else {
+        // External customer custom domain (e.g. punebakery.in or www.punebakery.in)
+        subdomain = hostname.replace(/^www\./, "");
       }
     } else if (parts.length >= 3 && !hostname.startsWith("www.")) {
       // Fallback for custom root domain without NEXT_PUBLIC_ROOT_DOMAIN set
       subdomain = parts[0];
+    } else if (parts.length >= 2) {
+      // External customer apex or www custom domain
+      subdomain = hostname.replace(/^www\./, "");
     }
   }
 

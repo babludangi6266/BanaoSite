@@ -403,6 +403,42 @@ class Store {
     return this.readLocal().sites.find((s) => s.subdomain === normalized) ?? null;
   }
 
+  async getSiteByCustomDomain(domain: string): Promise<SiteRecord | null> {
+    const normalized = domain.trim().toLowerCase().replace(/^www\./, "");
+    if (!normalized) return null;
+    if (this.db) {
+      return this.db
+        .collection<SiteRecord>("sites")
+        .findOne({ customDomain: normalized }, { projection: { _id: 0 } });
+    }
+    return (
+      this.readLocal().sites.find(
+        (s) => (s.customDomain || "").toLowerCase() === normalized,
+      ) ?? null
+    );
+  }
+
+  async getSiteBySubdomainOrDomain(identifier: string): Promise<SiteRecord | null> {
+    const raw = identifier.trim().toLowerCase().replace(/^www\./, "");
+    if (!raw) return null;
+    const sub = raw.replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    if (this.db) {
+      return this.db
+        .collection<SiteRecord>("sites")
+        .findOne(
+          { $or: [{ subdomain: sub }, { customDomain: raw }] },
+          { projection: { _id: 0 } },
+        );
+    }
+    return (
+      this.readLocal().sites.find(
+        (s) =>
+          s.subdomain === sub ||
+          (s.customDomain || "").toLowerCase() === raw,
+      ) ?? null
+    );
+  }
+
   async createSite(site: SiteRecord): Promise<SiteRecord> {
     if (this.db) {
       await this.db.collection<SiteRecord>("sites").insertOne({ ...site });

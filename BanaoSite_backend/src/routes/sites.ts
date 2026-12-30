@@ -78,10 +78,45 @@ const UpdateSiteSchema = z.object({
   rehydrateFromBusinessInfo: z.boolean().optional(),
 });
 
-// Public endpoint to render a published site by subdomain (no editor/draft data leaked)
+const DOMAIN_REGEX =
+  /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+function normalizeCustomDomain(input: string): string {
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, "")
+    .split("/")[0]
+    .split(":")[0]
+    .replace(/^www\./, "")
+    .replace(/\.+$/, "");
+}
+
+async function queryDoh(
+  name: string,
+  type: "A" | "CNAME",
+): Promise<string[]> {
+  try {
+    const res = await fetch(
+      `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`,
+      { headers: { Accept: "application/dns-json" } },
+    );
+    if (!res.ok) return [];
+    const data = (await res.json()) as {
+      Answer?: Array<{ type: number; data: string }>;
+    };
+    const wantType = type === "A" ? 1 : 5;
+    return (data.Answer || [])
+      .filter((a) => a.type === wantType && a.data)
+      .map((a) => a.data.trim().replace(/\.+$/, "").toLowerCase());
+  } catch {
+    return [];
+  }
+}
+
+// Public endpoint to render a published site by subdomain or custom domain (no editor/draft data leaked)
 router.get("/public/:subdomain", async (req, res) => {
-  const subdomain = slugifySubdomain(req.params.subdomain);
-  const site = await store.getSiteBySubdomain(subdomain);
+  const site = await store.getSiteBySubdomainOrDomain(req.params.subdomain);
   if (!site || !site.published) {
     res.status(404).json({ error: "Published site not found" });
     return;
@@ -91,6 +126,8 @@ router.get("/public/:subdomain", async (req, res) => {
     site: {
       id: site.id,
       subdomain: site.subdomain,
+      customDomain: site.customDomain ?? null,
+      customDomainStatus: site.customDomainStatus ?? null,
       businessName: site.businessInfo.businessName,
       published: site.published,
       theme: site.theme,
@@ -274,6 +311,121 @@ router.post("/:id/unpublish", requireAuth, async (req: AuthenticatedRequest, res
   const updated = await store.updateSite(site.id, {
     published: null,
     publishedAt: null,
+  });
+  res.json({ site: updated });
+});
+
+router.put("/:id/domain", requireAuth, async (req: AuthenticatedRequest, res) => {
+  const site = await store.getSiteById(String(req.params.id));
+  if (!site) {
+    res.status(404).json({ error: "Site not found" });
+    return;
+  }
+  if (site.ownerId !== req.user!.id) {
+    res.status(403).json({ error: "You do not own this site" });
+    return;
+  }
+
+  const rawDomain = typeof req.body?.domain === "string" ? req.body.domain : "";
+  const domain = normalizeCustomDomain(rawDomain);
+  if (!domain || domain.length > 253 || !DOMAIN_REGEX.test(domain)) {
+    res.status(400).json({
+      error: "Please enter a valid domain name such as mybusiness.com",
+    });
+    return;
+  }
+  if (
+    domain.endsWith(".workers.dev") ||
+    domain.endsWith(".localhost") ||
+    domain === "localhost"
+  ) {
+    res.status(400).json({
+      error: "Please enter your own domain name (not a platform address).",
+    });
+    return;
+  }
+
+  const existing = await store.getSiteByCustomDomain(domain);
+  if (existing && existing.id !== site.id) {
+    res.status(409).json({
+      error: "This domain is already connected to another website.",
+    });
+    return;
+  }
+
+  const updated = await store.updateSite(site.id, {
+    customDomain: domain,
+    customDomainStatus: "pending",
+  });
+  res.json({ site: updated });
+});
+
+router.post("/:id/domain/verify", requireAuth, async (req: AuthenticatedRequest, res) => {
+  const site = await store.getSiteById(String(req.params.id));
+  if (!site) {
+    res.status(404).json({ error: "Site not found" });
+    return;
+  }
+  if (site.ownerId !== req.user!.id) {
+    res.status(403).json({ error: "You do not own this site" });
+    return;
+  }
+  if (!site.customDomain) {
+    res.status(400).json({ error: "No custom domain configured on this site" });
+    return;
+  }
+
+  const domain = site.customDomain.toLowerCase();
+  const [apexA, apexCname, wwwA, wwwCname] = await Promise.all([
+    queryDoh(domain, "A"),
+    queryDoh(domain, "CNAME"),
+    queryDoh(`www.${domain}`, "A"),
+    queryDoh(`www.${domain}`, "CNAME"),
+  ]);
+
+  const expectedIp = (process.env.CUSTOM_DOMAIN_IP || "").trim();
+  const expectedCname = (
+    process.env.CUSTOM_DOMAIN_CNAME || "banaosite.babludangi2000.workers.dev"
+  )
+    .trim()
+    .toLowerCase();
+
+  const aRecords = Array.from(new Set([...apexA, ...wwwA]));
+  const cnameRecords = Array.from(new Set([...apexCname, ...wwwCname]));
+
+  const matchesCname =
+    Boolean(expectedCname) && cnameRecords.includes(expectedCname);
+  const matchesA = Boolean(expectedIp) && aRecords.includes(expectedIp);
+  const verified = matchesCname || matchesA;
+
+  const updated = await store.updateSite(site.id, {
+    customDomainStatus: verified ? "active" : "pending",
+  });
+
+  res.json({
+    site: updated,
+    verified,
+    records: {
+      a: aRecords,
+      cname: cnameRecords,
+    },
+  });
+});
+
+router.delete("/:id/domain", requireAuth, async (req: AuthenticatedRequest, res) => {
+  const site = await store.getSiteById(String(req.params.id));
+  if (!site) {
+    res.status(404).json({ error: "Site not found" });
+    return;
+  }
+  if (site.ownerId !== req.user!.id) {
+    res.status(403).json({ error: "You do not own this site" });
+    return;
+  }
+
+  const updated = await store.updateSite(site.id, {
+    customDomain: null,
+    customDomainStatus: null,
   });
   res.json({ site: updated });
 });

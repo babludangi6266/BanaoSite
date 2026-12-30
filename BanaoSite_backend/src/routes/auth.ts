@@ -119,24 +119,6 @@ router.post("/verify-otp", async (req, res) => {
   res.json({ user, token });
 });
 
-router.post("/demo", async (_req, res) => {
-  const allowDemo =
-    process.env.NODE_ENV !== "production" ||
-    process.env.ALLOW_DEMO_LOGIN === "true";
-  if (!allowDemo) {
-    res.status(403).json({ error: "Demo login is disabled in production" });
-    return;
-  }
-
-  const user = await store.createOrGetUser(
-    "demo@banaosite.in",
-    "Demo Business Owner",
-  );
-  const token = signAuthToken(user.id);
-  setAuthCookie(res, token);
-  res.json({ user, token });
-});
-
 router.post("/google", async (req, res) => {
   const parsed = GoogleAuthSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -179,9 +161,10 @@ router.get("/config", (_req, res) => {
   res.json({
     googleClientId: process.env.GOOGLE_CLIENT_ID?.trim() || null,
     razorpayKeyId: process.env.RAZORPAY_KEY_ID?.trim() || null,
-    demoLoginEnabled:
-      process.env.NODE_ENV !== "production" ||
-      process.env.ALLOW_DEMO_LOGIN === "true",
+    customDomainIp: process.env.CUSTOM_DOMAIN_IP?.trim() || null,
+    customDomainCname:
+      process.env.CUSTOM_DOMAIN_CNAME?.trim() ||
+      "banaosite.babludangi2000.workers.dev",
   });
 });
 

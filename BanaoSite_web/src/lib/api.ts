@@ -80,14 +80,6 @@ export const api = {
     setStoredToken(data.token);
     return data;
   },
-  async demoLogin() {
-    const data = await apiFetch<{ user: UserRecord; token: string }>(
-      "/api/auth/demo",
-      { method: "POST" },
-    );
-    setStoredToken(data.token);
-    return data;
-  },
   async googleLogin(payload: { idToken?: string; email?: string; name?: string }) {
     const data = await apiFetch<{ user: UserRecord; token: string }>(
       "/api/auth/google",
@@ -103,7 +95,8 @@ export const api = {
     return apiFetch<{
       googleClientId: string | null;
       razorpayKeyId: string | null;
-      demoLoginEnabled: boolean;
+      customDomainIp: string | null;
+      customDomainCname: string;
     }>("/api/auth/config");
   },
   me() {
@@ -180,6 +173,30 @@ export const api = {
     return apiFetch<{ ok: boolean }>(`/api/sites/${encodeURIComponent(id)}`, {
       method: "DELETE",
     });
+  },
+  setCustomDomain(id: string, domain: string) {
+    return apiFetch<{ site: SiteRecord }>(
+      `/api/sites/${encodeURIComponent(id)}/domain`,
+      {
+        method: "PUT",
+        body: JSON.stringify({ domain }),
+      },
+    );
+  },
+  verifyCustomDomain(id: string) {
+    return apiFetch<{
+      site: SiteRecord;
+      verified: boolean;
+      records: { a: string[]; cname: string[] };
+    }>(`/api/sites/${encodeURIComponent(id)}/domain/verify`, {
+      method: "POST",
+    });
+  },
+  removeCustomDomain(id: string) {
+    return apiFetch<{ site: SiteRecord }>(
+      `/api/sites/${encodeURIComponent(id)}/domain`,
+      { method: "DELETE" },
+    );
   },
 
   // Public site

@@ -46,19 +46,6 @@ export default function LoginPage() {
     }
   }
 
-  async function handleDemoLogin() {
-    setBusy(true);
-    setError("");
-    try {
-      await api.demoLogin();
-      router.push("/dashboard");
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
   return (
     <div className="min-h-screen flex flex-col">
       <PublicHeader />
@@ -144,23 +131,13 @@ export default function LoginPage() {
             <div className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <div className="space-y-3">
-            <GoogleSignInButton
-              fallbackEmail={email}
-              fallbackName={name}
-              disabled={busy}
-              onSuccess={() => router.push("/dashboard")}
-              onError={setError}
-            />
-            <button
-              type="button"
-              disabled={busy}
-              onClick={handleDemoLogin}
-              className="w-full rounded-xl bg-[#1A4433] px-4 py-2.5 text-sm font-bold text-[#F0E4CC] hover:opacity-90"
-            >
-              1-Click Demo Owner Sign-in
-            </button>
-          </div>
+          <GoogleSignInButton
+            fallbackEmail={email}
+            fallbackName={name}
+            disabled={busy}
+            onSuccess={() => router.push("/dashboard")}
+            onError={setError}
+          />
         </div>
       </main>
 

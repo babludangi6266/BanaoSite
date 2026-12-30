@@ -1,8 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { Check, Copy, ExternalLink, MessageCircle, Trash2, X } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Globe,
+  Link2,
+  MessageCircle,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+  X,
+} from "lucide-react";
 import { api } from "@/lib/api";
 import type { BusinessInfo, SiteRecord } from "@/lib/types";
 
@@ -340,6 +352,289 @@ export function ConfirmDeleteModal({
             className="rounded-xl bg-[#C42B1B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#a82214] disabled:opacity-60"
           >
             {deleting ? "Deleting..." : "Yes, Delete Permanently"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CustomDomainModal({
+  site,
+  onClose,
+  onUpdated,
+}: {
+  site: SiteRecord;
+  onClose: () => void;
+  onUpdated: (updated: SiteRecord, message?: string) => void;
+}) {
+  const [domain, setDomain] = useState(site.customDomain || "");
+  const [saving, setSaving] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const [error, setError] = useState("");
+  const [statusNote, setStatusNote] = useState("");
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const [dnsTargets, setDnsTargets] = useState<{
+    ip: string | null;
+    cname: string;
+  }>({
+    ip: null,
+    cname: "banaosite.babludangi2000.workers.dev",
+  });
+
+  useEffect(() => {
+    api
+      .getPublicConfig()
+      .then((cfg) => {
+        setDnsTargets({
+          ip: cfg.customDomainIp ?? null,
+          cname: cfg.customDomainCname || "banaosite.babludangi2000.workers.dev",
+        });
+      })
+      .catch(() => {
+        // Fallback defaults already set
+      });
+  }, []);
+
+  async function copyText(key: string, value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1800);
+    } catch {
+      // Clipboard fallback ignored
+    }
+  }
+
+  async function handleSaveDomain(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setError("");
+    setStatusNote("");
+    try {
+      const res = await api.setCustomDomain(site.id, domain);
+      setDomain(res.site.customDomain || "");
+      onUpdated(res.site, "Custom domain saved. Point your DNS records below, then click Check DNS.");
+    } catch (err) {
+      setError((err as Error).message || "Could not save custom domain");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function handleVerify() {
+    setVerifying(true);
+    setError("");
+    setStatusNote("");
+    try {
+      const res = await api.verifyCustomDomain(site.id);
+      if (res.verified) {
+        onUpdated(res.site, `DNS verified for ${res.site.customDomain}!`);
+      } else {
+        const found = [...res.records.cname, ...res.records.a].join(", ");
+        setStatusNote(
+          found
+            ? `DNS not pointing here yet (currently resolves to: ${found}). DNS changes can take 5-30 minutes.`
+            : "No matching A or CNAME record found yet. Save the record at your domain registrar and retry in a few minutes.",
+        );
+        onUpdated(res.site);
+      }
+    } catch (err) {
+      setError((err as Error).message || "Could not verify DNS");
+    } finally {
+      setVerifying(false);
+    }
+  }
+
+  async function handleRemove() {
+    setRemoving(true);
+    setError("");
+    setStatusNote("");
+    try {
+      const res = await api.removeCustomDomain(site.id);
+      setDomain("");
+      onUpdated(res.site, "Custom domain disconnected.");
+    } catch (err) {
+      setError((err as Error).message || "Could not disconnect domain");
+    } finally {
+      setRemoving(false);
+    }
+  }
+
+  const activeDomain = site.customDomain || domain.trim();
+  const isVerified = site.customDomainStatus === "active";
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
+      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 text-[var(--text)] shadow-2xl sm:p-8">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div className="flex items-start gap-3">
+            <div className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#1A4433]/10 text-[#1A4433]">
+              <Globe className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent-strong)]">
+                Custom Domain
+              </p>
+              <h3 className="font-display text-xl font-extrabold text-[var(--primary)]">
+                Put your website on your own domain
+              </h3>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close custom domain modal"
+            className="rounded-xl border border-[var(--border)] p-1.5"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+          <strong>{site.businessInfo.businessName}</strong> is currently on a temporary address,{" "}
+          <code className="rounded bg-black/5 px-1.5 py-0.5 text-xs font-semibold text-[var(--primary)]">
+            /site/{site.subdomain}
+          </code>
+          . Connect your own domain so visitors find you at your name.
+        </p>
+
+        <form onSubmit={handleSaveDomain} className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div className="relative flex-1">
+            <Link2 className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-[var(--muted)]" />
+            <input
+              type="text"
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+              placeholder="e.g. mybusiness.in"
+              className="w-full rounded-xl border border-[var(--border)] bg-white py-2.5 pr-3 pl-10 text-sm text-[#1C1F1D] outline-none focus:border-[#1A4433]"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={saving || !domain.trim()}
+            className="rounded-xl bg-[#1A4433] px-5 py-2.5 text-xs font-bold text-[#F0E4CC] hover:opacity-90 disabled:opacity-60"
+          >
+            {saving ? "Saving..." : site.customDomain ? "Update Domain" : "Connect Domain"}
+          </button>
+        </form>
+
+        {site.customDomain && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-white px-4 py-3 text-xs text-[#1C1F1D]">
+            <div className="flex items-center gap-2">
+              {isVerified ? (
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              ) : (
+                <RefreshCw className="h-4 w-4 text-amber-600" />
+              )}
+              <span className="font-mono font-bold">{site.customDomain}</span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  isVerified
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-amber-100 text-amber-800"
+                }`}
+              >
+                {isVerified ? "DNS Active" : "Waiting for DNS"}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={verifying}
+                onClick={handleVerify}
+                className="inline-flex items-center gap-1 rounded-lg bg-[#1A4433] px-3 py-1.5 font-bold text-[#F0E4CC] hover:opacity-90 disabled:opacity-60"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${verifying ? "animate-spin" : ""}`} />
+                {verifying ? "Checking..." : "Check DNS"}
+              </button>
+              <button
+                type="button"
+                disabled={removing}
+                onClick={handleRemove}
+                className="rounded-lg border border-red-200 px-3 py-1.5 font-bold text-red-700 hover:bg-red-50 disabled:opacity-60"
+              >
+                {removing ? "Removing..." : "Disconnect"}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="mt-5 rounded-2xl border border-[var(--border)] bg-[var(--bg)]/60 p-4 text-xs leading-relaxed">
+          <p className="font-bold text-[var(--primary)]">
+            DNS setup at your domain provider (GoDaddy, Namecheap, Hostinger, Cloudflare)
+          </p>
+          <p className="mt-1 text-[var(--muted)]">
+            {dnsTargets.ip
+              ? `Point the A record of ${activeDomain || "your domain"} (and www) to the IP below, or add a CNAME record to ${dnsTargets.cname}.`
+              : `Add the CNAME record below for ${activeDomain || "your domain"} (and www) at your domain registrar.`}
+          </p>
+
+          <div className="mt-3 space-y-2">
+            {dnsTargets.ip && (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-[#1C1F1D]">
+                <div className="grid flex-1 grid-cols-3 gap-2 font-mono text-[11px]">
+                  <span className="font-bold text-[#1A4433]">A</span>
+                  <span>@ and www</span>
+                  <span className="truncate font-semibold">{dnsTargets.ip}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copyText("ip", dnsTargets.ip!)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-bold"
+                >
+                  {copiedKey === "ip" ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                  {copiedKey === "ip" ? "Copied" : "Copy"}
+                </button>
+              </div>
+            )}
+
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-white px-3 py-2 text-[#1C1F1D]">
+              <div className="grid flex-1 grid-cols-3 gap-2 font-mono text-[11px]">
+                <span className="font-bold text-[#1A4433]">CNAME</span>
+                <span>www / @</span>
+                <span className="truncate font-semibold">{dnsTargets.cname}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyText("cname", dnsTargets.cname)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 py-1 text-[11px] font-bold"
+              >
+                {copiedKey === "cname" ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                {copiedKey === "cname" ? "Copied" : "Copy"}
+              </button>
+            </div>
+          </div>
+
+          <p className="mt-3 flex items-center gap-1.5 text-[11px] text-[var(--muted)]">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
+            <span>
+              Free SSL/HTTPS is provisioned automatically once the domain is routed through Cloudflare Custom Hostnames or an SSL proxy.
+            </span>
+          </p>
+        </div>
+
+        {statusNote && (
+          <p className="mt-4 rounded-xl bg-amber-50 px-3.5 py-2.5 text-xs font-semibold text-amber-900">
+            {statusNote}
+          </p>
+        )}
+
+        {error && (
+          <p className="mt-4 rounded-xl bg-red-50 px-3.5 py-2.5 text-xs font-bold text-red-800">
+            {error}
+          </p>
+        )}
+
+        <div className="mt-5 flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-xl border border-[var(--border)] px-5 py-2 text-xs font-bold"
+          >
+            Done
           </button>
         </div>
       </div>

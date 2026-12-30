@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Upload } from "lucide-react";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { api } from "@/lib/api";
 import type { BusinessInfo, TemplateRecord, UserRecord } from "@/lib/types";
 
@@ -91,22 +93,16 @@ export function BusinessSetupForm({
     );
   }
 
-  async function handleDemoSignIn() {
-    setError("");
-    const res = await api.demoLogin();
-    setUser(res.user);
-  }
-
   async function handleHeroUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (!user) {
+      setError("Please sign in first to upload a photo.");
+      return;
+    }
     setUploading(true);
     setError("");
     try {
-      if (!user) {
-        const res = await api.demoLogin();
-        setUser(res.user);
-      }
       const uploaded = await api.uploadImage(file);
       setForm((prev) => ({ ...prev, heroImage: uploaded.url }));
     } catch (err) {
@@ -119,12 +115,12 @@ export function BusinessSetupForm({
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (!user) {
+      setError("Please sign in with Google or Email OTP above before creating your website.");
+      return;
+    }
     setSubmitting(true);
     try {
-      if (!user) {
-        const res = await api.demoLogin();
-        setUser(res.user);
-      }
       const res = await api.createSite({
         templateId: selectedId,
         subdomain: subdomain.trim() || undefined,
@@ -159,13 +155,23 @@ export function BusinessSetupForm({
             </h2>
           </div>
           {!user ? (
-            <button
-              type="button"
-              onClick={handleDemoSignIn}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-xs font-bold text-[var(--primary)]"
-            >
-              Quick Demo Sign-in (or auto on submit)
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <GoogleSignInButton
+                onSuccess={async () => {
+                  const me = await api.me().catch(() => null);
+                  if (me?.user) setUser(me.user);
+                }}
+                onError={(msg) => {
+                  if (msg) setError(msg);
+                }}
+              />
+              <Link
+                href="/login"
+                className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-xs font-bold text-[var(--primary)]"
+              >
+                Or Email OTP
+              </Link>
+            </div>
           ) : (
             <span className="rounded-xl bg-emerald-900/10 px-3 py-1.5 text-xs font-bold text-[var(--primary)]">
               Signed in as {user.email} ({user.plan})
