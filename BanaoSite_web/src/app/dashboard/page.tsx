@@ -18,6 +18,7 @@ import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { SiteCard } from "@/components/dashboard/SiteCard";
+import { DomainsPanel } from "@/components/dashboard/DomainsPanel";
 import { EnquiriesPanel } from "@/components/dashboard/EnquiriesPanel";
 import {
   ConfirmDeleteModal,
@@ -34,7 +35,7 @@ import type {
   UserRecord,
 } from "@/lib/types";
 
-type DashTab = "sites" | "enquiries" | "account";
+type DashTab = "sites" | "domains" | "enquiries" | "account";
 
 const PLAN_LIMITS: Record<PlanTier, number> = {
   free: 1,
@@ -325,6 +326,17 @@ export default function DashboardPage() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => setTab("domains")}
+                  className={`border-b-2 pb-3 transition ${
+                    tab === "domains"
+                      ? "border-[#C42B1B] text-[var(--primary)]"
+                      : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                  }`}
+                >
+                  Domains ({sites.filter((s) => Boolean(s.customDomain)).length})
+                </button>
+                <button
+                  type="button"
                   onClick={() => setTab("enquiries")}
                   className={`border-b-2 pb-3 transition ${
                     tab === "enquiries"
@@ -403,6 +415,17 @@ export default function DashboardPage() {
                   </div>
                 )}
               </>
+            )}
+
+            {tab === "domains" && (
+              <DomainsPanel
+                sites={sites}
+                userEmail={user.email}
+                onUpdated={async (_updated, message) => {
+                  if (message) showToast(message);
+                  await loadAll();
+                }}
+              />
             )}
 
             {tab === "enquiries" && (
