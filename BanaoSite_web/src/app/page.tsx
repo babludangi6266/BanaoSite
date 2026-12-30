@@ -253,11 +253,10 @@ export default function HomePage() {
                         key={opt.id}
                         type="button"
                         onClick={() => setDemoTheme(opt.id)}
-                        className={`border-b-2 pb-1 transition ${
-                          demoTheme === opt.id
+                        className={`border-b-2 pb-1 transition ${demoTheme === opt.id
                             ? "border-[#C42B1B] text-[var(--primary)]"
                             : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                        }`}
+                          }`}
                       >
                         {opt.label}
                       </button>
@@ -273,22 +272,20 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setDemoFont("display")}
-                      className={`border-b-2 pb-1 transition ${
-                        demoFont === "display"
+                      className={`border-b-2 pb-1 transition ${demoFont === "display"
                           ? "border-[#C42B1B] text-[var(--primary)]"
                           : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                      }`}
+                        }`}
                     >
                       Modern Display
                     </button>
                     <button
                       type="button"
                       onClick={() => setDemoFont("serif")}
-                      className={`border-b-2 pb-1 transition ${
-                        demoFont === "serif"
+                      className={`border-b-2 pb-1 transition ${demoFont === "serif"
                           ? "border-[#C42B1B] text-[var(--primary)]"
                           : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
-                      }`}
+                        }`}
                     >
                       Editorial Serif
                     </button>

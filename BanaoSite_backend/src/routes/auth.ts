@@ -21,9 +21,54 @@ const VerifyOtpSchema = z.object({
 });
 
 const GoogleAuthSchema = z.object({
-  email: z.string().email(),
+  idToken: z.string().min(20).optional(),
+  email: z.string().email().optional(),
   name: z.string().min(1).max(80).optional(),
 });
+
+interface GoogleTokenInfo {
+  aud?: string;
+  email?: string;
+  email_verified?: string | boolean;
+  name?: string;
+  exp?: string;
+}
+
+async function verifyGoogleIdToken(
+  idToken: string,
+): Promise<{ email: string; name?: string }> {
+  const res = await fetch(
+    `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`,
+  );
+  if (!res.ok) {
+    throw new Error("Invalid Google sign-in token");
+  }
+
+  const info = (await res.json()) as GoogleTokenInfo;
+  const expectedClientId = process.env.GOOGLE_CLIENT_ID?.trim();
+  const isProd = process.env.NODE_ENV === "production";
+
+  if (isProd && !expectedClientId) {
+    throw new Error("GOOGLE_CLIENT_ID is not configured on the backend");
+  }
+  if (expectedClientId && info.aud !== expectedClientId) {
+    throw new Error("Google token audience mismatch");
+  }
+  if (
+    !info.email ||
+    (info.email_verified !== "true" && info.email_verified !== true)
+  ) {
+    throw new Error("Google account email is not verified");
+  }
+  if (info.exp && Number(info.exp) * 1000 < Date.now()) {
+    throw new Error("Google sign-in token has expired");
+  }
+
+  return {
+    email: info.email,
+    name: info.name,
+  };
+}
 
 function setAuthCookie(res: import("express").Response, token: string): void {
   const isProd = process.env.NODE_ENV === "production";
@@ -95,13 +140,39 @@ router.post("/demo", async (_req, res) => {
 router.post("/google", async (req, res) => {
   const parsed = GoogleAuthSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "Google profile email is required" });
+    res.status(400).json({ error: "Invalid Google authentication request" });
     return;
   }
-  const user = await store.createOrGetUser(parsed.data.email, parsed.data.name);
-  const token = signAuthToken(user.id);
-  setAuthCookie(res, token);
-  res.json({ user, token });
+
+  try {
+    let email: string;
+    let name: string | undefined;
+
+    if (parsed.data.idToken) {
+      const verified = await verifyGoogleIdToken(parsed.data.idToken);
+      email = verified.email;
+      name = verified.name;
+    } else if (
+      process.env.NODE_ENV !== "production" &&
+      !process.env.GOOGLE_CLIENT_ID &&
+      parsed.data.email
+    ) {
+      email = parsed.data.email;
+      name = parsed.data.name;
+    } else {
+      res.status(400).json({ error: "Google ID token is required" });
+      return;
+    }
+
+    const user = await store.createOrGetUser(email, name);
+    const token = signAuthToken(user.id);
+    setAuthCookie(res, token);
+    res.json({ user, token });
+  } catch (err) {
+    res.status(401).json({
+      error: (err as Error).message || "Google authentication failed",
+    });
+  }
 });
 
 router.get("/me", requireAuth, async (req: AuthenticatedRequest, res) => {

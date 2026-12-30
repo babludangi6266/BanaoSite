@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { api } from "@/lib/api";
 
 export default function LoginPage() {
@@ -50,22 +51,6 @@ export default function LoginPage() {
     setError("");
     try {
       await api.demoLogin();
-      router.push("/dashboard");
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleGoogleDev() {
-    setBusy(true);
-    setError("");
-    try {
-      await api.googleLogin(
-        email.trim() || "owner@gmail.com",
-        name.trim() || "Shop Owner",
-      );
       router.push("/dashboard");
     } catch (err) {
       setError((err as Error).message);
@@ -159,15 +144,14 @@ export default function LoginPage() {
             <div className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <div className="space-y-2.5">
-            <button
-              type="button"
+          <div className="space-y-3">
+            <GoogleSignInButton
+              fallbackEmail={email}
+              fallbackName={name}
               disabled={busy}
-              onClick={handleGoogleDev}
-              className="w-full rounded-xl border border-[var(--border)] bg-white px-4 py-2.5 text-sm font-bold text-[#1C1F1D] hover:bg-slate-50"
-            >
-              Continue with Google (Dev)
-            </button>
+              onSuccess={() => router.push("/dashboard")}
+              onError={setError}
+            />
             <button
               type="button"
               disabled={busy}

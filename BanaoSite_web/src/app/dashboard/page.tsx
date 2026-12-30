@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
+import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { SiteCard } from "@/components/dashboard/SiteCard";
 import { EnquiriesPanel } from "@/components/dashboard/EnquiriesPanel";
 import {
@@ -192,20 +193,28 @@ export default function DashboardPage() {
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
               Manage your websites, publish updates safely, download your QR code, and reply to customer enquiries on WhatsApp.
             </p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={handleDemoSignIn}
-                className="rounded-xl bg-[#1A4433] px-5 py-3 text-sm font-bold text-[#F0E4CC] hover:opacity-90"
-              >
-                1-Click Demo Owner Sign-in
-              </button>
-              <Link
-                href="/login"
-                className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-bold text-[#1C1F1D] hover:bg-slate-50"
-              >
-                Email OTP Sign-in
-              </Link>
+            <div className="mt-7 space-y-3">
+              <GoogleSignInButton
+                onSuccess={() => void loadAll()}
+                onError={(msg) => {
+                  if (msg) showToast(msg, "err");
+                }}
+              />
+              <div className="flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleDemoSignIn}
+                  className="rounded-xl bg-[#1A4433] px-5 py-3 text-sm font-bold text-[#F0E4CC] hover:opacity-90"
+                >
+                  1-Click Demo Owner Sign-in
+                </button>
+                <Link
+                  href="/login"
+                  className="rounded-xl border border-[var(--border)] bg-white px-5 py-3 text-sm font-bold text-[#1C1F1D] hover:bg-slate-50"
+                >
+                  Email OTP Sign-in
+                </Link>
+              </div>
             </div>
           </div>
         ) : (

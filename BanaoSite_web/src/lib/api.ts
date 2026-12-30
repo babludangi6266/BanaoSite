@@ -88,12 +88,12 @@ export const api = {
     setStoredToken(data.token);
     return data;
   },
-  async googleLogin(email: string, name?: string) {
+  async googleLogin(payload: { idToken?: string; email?: string; name?: string }) {
     const data = await apiFetch<{ user: UserRecord; token: string }>(
       "/api/auth/google",
       {
         method: "POST",
-        body: JSON.stringify({ email, name }),
+        body: JSON.stringify(payload),
       },
     );
     setStoredToken(data.token);
