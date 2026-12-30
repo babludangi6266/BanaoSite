@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
@@ -10,6 +12,33 @@ import { FilmGrain } from "@/components/effects/FilmGrain";
 import { RisingLines } from "@/components/effects/RisingLines";
 import { CurvedTextBadge } from "@/components/effects/CurvedText";
 import { api } from "@/lib/api";
+
+interface RazorpaySuccessResponse {
+  razorpay_payment_id: string;
+  razorpay_order_id: string;
+  razorpay_signature: string;
+}
+
+interface RazorpayFailureResponse {
+  error?: {
+    description?: string;
+    reason?: string;
+  };
+}
+
+interface RazorpayInstance {
+  open: () => void;
+  on: (
+    event: "payment.failed",
+    handler: (resp: RazorpayFailureResponse) => void,
+  ) => void;
+}
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => RazorpayInstance;
+  }
+}
 
 const PLANS = [
   {
@@ -60,38 +89,131 @@ export default function PricingPage() {
   const router = useRouter();
   const [billing, setBilling] = useState<"yearly" | "monthly">("yearly");
   const [busyPlan, setBusyPlan] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
+  const [statusMsg, setStatusMsg] = useState<{
+    kind: "ok" | "err";
+    text: string;
+  } | null>(null);
 
   async function handleUpgrade(planId: "free" | "starter" | "pro") {
     if (planId === "free") {
       router.push("/builder/new");
       return;
     }
+
     setBusyPlan(planId);
-    setMessage("");
+    setStatusMsg(null);
+
     try {
-      await api.me().catch(async () => {
-        await api.demoLogin();
-      });
+      let currentUser = await api
+        .me()
+        .then((r) => r.user)
+        .catch(() => null);
+
+      if (!currentUser) {
+        const demo = await api.demoLogin();
+        currentUser = demo.user;
+      }
+
       const checkout = await api.createCheckout(planId, billing);
+
+      if (checkout.mode === "razorpay") {
+        const keyId =
+          checkout.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "";
+        if (!window.Razorpay || !keyId) {
+          throw new Error(
+            "Razorpay checkout script is still loading. Please try again in a moment.",
+          );
+        }
+
+        const rzp = new window.Razorpay({
+          key: keyId,
+          amount: checkout.amount,
+          currency: checkout.currency,
+          name: "BanaoSite",
+          description: `${planId.toUpperCase()} Plan (${billing})`,
+          order_id: checkout.orderId,
+          prefill: {
+            name: currentUser.name,
+            email: currentUser.email,
+          },
+          theme: {
+            color: "#1A4433",
+          },
+          handler: async (response: RazorpaySuccessResponse) => {
+            try {
+              await api.verifyCheckout({
+                plan: planId,
+                billingCycle: billing,
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+              });
+              setStatusMsg({
+                kind: "ok",
+                text: `Payment verified! Upgraded to ${planId.toUpperCase()} (${billing}) — Payment ID: ${response.razorpay_payment_id}`,
+              });
+            } catch (err) {
+              setStatusMsg({
+                kind: "err",
+                text: (err as Error).message || "Payment verification failed",
+              });
+            } finally {
+              setBusyPlan(null);
+            }
+          },
+          modal: {
+            ondismiss: () => {
+              setBusyPlan(null);
+              setStatusMsg({
+                kind: "err",
+                text: "Payment cancelled before completion.",
+              });
+            },
+          },
+        });
+
+        rzp.on("payment.failed", (resp: RazorpayFailureResponse) => {
+          setBusyPlan(null);
+          setStatusMsg({
+            kind: "err",
+            text:
+              resp.error?.description ||
+              resp.error?.reason ||
+              "Payment failed. Please try again.",
+          });
+        });
+
+        rzp.open();
+        return;
+      }
+
+      // Dev fallback when Razorpay keys are not set
       await api.verifyCheckout({
         plan: planId,
         billingCycle: billing,
         razorpayOrderId: checkout.orderId,
-        razorpayPaymentId: `pay_test_${Date.now()}`,
+        razorpayPaymentId: `pay_dev_${Date.now()}`,
       });
-      setMessage(
-        `Upgraded to ${planId.toUpperCase()} (${billing}) in local test mode!`,
-      );
+      setStatusMsg({
+        kind: "ok",
+        text: `Upgraded to ${planId.toUpperCase()} (${billing}) in local dev mode.`,
+      });
+      setBusyPlan(null);
     } catch (err) {
-      setMessage((err as Error).message);
-    } finally {
+      setStatusMsg({
+        kind: "err",
+        text: (err as Error).message || "Could not start checkout",
+      });
       setBusyPlan(null);
     }
   }
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        strategy="afterInteractive"
+      />
       <FilmGrain />
       <PublicHeader />
 
@@ -138,9 +260,23 @@ export default function PricingPage() {
           </div>
         </div>
 
-        {message && (
-          <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-emerald-700/20 bg-emerald-50 px-5 py-3 text-center text-sm font-bold text-emerald-950">
-            {message}
+        {statusMsg && (
+          <div
+            className={`mx-auto mt-6 flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-3.5 text-sm font-bold ${
+              statusMsg.kind === "ok"
+                ? "border-emerald-700/20 bg-emerald-50 text-emerald-950"
+                : "border-red-700/20 bg-red-50 text-red-900"
+            }`}
+          >
+            <span>{statusMsg.text}</span>
+            {statusMsg.kind === "ok" && (
+              <Link
+                href="/dashboard"
+                className="rounded-lg bg-[#1A4433] px-3 py-1.5 text-xs text-[#F0E4CC]"
+              >
+                Go to Dashboard →
+              </Link>
+            )}
           </div>
         )}
 
@@ -188,7 +324,7 @@ export default function PricingPage() {
                 className="mt-8 w-full rounded-xl bg-[#C42B1B] px-5 py-3 text-sm font-bold text-white hover:bg-[#a82214] disabled:opacity-60"
               >
                 {busyPlan === plan.id
-                  ? "Processing..."
+                  ? "Opening Checkout..."
                   : plan.id === "free"
                     ? "Start free"
                     : `Choose ${plan.name}`}

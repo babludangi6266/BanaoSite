@@ -1,6 +1,5 @@
 import { Router } from "express";
 import crypto from "node:crypto";
-import Razorpay from "razorpay";
 import { z } from "zod";
 import { store } from "../db/store.js";
 import {
@@ -28,10 +27,18 @@ const VerifySchema = z.object({
   razorpaySignature: z.string().optional(),
 });
 
-function hasRazorpay(): boolean {
-  return Boolean(
-    process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET,
-  );
+function getRazorpayKeys(): { keyId: string; keySecret: string } | null {
+  const keyId = process.env.RAZORPAY_KEY_ID?.trim();
+  const keySecret = process.env.RAZORPAY_KEY_SECRET?.trim();
+  if (!keyId || !keySecret) return null;
+  return { keyId, keySecret };
+}
+
+function timingSafeHexEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, "utf8");
+  const bufB = Buffer.from(b, "utf8");
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 router.get("/me", requireAuth, async (req: AuthenticatedRequest, res) => {
@@ -48,30 +55,67 @@ router.post("/checkout", requireAuth, async (req: AuthenticatedRequest, res) => 
 
   const { plan, billingCycle } = parsed.data;
   const amount = PLAN_PRICES_PAISE[plan][billingCycle];
-
-  if (hasRazorpay()) {
-    const rzp = new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID!,
-      key_secret: process.env.RAZORPAY_KEY_SECRET!,
-    });
-    const order = await rzp.orders.create({
-      amount,
-      currency: "INR",
-      receipt: `bs_${req.user!.id}_${Date.now()}`.slice(0, 40),
-    });
-    res.json({
-      mode: "razorpay",
-      keyId: process.env.RAZORPAY_KEY_ID,
-      orderId: order.id,
-      amount,
-      currency: "INR",
-      plan,
-      billingCycle,
-    });
+  if (!Number.isFinite(amount) || amount < 100) {
+    res.status(400).json({ error: "Minimum order amount is 100 paise" });
     return;
   }
 
-  // Local dev test checkout
+  const keys = getRazorpayKeys();
+  if (keys) {
+    try {
+      const auth = Buffer.from(`${keys.keyId}:${keys.keySecret}`).toString(
+        "base64",
+      );
+      const receipt = `bs_${req.user!.id}_${Date.now()}`.slice(0, 40);
+      const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
+        method: "POST",
+        headers: {
+          Authorization: `Basic ${auth}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          amount,
+          currency: "INR",
+          receipt,
+        }),
+      });
+
+      const order = (await rzpRes.json()) as {
+        id?: string;
+        amount?: number;
+        currency?: string;
+        error?: { description?: string };
+      };
+
+      if (!rzpRes.ok || !order.id) {
+        res.status(500).json({
+          error:
+            order.error?.description ||
+            "Failed to create Razorpay order",
+        });
+        return;
+      }
+
+      res.json({
+        mode: "razorpay",
+        keyId: keys.keyId,
+        orderId: order.id,
+        amount: order.amount ?? amount,
+        currency: order.currency ?? "INR",
+        plan,
+        billingCycle,
+      });
+      return;
+    } catch (err) {
+      res.status(500).json({
+        error:
+          (err as Error).message || "Unable to reach Razorpay Orders API",
+      });
+      return;
+    }
+  }
+
+  // Local dev fallback when Razorpay keys are not configured
   res.json({
     mode: "dev",
     orderId: `order_dev_${crypto.randomUUID().slice(0, 8)}`,
@@ -89,15 +133,26 @@ router.post("/verify", requireAuth, async (req: AuthenticatedRequest, res) => {
     return;
   }
 
-  const { plan, billingCycle, razorpayOrderId, razorpayPaymentId, razorpaySignature } =
-    parsed.data;
+  const {
+    plan,
+    billingCycle,
+    razorpayOrderId,
+    razorpayPaymentId,
+    razorpaySignature,
+  } = parsed.data;
 
-  if (hasRazorpay()) {
+  const keys = getRazorpayKeys();
+  if (keys) {
+    if (!razorpaySignature?.trim()) {
+      res.status(400).json({ error: "Missing Razorpay payment signature" });
+      return;
+    }
     const expected = crypto
-      .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!)
+      .createHmac("sha256", keys.keySecret)
       .update(`${razorpayOrderId}|${razorpayPaymentId}`)
       .digest("hex");
-    if (expected !== razorpaySignature) {
+
+    if (!timingSafeHexEqual(expected, razorpaySignature.trim())) {
       res.status(400).json({ error: "Payment signature verification failed" });
       return;
     }
