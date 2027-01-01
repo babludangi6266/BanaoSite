@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   motion,
   useMotionValueEvent,
@@ -77,10 +79,45 @@ export function ScrollReelBlock({
 
   useEffect(() => {
     const vid = videoRef.current;
+    const container = containerRef.current;
     if (vid) {
       vid.pause();
     }
-  }, [videoUrl]);
+    if (!vid || !container || !videoUrl || reduce) return;
+
+    // Detect modal overflow scroller so video scroll-scrub works inside live previews too
+    let curr: HTMLElement | null = container.parentElement;
+    let scroller: HTMLElement | undefined;
+    while (curr && curr !== document.body) {
+      const st = window.getComputedStyle(curr);
+      if (
+        (st.overflowY === "auto" || st.overflowY === "scroll") &&
+        curr.scrollHeight > curr.clientHeight
+      ) {
+        scroller = curr;
+        break;
+      }
+      curr = curr.parentElement;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: container,
+        scroller,
+        start: "top 80%",
+        end: "bottom 20%",
+        onUpdate: (self) => {
+          if (vid.duration && Number.isFinite(vid.duration)) {
+            const p = Math.min(0.98, Math.max(0.02, self.progress));
+            vid.currentTime = p * vid.duration;
+          }
+        },
+      });
+    }, container);
+
+    return () => ctx.revert();
+  }, [videoUrl, reduce]);
 
   const progressW = useTransform(scrollYProgress, [0, 1], ["8%", "100%"]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.04, 1, 1.03]);

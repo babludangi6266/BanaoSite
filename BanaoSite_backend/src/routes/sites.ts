@@ -52,6 +52,7 @@ const ThemeSchema = z.object({
     "swiss-grotesk",
     "cyber-mono",
   ]),
+  grain: z.boolean().optional(),
 });
 
 const CreateSiteSchema = z.object({

@@ -31,6 +31,7 @@ const HERO_STYLE_LABELS: Record<string, string> = {
   "terminal-grid": "Unsloth Terminal",
   "three-cards": "Three.js 3D Cards",
   "cinema-dof": "Low-Key 3D Cinema",
+  "text-mask": "Video Text Mask",
 };
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [

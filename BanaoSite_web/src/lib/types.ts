@@ -21,6 +21,7 @@ export interface SiteTheme {
     | "luxury-editorial"
     | "swiss-grotesk"
     | "cyber-mono";
+  grain?: boolean;
 }
 
 export interface PuckBlock {

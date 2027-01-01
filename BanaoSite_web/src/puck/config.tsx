@@ -44,6 +44,18 @@ import {
   ThreeCardsHeroView,
   type ExplodedLayerItem,
 } from "./blocks/ThreeGsapBlocks";
+import {
+  ColourShiftView,
+  ImageTrailView,
+  SidewaysScrollView,
+  StickyStackView,
+  TextMaskHeroView,
+  TiltCursorGridView,
+  type ColourShiftStage,
+  type SidewaysSlide,
+  type StickyStackItem,
+  type TiltCursorCard,
+} from "./blocks/StudioEffectsBlocks";
 
 export interface PuckSiteContext {
   subdomain?: string;
@@ -193,11 +205,12 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               { label: "Cyber Terminal (Unsloth)", value: "terminal-grid" },
               { label: "Three.js 3D Cards Hero", value: "three-cards" },
               { label: "Low-Key 3D Cinema & DOF", value: "cinema-dof" },
+              { label: "Video Text Mask Hero", value: "text-mask" },
             ],
           },
           sceneWord: {
             type: "text",
-            label: "Type in the Scene word (for Cinema DOF hero)",
+            label: "Scene / Text Mask word",
           },
           badge: { type: "text", label: "Eyebrow text" },
           title: { type: "text", label: "Headline" },
@@ -276,7 +289,8 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             | "aurora-kinetic"
             | "terminal-grid"
             | "three-cards"
-            | "cinema-dof";
+            | "cinema-dof"
+            | "text-mask";
           badge?: string;
           sceneWord?: string;
           title?: string;
@@ -301,6 +315,24 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           }
 
           const hasMedia = Boolean(videoUrl || imageUrl);
+
+          if (layout === "text-mask") {
+            return (
+              <TextMaskHeroView
+                badge={badge}
+                maskWord={sceneWord}
+                title={title}
+                subtitle={subtitle}
+                buttonText={buttonText}
+                buttonHref={buttonHref}
+                secondaryText={secondaryText}
+                secondaryHref={secondaryHref}
+                videoUrl={videoUrl}
+                imageUrl={imageUrl}
+                background={background}
+              />
+            );
+          }
 
           if (layout === "cinema-dof") {
             return (
@@ -2668,6 +2700,334 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               />
             </AnimatedSection>
           );
+        },
+      },
+
+      SidewaysScroll: {
+        label: "Sideways Horizontal Scroll",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          slides: {
+            type: "array",
+            label: "Horizontal cards",
+            arrayFields: {
+              tag: { type: "text", label: "Tag" },
+              title: { type: "text", label: "Title" },
+              caption: { type: "textarea", label: "Caption" },
+              imageUrl: {
+                type: "custom",
+                label: "Photo",
+                render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
+                  <ImageField value={value} onChange={onChange} />
+                ),
+              },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Sideways Scroll",
+          heading: "Scroll down to move across",
+          slides: [],
+          background: "#111315",
+          textColor: "#F4F4F5",
+          backgroundImage: "",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          slides = [],
+          background,
+          textColor,
+          backgroundImage,
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          slides?: SidewaysSlide[];
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? <HiddenPlaceholder name="SidewaysScroll" /> : <></>;
+          }
+          return (
+            <section style={getSectionStyle(background, backgroundImage, textColor)}>
+              <SidewaysScrollView eyebrow={eyebrow} heading={heading} slides={slides} />
+            </section>
+          );
+        },
+      },
+
+      StickyStack: {
+        label: "Sticky Stack Cards",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          cards: {
+            type: "array",
+            label: "Stacking cards",
+            arrayFields: {
+              tag: { type: "text", label: "Tag" },
+              title: { type: "text", label: "Title" },
+              price: { type: "text", label: "Price / Metric" },
+              description: { type: "textarea", label: "Description" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Sticky Stack",
+          heading: "Cards pile up cleanly as you scroll",
+          cards: [],
+          background: "#F6EBE8",
+          textColor: "#2D1117",
+          backgroundImage: "",
+          padding: "normal",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          cards = [],
+          background,
+          textColor,
+          backgroundImage,
+          padding = "normal",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          cards?: StickyStackItem[];
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? <HiddenPlaceholder name="StickyStack" /> : <></>;
+          }
+          return (
+            <AnimatedSection
+              animation="none"
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <StickyStackView eyebrow={eyebrow} heading={heading} cards={cards} />
+            </AnimatedSection>
+          );
+        },
+      },
+
+      ImageTrail: {
+        label: "Mouse Image Trail Canvas",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          subheading: { type: "textarea", label: "Subheading" },
+          images: {
+            type: "array",
+            label: "Trail photos",
+            arrayFields: {
+              url: {
+                type: "custom",
+                label: "Photo",
+                render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
+                  <ImageField value={value} onChange={onChange} />
+                ),
+              },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Image Trail",
+          heading: "Pictures follow your mouse, then fade",
+          subheading: "Move your pointer across this canvas to spawn gallery frames.",
+          images: [],
+          background: "#1A1E22",
+          textColor: "#F4F4F5",
+          backgroundImage: "",
+          padding: "normal",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          subheading,
+          images = [],
+          background,
+          textColor,
+          backgroundImage,
+          padding = "normal",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          subheading?: string;
+          images?: Array<{ url: string }>;
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? <HiddenPlaceholder name="ImageTrail" /> : <></>;
+          }
+          return (
+            <AnimatedSection
+              animation="none"
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <ImageTrailView
+                eyebrow={eyebrow}
+                heading={heading}
+                subheading={subheading}
+                images={images}
+              />
+            </AnimatedSection>
+          );
+        },
+      },
+
+      TiltCursor: {
+        label: "3D Tilt Cards + View Cursor",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          cursorLabel: { type: "text", label: "Hover cursor word (e.g. View)" },
+          cards: {
+            type: "array",
+            label: "Tilt cards",
+            arrayFields: {
+              tag: { type: "text", label: "Tag" },
+              title: { type: "text", label: "Title" },
+              caption: { type: "textarea", label: "Caption" },
+              href: { type: "text", label: "Click link" },
+              imageUrl: {
+                type: "custom",
+                label: "Photo",
+                render: ({ value, onChange }: { value: string; onChange: (v: string) => void }) => (
+                  <ImageField value={value} onChange={onChange} />
+                ),
+              },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Tilt + Cursor Label",
+          heading: "Cards lean toward your mouse",
+          cursorLabel: "View",
+          cards: [],
+          background: "#111315",
+          textColor: "#F4F4F5",
+          backgroundImage: "",
+          padding: "normal",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          cursorLabel = "View",
+          cards = [],
+          background,
+          textColor,
+          backgroundImage,
+          padding = "normal",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          cursorLabel?: string;
+          cards?: TiltCursorCard[];
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? <HiddenPlaceholder name="TiltCursor" /> : <></>;
+          }
+          return (
+            <AnimatedSection
+              animation="fade-up"
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <TiltCursorGridView
+                eyebrow={eyebrow}
+                heading={heading}
+                cursorLabel={cursorLabel}
+                cards={cards}
+              />
+            </AnimatedSection>
+          );
+        },
+      },
+
+      ColourShift: {
+        label: "Scroll Colour-Shift Story",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          stages: {
+            type: "array",
+            label: "Colour chapters",
+            arrayFields: {
+              label: { type: "text", label: "Step label" },
+              heading: { type: "text", label: "Headline" },
+              body: { type: "textarea", label: "Details" },
+              bgColor: { type: "text", label: "Background hex (e.g. #4A1922)" },
+              textColor: { type: "text", label: "Text hex (e.g. #FFF9F7)" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Colour Shift",
+          stages: [],
+          background: "#F6EBE8",
+          textColor: "#2D1117",
+          backgroundImage: "",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          stages = [],
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          stages?: ColourShiftStage[];
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? <HiddenPlaceholder name="ColourShift" /> : <></>;
+          }
+          return <ColourShiftView eyebrow={eyebrow} stages={stages} />;
         },
       },
     },

@@ -34,6 +34,9 @@ const FONT_STACKS: Record<
   },
 };
 
+const PRINT_GRAIN_SVG =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")";
+
 export function SiteThemeWrapper({
   theme,
   children,
@@ -58,8 +61,15 @@ export function SiteThemeWrapper({
           fontFamily: fonts.body,
         } as React.CSSProperties
       }
-      className="min-h-screen antialiased"
+      className="relative min-h-screen antialiased"
     >
+      {theme.grain && (
+        <div
+          aria-hidden="true"
+          style={{ backgroundImage: PRINT_GRAIN_SVG }}
+          className="pointer-events-none fixed inset-0 z-40 opacity-[0.14] mix-blend-overlay"
+        />
+      )}
       {children}
     </div>
   );

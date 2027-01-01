@@ -4611,6 +4611,976 @@ export function buildSeedTemplates(): TemplateRecord[] {
         ],
       },
     },
+    {
+      id: "tpl-portfolio-motion",
+      slug: "portfolio-motion",
+      name: "Kinetix Studio — Text Mask & Trail",
+      category: "portfolio",
+      description:
+        "Editorial lime-and-carbon studio with video-inside-letters Text Mask hero, non-stop marquee, mouse Image Trail, sideways horizontal scroll gallery, and View cursor tilt cards.",
+      specialSections: [
+        "Video Text Mask hero",
+        "Mouse Image Trail",
+        "Sideways horizontal scroll",
+        "3D Tilt + View cursor label",
+        "Printed Film Grain",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1C2024",
+        accentColor: "#A3E635",
+        bgColor: "#111315",
+        surfaceColor: "#1A1E22",
+        textColor: "#F4F4F5",
+        fontPair: "swiss-grotesk",
+        grain: true,
+      },
+      defaultBusinessInfo: {
+        businessName: "Kinetix Studio — Interactive Brand Craft",
+        tagline: "High-energy creative direction, interactive launches & tactile web products",
+        category: "portfolio",
+        phone: "+91 98209 88771",
+        whatsapp: "919820988771",
+        email: "hello@kinetixlab.in",
+        address: "Kamala Mills, Lower Parel, Mumbai",
+        city: "Mumbai",
+        mapUrl: "https://maps.google.com/?q=Lower+Parel+Mumbai",
+        upiId: "kinetix@upi",
+        timings: "Mon-Fri · Booking Interactive Campaign Launches",
+        leadName: "Arjun & Tanya",
+        leadRole: "Creative Engineering Duo",
+        heroImage:
+          "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Interactive Launch Microsite|₹80,000|Text mask, sideways reels & cursor motion\nBrand Motion Guidelines|₹45,000|Print grain, kinetic type & social templates\n3D Product Configurator|₹1,10,000|WebGL showcase built for D2C launches",
+      },
+      data: {
+        root: { props: { title: "Kinetix Studio — Interactive Brand Craft" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "KINETIX",
+              ctaText: "Start Brief",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Image Trail", href: "#trail" },
+                { label: "Sideways", href: "#sideways" },
+                { label: "Tilt Works", href: "#tilt" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#111315",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "text-mask",
+              badge: "Mumbai · Kinetic Brand Studio",
+              sceneWord: "KINETIX",
+              title: "Motion-first brand worlds people remember",
+              subtitle:
+                "Text masks, mouse trails, sideways galleries, and tactile micro-interactions shipped for founders who refuse templates that look flat.",
+              buttonText: "Chat on WhatsApp",
+              buttonHref: "https://wa.me/919820988771",
+              secondaryText: "See Showcase",
+              secondaryHref: "#sideways",
+              videoUrl:
+                "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+              imageUrl:
+                "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=80",
+              background: "#111315",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "VelocityMarquee",
+            props: {
+              id: makeBlockId("VelocityMarquee", 3),
+              eyebrow: "Capabilities",
+              speed: 18,
+              items: [
+                { text: "TEXT MASKS" },
+                { text: "SIDEWAYS SCROLL" },
+                { text: "IMAGE TRAIL" },
+                { text: "TILT CARDS" },
+                { text: "PRINT GRAIN" },
+              ],
+              background: "#1A1E22",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "ImageTrail",
+            props: {
+              id: makeBlockId("ImageTrail", 4),
+              eyebrow: "01 · Interactive Canvas",
+              heading: "Move your cursor to trail archive frames",
+              subheading: "Pictures follow your mouse cleanly, then fade like film.",
+              images: [
+                {
+                  url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=700&q=80",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=700&q=80",
+                },
+              ],
+              background: "#111315",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "SidewaysScroll",
+            props: {
+              id: makeBlockId("SidewaysScroll", 5),
+              eyebrow: "02 · Horizontal Track",
+              heading: "Scroll down to glide through launches",
+              slides: [
+                {
+                  tag: "Fintech",
+                  title: "NeoVault Interactive Launch",
+                  caption: "Video-cutout headline and real-time fee calculators.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+                },
+                {
+                  tag: "D2C",
+                  title: "Kanso Watchmaking Lookbook",
+                  caption: "Sideways scroll editorial photography with cursor labels.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
+                },
+                {
+                  tag: "Audio",
+                  title: "Sonics Flagship Microsite",
+                  caption: "Scroll-scrubbed studio hardware showcase.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80",
+                },
+                {
+                  tag: "Design",
+                  title: "Atelier Modular Token System",
+                  caption: "Locked 8pt spacing with printed film grain aesthetic.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80",
+                },
+              ],
+              background: "#1A1E22",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "TiltCursor",
+            props: {
+              id: makeBlockId("TiltCursor", 6),
+              eyebrow: "03 · Tactile Inspection",
+              heading: "Selected studio projects",
+              cursorLabel: "View",
+              cards: [
+                {
+                  tag: "Case 01",
+                  title: "Aura Fragrance Digital Room",
+                  caption: "Hover for 3D cursor tilt & specular highlight.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+                },
+                {
+                  tag: "Case 02",
+                  title: "Pulse Health Design Language",
+                  caption: "Clean responsive system tested across devices.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
+                },
+                {
+                  tag: "Case 03",
+                  title: "Monolith Hardware Pre-Order",
+                  caption: "Scroll-scrubbed frame transitions & instant lead capture.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+                },
+              ],
+              background: "#111315",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Book Your Launch",
+              subheading: "Send a 3-line project brief on WhatsApp or via the form.",
+              phone: "+91 98209 88771",
+              whatsapp: "919820988771",
+              address: "Kamala Mills, Lower Parel, Mumbai",
+              mapUrl: "https://maps.google.com/?q=Lower+Parel+Mumbai",
+              upiId: "kinetix@upi",
+              ctaLabel: "Send Project Scope",
+              background: "#1A1E22",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              layout: "studio",
+              businessName: "KINETIX STUDIO",
+              tagline: "Kamala Mills, Mumbai · Kinetic Brand Craft",
+              ctaText: "Book Sprint",
+              ctaHref: "#contact",
+              background: "#0B0D0F",
+              textColor: "#F4F4F5",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-salon-editorial",
+      slug: "salon-editorial",
+      name: "Saffron & Silk — Colour Shift & Stack",
+      category: "salon",
+      description:
+        "Rosewater clay and deep oxblood luxury salon with Video Text Mask hero, Scroll Colour-Shift story, Sticky Stack treatment cards, and printed grain.",
+      specialSections: [
+        "Video Text Mask hero",
+        "Scroll Colour Shift",
+        "Sticky Stack treatments",
+        "View Look cursor tilt cards",
+        "Printed Film Grain",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#4A1922",
+        accentColor: "#B91C1C",
+        bgColor: "#F6EBE8",
+        surfaceColor: "#FFF9F7",
+        textColor: "#2D1117",
+        fontPair: "luxury-editorial",
+        grain: true,
+      },
+      defaultBusinessInfo: {
+        businessName: "Saffron & Silk Hair Atelier",
+        tagline: "Editorial bridal beauty, botanical gloss & organic scalp therapy in Udaipur",
+        category: "salon",
+        phone: "+91 98290 44118",
+        whatsapp: "919829044118",
+        email: "atelier@saffronsilk.in",
+        address: "Saheli Marg, Panchwati, Udaipur",
+        city: "Udaipur",
+        mapUrl: "https://maps.google.com/?q=Panchwati+Udaipur",
+        upiId: "saffronsilk@upi",
+        timings: "Tue-Sun: 10:00 AM - 8:30 PM | Private Bridal Suite",
+        leadName: "Ruhani Singhania",
+        leadRole: "Founder & Bridal Hair Director",
+        heroImage:
+          "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Bridal Hair & Draping Ritual|₹18,500|Custom consultation, flower craft & secure pinning\nSilk Botanical Hair Spa|₹2,200|Warm rosewater & saffron oil scalp therapy\nEditorial Cut & Shine Gloss|₹1,500|Precision shaping with mirror gloss finish",
+      },
+      data: {
+        root: { props: { title: "Saffron & Silk Hair Atelier" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Saffron & Silk",
+              ctaText: "Book Ritual",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Story", href: "#colour-shift" },
+                { label: "Rituals", href: "#stack" },
+                { label: "Lookbook", href: "#tilt" },
+                { label: "Visit", href: "#contact" },
+              ],
+              background: "#4A1922",
+              textColor: "#FFF9F7",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "text-mask",
+              badge: "Udaipur · Heritage Beauty House",
+              sceneWord: "SILK",
+              title: "Unhurried hair & bridal rituals steeped in craft",
+              subtitle:
+                "Private garden salon chairs featuring botanical oil infusions, delicate hand-draping, and translucent skin artistry.",
+              buttonText: "Reserve on WhatsApp",
+              buttonHref: "https://wa.me/919829044118",
+              secondaryText: "See Menu",
+              secondaryHref: "#stack",
+              videoUrl:
+                "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+              imageUrl:
+                "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1400&q=80",
+              background: "#4A1922",
+              textColor: "#FFF9F7",
+              hidden: false,
+            },
+          },
+          {
+            type: "ColourShift",
+            props: {
+              id: makeBlockId("ColourShift", 3),
+              eyebrow: "Atelier Atmosphere · Scroll Colour Shift",
+              stages: [
+                {
+                  label: "01 · Arrival",
+                  heading: "Warm saffron tea & personal hair consultation",
+                  body: "Every visit starts unhurried with a consultation around hair porosity, face structure, and your occasion.",
+                  bgColor: "#F6EBE8",
+                  textColor: "#2D1117",
+                },
+                {
+                  label: "02 · Treatment",
+                  heading: "Steam rituals & gentle ammonia-free toning",
+                  body: "Pure herbal oils and bond-building masks restore silkiness without heavy silicone coating.",
+                  bgColor: "#881337",
+                  textColor: "#FFF1F2",
+                },
+                {
+                  label: "03 · Finish",
+                  heading: "Photogenic hold built for Udaipur evenings",
+                  body: "Lightweight pinning and breathable finishes engineered to glow from pheras through dinner.",
+                  bgColor: "#2D1117",
+                  textColor: "#FDE68A",
+                },
+              ],
+              background: "#F6EBE8",
+              textColor: "#2D1117",
+              hidden: false,
+            },
+          },
+          {
+            type: "StickyStack",
+            props: {
+              id: makeBlockId("StickyStack", 4),
+              eyebrow: "Layered Care",
+              heading: "Signature studio rituals",
+              cards: [
+                {
+                  tag: "Bridal",
+                  title: "Bridal Hair & Draping Suite",
+                  price: "₹18,500",
+                  description:
+                    "Full hair styling trial, floral styling, saree/lehenga draping, and backstage touchup kit.",
+                },
+                {
+                  tag: "Scalp Ritual",
+                  title: "Silk Botanical Rosewater Spa",
+                  price: "₹2,200",
+                  description:
+                    "60-minute warm oil infusion, acupressure scalp massage, and herbal steam mist.",
+                },
+                {
+                  tag: "Styling",
+                  title: "Precision Cut & Mirror Gloss",
+                  price: "₹1,500",
+                  description:
+                    "Tailored haircut finished with botanical serum blow-dry.",
+                },
+              ],
+              background: "#F6EBE8",
+              textColor: "#2D1117",
+              hidden: false,
+            },
+          },
+          {
+            type: "TiltCursor",
+            props: {
+              id: makeBlockId("TiltCursor", 5),
+              eyebrow: "Lookbook",
+              heading: "Recent studio transformations",
+              cursorLabel: "View Look",
+              cards: [
+                {
+                  tag: "Bridal",
+                  title: "Lake Palace Winter Look",
+                  caption: "Soft gajra bun & radiant warm complexion.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+                },
+                {
+                  tag: "Texture",
+                  title: "Natural Curl Hydration",
+                  caption: "Botanical mask bringing bounce without frizz.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+                },
+                {
+                  tag: "Studio",
+                  title: "Editorial Wash Lounge",
+                  caption: "Sunlit private sanctuary on Saheli Marg.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+                },
+              ],
+              background: "#FFF9F7",
+              textColor: "#2D1117",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Book Private Appointment",
+              subheading: "Message us with your wedding or salon date.",
+              phone: "+91 98290 44118",
+              whatsapp: "919829044118",
+              address: "Saheli Marg, Panchwati, Udaipur",
+              mapUrl: "https://maps.google.com/?q=Panchwati+Udaipur",
+              upiId: "saffronsilk@upi",
+              ctaLabel: "Request Salon Date",
+              background: "#F6EBE8",
+              textColor: "#2D1117",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              businessName: "Saffron & Silk Atelier",
+              tagline: "Panchwati, Udaipur · +91 98290 44118",
+              background: "#4A1922",
+              textColor: "#FFF9F7",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-cafe-cinema",
+      slug: "cafe-cinema",
+      name: "Veranda Bistro — Scrub & Sideways",
+      category: "cafe",
+      description:
+        "Warm sand-and-slate bistro featuring scroll-scrubbed kitchen video, sideways dish showcase, sticky stack tasting courses, and colour-shift evening ambiance.",
+      specialSections: [
+        "Scroll Scrub kitchen reel",
+        "Sideways dish gallery",
+        "Sticky Stack tasting menu",
+        "Colour Shift dining story",
+        "Printed grain & Studio Footer",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1E293B",
+        accentColor: "#D9534F",
+        bgColor: "#F5EFE6",
+        surfaceColor: "#FFFFFF",
+        textColor: "#1E293B",
+        fontPair: "serif-sans",
+        grain: true,
+      },
+      defaultBusinessInfo: {
+        businessName: "Veranda Seasonal Kitchen & Bar",
+        tagline: "Wood-fired small plates, coastal curries & craft sodas in Panjim, Goa",
+        category: "cafe",
+        phone: "+91 98221 66778",
+        whatsapp: "919822166778",
+        email: "tables@verandagoa.in",
+        address: "Fontainhas Heritage Quarter, Panjim, Goa",
+        city: "Goa",
+        mapUrl: "https://maps.google.com/?q=Fontainhas+Goa",
+        upiId: "verandagoa@upi",
+        timings: "Wed-Mon: 12:00 PM - 11:30 PM | Closed Tuesdays",
+        leadName: "Chef Kabir & Maya",
+        leadRole: "Co-Founders & Culinary Team",
+        heroImage:
+          "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Chef's Coastal Tasting Menu|₹1,450|5-course seasonal Goan & sourdough tasting\nWood-Fired Kokum Flatbread|₹460|Burnt onion, local cheese & curry leaf oil\nArtisan Kokum Botanical Fizz|₹260|Zero-proof fermented botanical house tonic",
+      },
+      data: {
+        root: { props: { title: "Veranda Seasonal Kitchen & Bar" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Veranda Goa",
+              ctaText: "Book Table",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Kitchen Scrub", href: "#scroll-reel" },
+                { label: "Dishes", href: "#sideways" },
+                { label: "Courses", href: "#stack" },
+                { label: "Hours", href: "#timings" },
+              ],
+              background: "#F5EFE6",
+              textColor: "#1E293B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "split",
+              badge: "Fontainhas, Goa · Open 12 PM – 11:30 PM",
+              title: "Wood-fired seasonal plates in a restored heritage veranda",
+              subtitle:
+                "Fresh morning catch, fermented kokum tonics, and stone-oven breads cooked live in an open Portuguese courtyard.",
+              buttonText: "Reserve on WhatsApp",
+              buttonHref: "https://wa.me/919822166778",
+              secondaryText: "Call Desk",
+              secondaryHref: "tel:+919822166778",
+              background: "#1E293B",
+              textColor: "#F5EFE6",
+              imageUrl:
+                "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "4.9★", label: "2,400+ diners" },
+                { value: "100%", label: "Local coastal produce" },
+                { value: "11:30 PM", label: "Kitchen open till" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 3),
+              eyebrow: "Scroll Video Scrub",
+              heading: "The video plays strictly as you scroll",
+              videoUrl:
+                "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+              frames: [
+                {
+                  label: "01 · Hearth Fire",
+                  headline: "Live wood-fired oven & open kitchen",
+                  caption: "Scroll slowly to scrub through our kitchen motion clip.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              background: "#F5EFE6",
+              textColor: "#1E293B",
+              hidden: false,
+            },
+          },
+          {
+            type: "SidewaysScroll",
+            props: {
+              id: makeBlockId("SidewaysScroll", 4),
+              eyebrow: "Seasonal Plates",
+              heading: "Glide sideways through tonight's specials",
+              slides: [
+                {
+                  tag: "Wood Fired",
+                  title: "Burnt Onion & Kokum Flatbread",
+                  caption: "48-hr fermented dough blistered in tamarind wood fire.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+                },
+                {
+                  tag: "Courtyard Bar",
+                  title: "Single-Origin Nitro Cold Brew",
+                  caption: "Pulled fresh with jaggery foam and roasted spice.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
+                },
+                {
+                  tag: "Afternoon",
+                  title: "Heritage Veranda Espresso Service",
+                  caption: "Quiet sunlit corners for work, reading, and slow brunches.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80",
+                },
+                {
+                  tag: "Evening",
+                  title: "Candlelit Courtyard Dining",
+                  caption: "Acoustic evenings from 7:30 PM onward.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+                },
+              ],
+              background: "#1E293B",
+              textColor: "#F5EFE6",
+              hidden: false,
+            },
+          },
+          {
+            type: "StickyStack",
+            props: {
+              id: makeBlockId("StickyStack", 5),
+              eyebrow: "Tasting Menu",
+              heading: "Three courses piling into an evening",
+              cards: [
+                {
+                  tag: "Course 01",
+                  title: "Small Plates & Wood-Oven Breads",
+                  price: "₹360 – ₹480",
+                  description:
+                    "Charred greens, smoked eggplant dip, and crisp sourdough flatbreads.",
+                },
+                {
+                  tag: "Course 02",
+                  title: "Coastal Mains & Claypot Rice",
+                  price: "₹580 – ₹790",
+                  description:
+                    "Roasted coconut curries, crisp sea bass, and heirloom red rice.",
+                },
+                {
+                  tag: "Course 03",
+                  title: "Warm Jaggery Tart & Filter Coffee",
+                  price: "₹340",
+                  description:
+                    "Salted palm jaggery tart paired with Chikmagalur espresso.",
+                },
+              ],
+              background: "#F5EFE6",
+              textColor: "#1E293B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Reserve a Veranda Table",
+              subheading: "Walk in for coffee or book evening courtyard seating on WhatsApp.",
+              phone: "+91 98221 66778",
+              whatsapp: "919822166778",
+              address: "Fontainhas Heritage Quarter, Panjim, Goa",
+              mapUrl: "https://maps.google.com/?q=Fontainhas+Goa",
+              upiId: "verandagoa@upi",
+              ctaLabel: "Confirm Table Request",
+              background: "#FFFFFF",
+              textColor: "#1E293B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              layout: "studio",
+              businessName: "Veranda Seasonal Kitchen",
+              tagline: "Fontainhas, Goa · Wed–Mon 12 PM – 11:30 PM",
+              ctaText: "Book Table",
+              ctaHref: "#contact",
+              background: "#1E293B",
+              textColor: "#F5EFE6",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-clinic-kinetic",
+      slug: "clinic-kinetic",
+      name: "Sattva Spine & Physio — Sticky & Trail",
+      category: "clinic",
+      description:
+        "Travertine stone and deep moss rehabilitation clinic with Swiss typography hero, marquee specialties, Sticky Stack recovery roadmap, Tilt Cursor cards, and printed grain.",
+      specialSections: [
+        "Minimal Swiss clinic hero",
+        "Continuous specialty marquee",
+        "Sticky Stack recovery phases",
+        "Explore Tilt Cards",
+        "Scroll Colour Shift story",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#263A29",
+        accentColor: "#15803D",
+        bgColor: "#EFECE4",
+        surfaceColor: "#FAF8F3",
+        textColor: "#1A241B",
+        fontPair: "bricolage-inter",
+        grain: true,
+      },
+      defaultBusinessInfo: {
+        businessName: "Sattva Spine, Sports & Physio Center",
+        tagline: "Evidence-led physiotherapy, posture recovery & pain rehabilitation in Ahmedabad",
+        category: "clinic",
+        phone: "+91 98250 11882",
+        whatsapp: "919825011882",
+        email: "care@sattvaphysio.in",
+        address: "Sindhu Bhavan Road, Bodakdev, Ahmedabad",
+        city: "Ahmedabad",
+        mapUrl: "https://maps.google.com/?q=Sindhu+Bhavan+Road+Ahmedabad",
+        upiId: "sattvaphysio@upi",
+        timings: "Mon-Sat: 8:00 AM - 8:00 PM | Morning Athlete Slots Available",
+        leadName: "Dr. Siddharth Patel, MPT",
+        leadRole: "Sports & Spine Physiotherapist",
+        heroImage:
+          "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "60-Min Spine & Posture Assessment|₹700|Full movement screening & root-cause map\nSports Injury Rehab Session|₹900|Manual therapy, cupping & dry needling\nPost-Surgery Knee & Shoulder Care|₹1,000|Guided strength milestones week by week",
+      },
+      data: {
+        root: { props: { title: "Sattva Spine, Sports & Physio Center" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Sattva Physio",
+              ctaText: "Book Assessment",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Recovery Stack", href: "#stack" },
+                { label: "Modalities", href: "#tilt" },
+                { label: "Timings", href: "#timings" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#EFECE4",
+              textColor: "#1A241B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "minimal-type",
+              badge: "Bodakdev · One-on-One Rehab",
+              title: "Move without pain. Recover with science, not guesswork.",
+              subtitle:
+                "Private 45-minute physiotherapy sessions combining manual release, movement retraining, and custom home videos.",
+              buttonText: "Book Assessment",
+              buttonHref: "https://wa.me/919825011882",
+              secondaryText: "Call Clinic",
+              secondaryHref: "tel:+919825011882",
+              background: "#EFECE4",
+              textColor: "#1A241B",
+              imageUrl:
+                "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "45 min", label: "Dedicated 1-on-1 slot" },
+                { value: "4,500+", label: "Patients recovered" },
+                { value: "100%", label: "Evidence-led rehab" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "VelocityMarquee",
+            props: {
+              id: makeBlockId("VelocityMarquee", 3),
+              eyebrow: "Clinical Focus",
+              speed: 22,
+              items: [
+                { text: "Back & Neck Pain" },
+                { text: "ACL Knee Rehab" },
+                { text: "Ergonomic Posture" },
+                { text: "Dry Needling" },
+                { text: "Runner Screening" },
+              ],
+              background: "#263A29",
+              textColor: "#FAF8F3",
+              hidden: false,
+            },
+          },
+          {
+            type: "StickyStack",
+            props: {
+              id: makeBlockId("StickyStack", 4),
+              eyebrow: "Recovery Roadmap",
+              heading: "Three progressive phases that stack cleanly",
+              cards: [
+                {
+                  tag: "Phase 01",
+                  title: "Pain Relief & Gentle Mobility",
+                  price: "Weeks 1 – 2",
+                  description:
+                    "Targeted manual therapy, dry needling, and decompression to settle acute inflammation.",
+                },
+                {
+                  tag: "Phase 02",
+                  title: "Joint Stability & Strength",
+                  price: "Weeks 3 – 5",
+                  description:
+                    "Guided resistance drills calibrated to rebuild load tolerance safely.",
+                },
+                {
+                  tag: "Phase 03",
+                  title: "Return to Sport & Daily Life",
+                  price: "Week 6+",
+                  description:
+                    "Ergonomic desk checks and preventive maintenance routines on WhatsApp.",
+                },
+              ],
+              background: "#EFECE4",
+              textColor: "#1A241B",
+              hidden: false,
+            },
+          },
+          {
+            type: "TiltCursor",
+            props: {
+              id: makeBlockId("TiltCursor", 5),
+              eyebrow: "Inside Sattva",
+              heading: "Clinical zones built for recovery",
+              cursorLabel: "Explore",
+              cards: [
+                {
+                  tag: "Suite 01",
+                  title: "Biomechanics & Posture Studio",
+                  caption: "Video gait analysis and spine alignment checks.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+                },
+                {
+                  tag: "Suite 02",
+                  title: "Private Manual Treatment Room",
+                  caption: "Calm, unhurried 45-minute therapeutic care.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80",
+                },
+                {
+                  tag: "Suite 03",
+                  title: "Active Strength & Rehab Floor",
+                  caption: "Progressive resistance tools for knees, hips & shoulders.",
+                  href: "#contact",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+                },
+              ],
+              background: "#FAF8F3",
+              textColor: "#1A241B",
+              hidden: false,
+            },
+          },
+          {
+            type: "ColourShift",
+            props: {
+              id: makeBlockId("ColourShift", 6),
+              eyebrow: "Healing Philosophy · Colour Shift",
+              stages: [
+                {
+                  label: "01 · Listen",
+                  heading: "We treat the cause, never just the symptom",
+                  body: "Pain in the knee or lower back often starts from ankle stiffness or desk ergonomics.",
+                  bgColor: "#EFECE4",
+                  textColor: "#1A241B",
+                },
+                {
+                  label: "02 · Restore",
+                  heading: "Hands-on care paired with simple daily drills",
+                  body: "No bloated 20-session packages—you leave session one knowing what helps.",
+                  bgColor: "#263A29",
+                  textColor: "#FAF8F3",
+                },
+              ],
+              background: "#EFECE4",
+              textColor: "#1A241B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Timings",
+            props: {
+              id: makeBlockId("Timings", 7),
+              heading: "Clinic Hours",
+              note: "Early morning 8 AM slots open for runners & working professionals.",
+              slots: [
+                { day: "Monday – Saturday", hours: "8:00 AM – 8:00 PM" },
+                { day: "Sunday", hours: "Emergency & Athlete Appointments" },
+              ],
+              background: "#EFECE4",
+              textColor: "#1A241B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 8),
+              heading: "Book Physiotherapy Slot",
+              subheading: "Share your discomfort or MRI note on WhatsApp for quick triage.",
+              phone: "+91 98250 11882",
+              whatsapp: "919825011882",
+              address: "Sindhu Bhavan Road, Bodakdev, Ahmedabad",
+              mapUrl: "https://maps.google.com/?q=Sindhu+Bhavan+Road+Ahmedabad",
+              upiId: "sattvaphysio@upi",
+              ctaLabel: "Confirm Assessment",
+              background: "#FAF8F3",
+              textColor: "#1A241B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 9),
+              layout: "studio",
+              businessName: "Sattva Spine & Physio",
+              tagline: "Bodakdev, Ahmedabad · +91 98250 11882",
+              ctaText: "Book Slot",
+              ctaHref: "#contact",
+              background: "#263A29",
+              textColor: "#FAF8F3",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
   ];
 }
 
@@ -4703,6 +5673,16 @@ export function hydrateTemplateData(
       case "Services":
         if (parsedServices.length > 0) {
           props.items = parsedServices;
+        }
+        break;
+      case "StickyStack":
+        if (parsedServices.length > 0) {
+          props.cards = parsedServices.map((item, idx) => ({
+            tag: `Option ${String(idx + 1).padStart(2, "0")}`,
+            title: item.title,
+            price: item.price,
+            description: item.description,
+          }));
         }
         break;
       case "MenuOrProducts":
