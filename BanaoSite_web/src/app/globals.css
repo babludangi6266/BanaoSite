@@ -1,32 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  /* Rule 1 & 4: Locked Design System + 60-30-10 Colour Proportions */
-  --bg: #F0E4CC;          /* 60% Canvas */
-  --surface: #FBF7EE;     /* 30% Structure / Elevated Surface */
-  --primary: #1A4433;     /* 30% Deep Ink / Brand Anchor */
-  --accent: #F23D2A;      /* 10% Action Accent */
+  --bg: #F0E4CC;
+  --surface: #FBF7EE;
+  --primary: #1A4433;
+  --accent: #F23D2A;
   --accent-strong: #C42B1B;
   --text: #1C1F1D;
   --muted: #4A554E;
   --border: rgba(26, 68, 51, 0.16);
-  --radius: 16px;         /* 8pt-aligned radius (2 * 8px) */
-
-  /* Rule 2: Eight Point Grid Spacing Scale */
-  --space-1: 8px;
-  --space-2: 16px;
-  --space-3: 24px;
-  --space-4: 32px;
-  --space-6: 48px;
-  --space-8: 64px;
-  --space-10: 80px;
-  --space-12: 96px;
-
-  /* Rule 3: Harmonized Type Scale (Display, Section, Calm Body, Clear Label) */
-  --text-display: clamp(2.5rem, 5vw, 4.5rem);
-  --text-section: clamp(1.875rem, 3.2vw, 2.75rem);
-  --text-body: 1rem;
-  --text-label: 0.75rem;
+  --radius: 14px;
 }
 
 html.dark {

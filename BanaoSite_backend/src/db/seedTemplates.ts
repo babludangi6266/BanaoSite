@@ -4376,6 +4376,226 @@ export function buildSeedTemplates(): TemplateRecord[] {
         ],
       },
     },
+    {
+      id: "tpl-portfolio-cinema",
+      slug: "portfolio-cinema",
+      name: "Monolith 3D Cinema & Depth",
+      category: "portfolio",
+      description:
+        "Full-bleed low-key Three.js cinema hero with Type in the Scene, optical depth of field, scroll camera dolly, 3D Exploded View architecture, and studio footer.",
+      specialSections: [
+        "Full-bleed low-key 3D Hero",
+        "Type in the Scene & DOF",
+        "Scroll Camera Exploded View",
+        "GSAP Night-to-Morning",
+        "Studio multi-column Footer",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#101715",
+        accentColor: "#F23D2A",
+        bgColor: "#060908",
+        surfaceColor: "#101715",
+        textColor: "#F0E4CC",
+        fontPair: "bricolage-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Monolith Studio — 3D & Interactive Brand Lab",
+        tagline: "Low-key WebGL experiences, architectural film direction & interactive product launches",
+        category: "portfolio",
+        phone: "+91 98201 77441",
+        whatsapp: "919820177441",
+        email: "director@monolith3d.in",
+        address: "Worli Sea Face, Mumbai",
+        city: "Mumbai",
+        mapUrl: "https://maps.google.com/?q=Worli+Mumbai",
+        upiId: "monolith@upi",
+        timings: "Booking Q1-Q2 Creative Direction & 3D Web Launches",
+        leadName: "Raghavendra Rao",
+        leadRole: "Creative Director & WebGL Architect",
+        heroImage:
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "3D Product Launch Experience|₹95,000|Three.js scene, low-key lighting & GSAP scroll camera\nArchitectural Brand Film|₹70,000|4K cinema shoot, exploded product frames & colour grade\nInteractive Design System|₹50,000|Locked 8pt grid & micro-interaction component kit\nCreative Retainer|₹60,000/mo|Ongoing campaign visuals & motion direction",
+      },
+      data: {
+        root: { props: { title: "Monolith Studio — 3D & Interactive Brand Lab" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "MONOLITH",
+              ctaText: "Book Sprint",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Architecture", href: "#exploded" },
+                { label: "Services", href: "#services" },
+                { label: "Showcase", href: "#gallery" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#060908",
+              textColor: "#F0E4CC",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "cinema-dof",
+              badge: "Mumbai · Three.js + GSAP Studio",
+              sceneWord: "monolith.",
+              title: "Interactive websites lit like cinema sets",
+              subtitle:
+                "Real-time WebGL depth of field, scroll-driven cameras, and tactile micro-interactions crafted for category-leading launches.",
+              buttonText: "Chat on WhatsApp",
+              buttonHref: "https://wa.me/919820177441",
+              secondaryText: "Inspect Stack",
+              secondaryHref: "#services",
+              background: "#060908",
+              textColor: "#F0E4CC",
+              imageUrl:
+                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "60fps", label: "WebGL Depth" },
+                { value: "8pt", label: "Locked Grid" },
+                { value: "3 wks", label: "Launch Sprint" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "ExplodedView",
+            props: {
+              id: makeBlockId("ExplodedView", 3),
+              eyebrow: "Scroll Camera · Exploded View",
+              heading: "Four layers separating cleanly as you scroll",
+              subheading:
+                "Click any layer plate or scroll down to explore the isometric stack from lighting to conversion.",
+              ctaText: "Start a Launch Brief",
+              ctaHref: "#contact",
+              layers: [
+                {
+                  tag: "Lighting Rig",
+                  title: "Low-Key Three.js Atmosphere",
+                  detail: "Warm directional key lights & subtle depth-of-field bokeh.",
+                },
+                {
+                  tag: "Typography",
+                  title: "Type Inside the 3D Scene",
+                  detail: "Display words layered cleanly behind crisp foreground glass cards.",
+                },
+                {
+                  tag: "Scroll Camera",
+                  title: "GSAP ScrollTrigger Choreography",
+                  detail: "Continuous scrub camera motion calibrated for desktop & mobile.",
+                },
+                {
+                  tag: "Conversion",
+                  title: "Micro-Interactions & WhatsApp Leads",
+                  detail: "Instant tactile response on every click plus scannable UPI QR.",
+                },
+              ],
+              background: "#0B110F",
+              textColor: "#F0E4CC",
+              hidden: false,
+            },
+          },
+          {
+            type: "DaybreakScroll",
+            props: {
+              id: makeBlockId("DaybreakScroll", 4),
+              eyebrow: "GSAP ScrollTrigger · Night to Morning",
+              nightTitle: "Low-key moody launch atmosphere at dusk",
+              nightCaption:
+                "Visitors step into dramatic rim-lit contrast with zero visual clutter.",
+              dawnTitle: "Golden transition as curiosity builds",
+              dawnCaption:
+                "ScrollTrigger scrubs sky gradients and typography warmth effortlessly.",
+              morningTitle: "Crisp morning clarity right before action",
+              morningCaption:
+                "By the time they reach your offer, every detail reads clear and trustworthy.",
+              ctaText: "Book Your Discovery Call",
+              ctaHref: "https://wa.me/919820177441",
+              background: "#070B18",
+              textColor: "#F8FAFC",
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 5),
+              eyebrow: "Studio Scope",
+              heading: "Interactive Packages",
+              subheading: "Transparent fixed pricing for launches & rebrands.",
+              layout: "bento",
+              items: [
+                {
+                  title: "3D Product Launch Experience",
+                  description:
+                    "Full-bleed Three.js scene, low-key lighting, ScrollTrigger camera & micro-interactions.",
+                  price: "₹95,000",
+                },
+                {
+                  title: "Architectural Brand Film",
+                  description: "4K cinema shoot, exploded frames & film grade.",
+                  price: "₹70,000",
+                },
+                {
+                  title: "Interactive Design System",
+                  description: "Locked 8pt grid & animated component library.",
+                  price: "₹50,000",
+                },
+              ],
+              background: "#060908",
+              textColor: "#F0E4CC",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Start a Studio Brief",
+              subheading: "Share your target launch date and moodboard.",
+              phone: "+91 98201 77441",
+              whatsapp: "919820177441",
+              address: "Worli Sea Face, Mumbai",
+              mapUrl: "https://maps.google.com/?q=Worli+Mumbai",
+              upiId: "monolith@upi",
+              ctaLabel: "Send Creative Brief",
+              background: "#101715",
+              textColor: "#F0E4CC",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              layout: "studio",
+              businessName: "MONOLITH STUDIO",
+              tagline: "Worli Sea Face, Mumbai · 3D & Interactive Brand Lab",
+              ctaText: "Book Launch Call",
+              ctaHref: "#contact",
+              background: "#060908",
+              textColor: "#F0E4CC",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
   ];
 }
 
@@ -4531,6 +4751,14 @@ export function hydrateTemplateData(
       case "Footer":
         props.businessName = info.businessName;
         props.tagline = `${info.city || info.address} · ${info.phone}`;
+        if (cleanWhatsapp) {
+          props.ctaHref = `https://wa.me/${cleanWhatsapp}`;
+        }
+        break;
+      case "ExplodedView":
+        if (cleanWhatsapp) {
+          props.ctaHref = `https://wa.me/${cleanWhatsapp}`;
+        }
         break;
       default:
         break;

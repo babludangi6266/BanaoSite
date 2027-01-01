@@ -36,9 +36,12 @@ import {
   VelocityMarqueeView,
 } from "./blocks/AnimatedBlocks";
 import {
+  CinemaDofHeroView,
   DaybreakScrollView,
+  ExplodedStackView,
   MicroDeckView,
   ThreeCardsHeroView,
+  type ExplodedLayerItem,
 } from "./blocks/ThreeGsapBlocks";
 
 export interface PuckSiteContext {
@@ -188,7 +191,12 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               { label: "Aurora Kinetic (React Bits)", value: "aurora-kinetic" },
               { label: "Cyber Terminal (Unsloth)", value: "terminal-grid" },
               { label: "Three.js 3D Cards Hero", value: "three-cards" },
+              { label: "Low-Key 3D Cinema & DOF", value: "cinema-dof" },
             ],
+          },
+          sceneWord: {
+            type: "text",
+            label: "Type in the Scene word (for Cinema DOF hero)",
           },
           badge: { type: "text", label: "Eyebrow text" },
           title: { type: "text", label: "Headline" },
@@ -240,6 +248,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
         render: ({
           layout = "split",
           badge,
+          sceneWord,
           title = "Your Business",
           subtitle = "",
           buttonText = "",
@@ -265,8 +274,10 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             | "bento-grid"
             | "aurora-kinetic"
             | "terminal-grid"
-            | "three-cards";
+            | "three-cards"
+            | "cinema-dof";
           badge?: string;
+          sceneWord?: string;
           title?: string;
           subtitle?: string;
           buttonText?: string;
@@ -289,6 +300,24 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           }
 
           const hasMedia = Boolean(videoUrl || imageUrl);
+
+          if (layout === "cinema-dof") {
+            return (
+              <CinemaDofHeroView
+                badge={badge}
+                sceneWord={sceneWord}
+                title={title}
+                subtitle={subtitle}
+                buttonText={buttonText}
+                buttonHref={buttonHref}
+                secondaryText={secondaryText}
+                secondaryHref={secondaryHref}
+                imageUrl={imageUrl}
+                videoUrl={videoUrl}
+                stats={stats}
+              />
+            );
+          }
 
           if (layout === "three-cards") {
             return (
@@ -1931,28 +1960,47 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
       Footer: {
         label: "Footer",
         fields: {
+          layout: {
+            type: "radio",
+            label: "Footer style",
+            options: [
+              { label: "Compact Bar", value: "compact" },
+              { label: "Studio Multi-Column", value: "studio" },
+            ],
+          },
           businessName: { type: "text", label: "Business name" },
           tagline: { type: "text", label: "Address / short note" },
+          ctaText: { type: "text", label: "CTA button text (Studio style)" },
+          ctaHref: { type: "text", label: "CTA link (Studio style)" },
           ...commonSectionFields,
         },
         defaultProps: {
+          layout: "compact",
           businessName: "Your Business",
           tagline: "Thank you for visiting",
+          ctaText: "Contact Us",
+          ctaHref: "#contact",
           background: "#1A4433",
           textColor: "#FBF7EE",
           backgroundImage: "",
           hidden: false,
         },
         render: ({
+          layout = "compact",
           businessName = "Your Business",
           tagline = "",
+          ctaText = "Contact Us",
+          ctaHref = "#contact",
           background,
           textColor,
           hidden,
           puck,
         }: {
+          layout?: "compact" | "studio";
           businessName?: string;
           tagline?: string;
+          ctaText?: string;
+          ctaHref?: string;
           background?: string;
           textColor?: string;
           hidden?: boolean;
@@ -1961,6 +2009,101 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           if (hidden) {
             return puck?.isEditing ? <HiddenPlaceholder name="Footer" /> : <></>;
           }
+          if (layout === "studio") {
+            return (
+              <footer
+                style={getSectionStyle(background, undefined, textColor)}
+                className="w-full border-t border-current/15 px-6 py-16 sm:px-8 lg:px-12"
+              >
+                <div className="mx-auto w-full max-w-7xl space-y-10">
+                  <div className="flex flex-col justify-between gap-8 border-b border-current/15 pb-10 lg:flex-row lg:items-end">
+                    <div className="max-w-xl">
+                      <p className="text-xs font-bold uppercase tracking-[0.22em] opacity-65">
+                        Get Started
+                      </p>
+                      <h2
+                        style={{ fontFamily: "var(--site-display-font)" }}
+                        className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl"
+                      >
+                        {businessName}
+                      </h2>
+                      {tagline && (
+                        <p className="mt-3 text-sm leading-relaxed opacity-80">
+                          {tagline}
+                        </p>
+                      )}
+                    </div>
+                    {ctaText && (
+                      <a
+                        href={ctaHref || "#contact"}
+                        style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
+                        className="inline-flex shrink-0 items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white transition hover:brightness-110"
+                      >
+                        {ctaText}
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="grid gap-8 sm:grid-cols-3">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-55">
+                        Quick Navigation
+                      </p>
+                      <ul className="mt-3 space-y-2 text-sm font-semibold opacity-85">
+                        <li>
+                          <a href="#services" className="hover:underline">
+                            Services &amp; Offerings
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#gallery" className="hover:underline">
+                            Gallery &amp; Showcase
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#contact" className="hover:underline">
+                            Enquiry &amp; Map
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-55">
+                        Direct Connect
+                      </p>
+                      <ul className="mt-3 space-y-2 text-sm opacity-80">
+                        <li>Instant WhatsApp desk</li>
+                        <li>UPI QR &amp; transparent billing</li>
+                      </ul>
+                    </div>
+
+                    <div className="flex flex-col items-start justify-between gap-4 sm:items-end">
+                      {siteContext.showBadge && (
+                        <a
+                          href="/"
+                          className="rounded-full border border-current/25 px-3.5 py-1.5 text-xs font-semibold hover:opacity-100"
+                        >
+                          Made with BanaoSite
+                        </a>
+                      )}
+                      {siteContext.onReportClick && (
+                        <button
+                          type="button"
+                          onClick={siteContext.onReportClick}
+                          className="inline-flex items-center gap-1.5 text-xs underline opacity-75 hover:opacity-100"
+                        >
+                          <Flag className="h-3.5 w-3.5" />
+                          Report fake site
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </footer>
+            );
+          }
+
           return (
             <footer
               style={getSectionStyle(background, undefined, textColor)}
@@ -2410,6 +2553,111 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                 subheading={subheading}
                 whatsapp={whatsapp}
                 items={items}
+              />
+            </AnimatedSection>
+          );
+        },
+      },
+
+      ExplodedView: {
+        label: "Scroll Camera & Exploded View (3D)",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          subheading: { type: "textarea", label: "Subheading" },
+          ctaText: { type: "text", label: "Button text" },
+          ctaHref: { type: "text", label: "Button link" },
+          layers: {
+            type: "array",
+            label: "Exploded 3D layers",
+            arrayFields: {
+              tag: { type: "text", label: "Layer label" },
+              title: { type: "text", label: "Layer title" },
+              detail: { type: "textarea", label: "Layer details" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Exploded Architecture · Scroll Camera",
+          heading: "Every craft layer, engineered together",
+          subheading:
+            "Scroll to explode each stage in 3D perspective, or click a plate to inspect.",
+          ctaText: "Book Consultation",
+          ctaHref: "#contact",
+          layers: [
+            {
+              tag: "Discovery",
+              title: "Research & Creative Direction",
+              detail: "Audience positioning, visual moodboard, and architecture.",
+            },
+            {
+              tag: "Craft",
+              title: "Three.js & GSAP Choreography",
+              detail: "Smooth 60fps scroll motion and depth-of-field layers.",
+            },
+            {
+              tag: "Launch",
+              title: "Custom Domain & Live Analytics",
+              detail: "Fast CDN hosting, SSL security, and instant enquiry capture.",
+            },
+          ],
+          background: "#0B110F",
+          textColor: "#F0E4CC",
+          backgroundImage: "",
+          animation: "none",
+          padding: "spacious",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          subheading,
+          layers = [],
+          ctaText,
+          ctaHref,
+          background,
+          textColor,
+          backgroundImage,
+          padding = "spacious",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          subheading?: string;
+          layers?: ExplodedLayerItem[];
+          ctaText?: string;
+          ctaHref?: string;
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? (
+              <HiddenPlaceholder name="ExplodedView" />
+            ) : (
+              <></>
+            );
+          }
+          return (
+            <AnimatedSection
+              animation="none"
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <ExplodedStackView
+                eyebrow={eyebrow}
+                heading={heading}
+                subheading={subheading}
+                layers={layers}
+                ctaText={ctaText}
+                ctaHref={ctaHref}
               />
             </AnimatedSection>
           );

@@ -30,6 +30,7 @@ const HERO_STYLE_LABELS: Record<string, string> = {
   "aurora-kinetic": "Aurora Kinetic",
   "terminal-grid": "Unsloth Terminal",
   "three-cards": "Three.js 3D Cards",
+  "cinema-dof": "Low-Key 3D Cinema",
 };
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [

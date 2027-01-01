@@ -11,7 +11,9 @@ import {
   useSpring,
 } from "motion/react";
 import {
+  ArrowUpRight,
   Check,
+  Layers,
   MessageCircle,
   Moon,
   Phone,
@@ -790,6 +792,557 @@ export function MicroDeckView({
             </motion.button>
           );
         })}
+      </div>
+    </div>
+  );
+}
+
+export function CinemaDofHeroView({
+  badge,
+  sceneWord = "crafted.",
+  title = "",
+  subtitle = "",
+  buttonText,
+  buttonHref = "#contact",
+  secondaryText,
+  secondaryHref = "#gallery",
+  imageUrl,
+  videoUrl,
+  stats = [],
+}: {
+  badge?: string;
+  sceneWord?: string;
+  title?: string;
+  subtitle?: string;
+  buttonText?: string;
+  buttonHref?: string;
+  secondaryText?: string;
+  secondaryHref?: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  stats?: Array<{ value: string; label: string }>;
+}) {
+  const rootRef = useRef<HTMLElement>(null);
+  const canvasHostRef = useRef<HTMLDivElement>(null);
+  const sceneWordRef = useRef<HTMLDivElement>(null);
+  const fgRef = useRef<HTMLDivElement>(null);
+  const pointer = useRef({ x: 0, y: 0 });
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const host = canvasHostRef.current;
+    if (!root || !host || reduce) return;
+
+    let renderer: THREE.WebGLRenderer | null = null;
+    let raf = 0;
+
+    try {
+      const width = host.clientWidth || 1200;
+      const height = host.clientHeight || 820;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      camera.position.set(0, 0, 8.6);
+
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      host.innerHTML = "";
+      host.appendChild(renderer.domElement);
+
+      const accentRaw = getComputedStyle(host)
+        .getPropertyValue("--site-accent")
+        .trim();
+      const accentHex = new THREE.Color(accentRaw || "#D97706");
+
+      scene.add(new THREE.AmbientLight(0x14171a, 0.7));
+
+      const keyLight = new THREE.PointLight(0xffb86c, 4.2, 22);
+      keyLight.position.set(-4, 2.5, 5);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.PointLight(accentHex, 3.8, 22);
+      rimLight.position.set(4.5, -2.0, 4);
+      scene.add(rimLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const slabGeo = new THREE.BoxGeometry(2.7, 3.6, 0.08);
+      const specs = [
+        { pos: [-2.75, 0.4, -1.5], rot: [0.1, 0.34, -0.08], col: 0x181c20, op: 0.56 },
+        { pos: [2.85, -0.35, -0.8], rot: [-0.08, -0.36, 0.09], col: 0x261a14, op: 0.6 },
+        { pos: [0.1, -0.1, 0.35], rot: [0.05, -0.15, 0.03], col: 0x22262b, op: 0.45 },
+      ];
+      const meshes: THREE.Mesh[] = specs.map((s) => {
+        const mat = new THREE.MeshPhysicalMaterial({
+          color: s.col,
+          transparent: true,
+          opacity: s.op,
+          roughness: 0.24,
+          metalness: 0.35,
+          clearcoat: 0.85,
+        });
+        const m = new THREE.Mesh(slabGeo, mat);
+        m.position.set(s.pos[0], s.pos[1], s.pos[2]);
+        m.rotation.set(s.rot[0], s.rot[1], s.rot[2]);
+        group.add(m);
+        return m;
+      });
+
+      const ringGeo = new THREE.TorusGeometry(2.7, 0.02, 16, 96);
+      const ringMat = new THREE.MeshStandardMaterial({
+        color: accentHex,
+        roughness: 0.3,
+        metalness: 0.75,
+        transparent: true,
+        opacity: 0.32,
+      });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.set(1.2, 0.3, 0);
+      group.add(ring);
+
+      const clock = new THREE.Clock();
+      const loop = () => {
+        raf = requestAnimationFrame(loop);
+        const t = clock.getElapsedTime();
+        const px = pointer.current.x;
+        const py = pointer.current.y;
+
+        group.rotation.y += (px * 0.32 - group.rotation.y) * 0.055;
+        group.rotation.x += (-py * 0.2 - group.rotation.x) * 0.055;
+        keyLight.position.x = -3 + px * 2.4;
+        keyLight.position.y = 2 - py * 1.8;
+
+        meshes.forEach((m, idx) => {
+          m.position.y += Math.sin(t * 0.9 + idx * 1.5) * 0.0014;
+        });
+        ring.rotation.z = t * 0.09;
+        renderer?.render(scene, camera);
+      };
+      loop();
+
+      gsap.registerPlugin(ScrollTrigger);
+      const scroller = findScrollParent(root);
+      const ctx = gsap.context(() => {
+        gsap.to(camera.position, {
+          z: 5.8,
+          y: 0.4,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root,
+            scroller: scroller === window ? undefined : scroller,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        });
+        if (sceneWordRef.current) {
+          gsap.to(sceneWordRef.current, {
+            scale: 1.15,
+            y: -44,
+            opacity: 0.14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              scroller: scroller === window ? undefined : scroller,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.7,
+            },
+          });
+        }
+        if (fgRef.current) {
+          gsap.to(fgRef.current, {
+            y: -30,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root,
+              scroller: scroller === window ? undefined : scroller,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.7,
+            },
+          });
+        }
+      }, root);
+
+      const ro = new ResizeObserver(() => {
+        if (!host || !renderer) return;
+        const w = host.clientWidth || 1200;
+        const h = host.clientHeight || 820;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+      ro.observe(host);
+
+      return () => {
+        cancelAnimationFrame(raf);
+        ro.disconnect();
+        ctx.revert();
+        slabGeo.dispose();
+        ringGeo.dispose();
+        ringMat.dispose();
+        meshes.forEach((m) => (m.material as THREE.Material).dispose());
+        renderer?.dispose();
+        host.innerHTML = "";
+      };
+    } catch {
+      return undefined;
+    }
+  }, [reduce]);
+
+  return (
+    <section
+      ref={rootRef}
+      onPointerMove={(e) => {
+        const rect = e.currentTarget.getBoundingClientRect();
+        pointer.current = {
+          x: ((e.clientX - rect.left) / rect.width) * 2 - 1,
+          y: ((e.clientY - rect.top) / rect.height) * 2 - 1,
+        };
+      }}
+      onPointerLeave={() => {
+        pointer.current = { x: 0, y: 0 };
+      }}
+      className="relative isolate flex min-h-[90svh] w-full flex-col justify-between overflow-hidden bg-[#060908] px-6 py-16 text-[#F5F2EB] sm:px-8 lg:px-12"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20">
+        <div
+          className="absolute -top-24 left-[12%] h-[420px] w-[420px] rounded-full opacity-25 blur-[110px]"
+          style={{
+            background:
+              "radial-gradient(closest-side, var(--site-accent, #D97706), transparent)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 50% 45%, transparent 25%, rgba(4,6,5,0.9) 88%)",
+          }}
+        />
+      </div>
+
+      <div
+        ref={canvasHostRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      />
+
+      <div
+        ref={sceneWordRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 select-none overflow-hidden text-center"
+      >
+        <p
+          style={{ fontFamily: "var(--site-display-font)" }}
+          className="whitespace-nowrap text-[19vw] font-extrabold leading-none tracking-tighter text-white/[0.08]"
+        >
+          {sceneWord}
+        </p>
+      </div>
+
+      <div
+        aria-hidden="true"
+        style={{ backgroundColor: "var(--site-accent, #D97706)" }}
+        className="pointer-events-none absolute -bottom-20 -left-20 z-20 h-56 w-56 rounded-full opacity-15 blur-[64px]"
+      />
+
+      <div
+        ref={fgRef}
+        className="relative z-10 mx-auto my-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-12"
+      >
+        <div className="space-y-6 lg:col-span-7">
+          {badge && (
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] backdrop-blur-md">
+              <Sparkles
+                style={{ color: "var(--site-accent, #D97706)" }}
+                className="h-3.5 w-3.5"
+              />
+              {badge}
+            </span>
+          )}
+
+          <h1
+            style={{ fontFamily: "var(--site-display-font)" }}
+            className="text-4xl font-extrabold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl"
+          >
+            {title}
+          </h1>
+
+          <p className="max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            {subtitle}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            {buttonText && (
+              <motion.a
+                whileHover={reduce ? undefined : { scale: 1.03, y: -2 }}
+                whileTap={reduce ? undefined : { scale: 0.96 }}
+                href={buttonHref}
+                style={{ backgroundColor: "var(--site-accent, #D97706)" }}
+                className="inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-extrabold text-white shadow-xl transition hover:brightness-110"
+              >
+                <MessageCircle className="h-4 w-4" />
+                {buttonText}
+              </motion.a>
+            )}
+            {secondaryText && (
+              <a
+                href={secondaryHref}
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.05] px-6 py-4 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/15"
+              >
+                {secondaryText}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        {(videoUrl || imageUrl) && (
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-white/20 bg-black/65 p-5 shadow-2xl backdrop-blur-xl">
+              <div className="overflow-hidden rounded-2xl border border-white/15">
+                {videoUrl ? (
+                  <video
+                    src={videoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="h-60 w-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={imageUrl}
+                    alt={title}
+                    className="h-60 w-full object-cover"
+                  />
+                )}
+              </div>
+
+              {stats.length > 0 && (
+                <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+                  {stats.slice(0, 3).map((st, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-2xl border border-white/12 bg-white/[0.04] p-3"
+                    >
+                      <p
+                        style={{
+                          fontFamily: "var(--site-display-font)",
+                          color: "var(--site-accent, #D97706)",
+                        }}
+                        className="text-xl font-extrabold"
+                      >
+                        {st.value}
+                      </p>
+                      <p className="text-[11px] font-semibold text-white/70">
+                        {st.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export interface ExplodedLayerItem {
+  tag: string;
+  title: string;
+  detail: string;
+}
+
+export function ExplodedStackView({
+  eyebrow = "Exploded Architecture · Scroll Camera",
+  heading = "Inside every deliverable",
+  subheading = "Scroll to explode each craft layer in 3D perspective, or tap any plate to inspect.",
+  layers = [],
+  ctaText = "Book Discovery",
+  ctaHref = "#contact",
+}: {
+  eyebrow?: string;
+  heading?: string;
+  subheading?: string;
+  layers: ExplodedLayerItem[];
+  ctaText?: string;
+  ctaHref?: string;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [exploded, setExploded] = useState(true);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const stack = stackRef.current;
+    if (!wrap || !stack || reduce) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const scroller = findScrollParent(wrap);
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: wrap,
+          scroller: scroller === window ? undefined : scroller,
+          start: "top 75%",
+          end: "bottom 75%",
+          scrub: 0.9,
+        },
+      });
+
+      tl.fromTo(
+        stack,
+        { rotateX: 8, rotateY: -6, scale: 0.94 },
+        { rotateX: 20, rotateY: -15, scale: 1.02, ease: "none" },
+        0,
+      );
+
+      layerRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const spreadY = (idx - (layers.length - 1) / 2) * 38;
+        const spreadZ = (layers.length - 1 - idx) * 24;
+        tl.fromTo(el, { y: 0, z: 0 }, { y: spreadY, z: spreadZ, ease: "none" }, 0);
+      });
+    }, wrap);
+
+    return () => ctx.revert();
+  }, [reduce, layers.length]);
+
+  return (
+    <div ref={wrapRef} className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="space-y-6 lg:col-span-5">
+        <div
+          style={{ color: "var(--site-accent, #D97706)" }}
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em]"
+        >
+          <Layers className="h-4 w-4" />
+          <span>{eyebrow}</span>
+        </div>
+
+        <h2
+          style={{ fontFamily: "var(--site-display-font)" }}
+          className="text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl"
+        >
+          {heading}
+        </h2>
+
+        {subheading && (
+          <p className="text-base leading-relaxed opacity-80">{subheading}</p>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setExploded((v) => !v)}
+            className="rounded-full border border-current/25 bg-current/[0.05] px-5 py-2.5 text-xs font-bold hover:bg-current/15"
+          >
+            {exploded ? "Collapse Layers" : "Explode Layers"}
+          </motion.button>
+          {ctaText && (
+            <a
+              href={ctaHref}
+              style={{ backgroundColor: "var(--site-accent, #D97706)" }}
+              className="rounded-full px-5 py-2.5 text-xs font-bold text-white transition hover:brightness-110"
+            >
+              {ctaText} →
+            </a>
+          )}
+        </div>
+
+        <div className="space-y-3 pt-3">
+          {layers.map((layer, idx) => {
+            const isSel = activeIdx === idx;
+            return (
+              <motion.button
+                key={idx}
+                type="button"
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setActiveIdx(idx)}
+                className={`flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition ${
+                  isSel
+                    ? "border-current/45 bg-current/[0.08]"
+                    : "border-current/15 opacity-70 hover:opacity-100"
+                }`}
+              >
+                <span
+                  style={{ color: "var(--site-accent, #D97706)" }}
+                  className="pt-0.5 font-mono text-xs font-extrabold"
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <p className="text-sm font-bold">{layer.title}</p>
+                  <p className="mt-1 text-xs leading-relaxed opacity-75">
+                    {layer.detail}
+                  </p>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div
+        className="flex min-h-[420px] items-center justify-center py-8 lg:col-span-7"
+        style={{ perspective: 1300 }}
+      >
+        <div
+          ref={stackRef}
+          className="relative flex w-full max-w-md flex-col gap-4"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          {layers.map((layer, idx) => {
+            const isSel = activeIdx === idx;
+            return (
+              <div
+                key={idx}
+                ref={(el) => {
+                  layerRefs.current[idx] = el;
+                }}
+                onClick={() => setActiveIdx(idx)}
+                style={{
+                  transform: !exploded
+                    ? `translateY(${(idx - (layers.length - 1) / 2) * -12}px)`
+                    : undefined,
+                }}
+                className={`cursor-pointer rounded-2xl border p-5 shadow-2xl backdrop-blur-xl transition-all duration-300 ${
+                  isSel
+                    ? "border-current/55 bg-current/[0.12] ring-1 ring-current/30"
+                    : "border-current/20 bg-current/[0.04] hover:border-current/40"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-extrabold uppercase tracking-wider opacity-85">
+                    Layer {String(idx + 1).padStart(2, "0")} · {layer.tag}
+                  </span>
+                  <Layers className="h-4 w-4 opacity-60" />
+                </div>
+                <p
+                  style={{ fontFamily: "var(--site-display-font)" }}
+                  className="mt-2 text-base font-bold"
+                >
+                  {layer.title}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
