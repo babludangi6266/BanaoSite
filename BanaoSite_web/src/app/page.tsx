@@ -5,17 +5,16 @@ import Link from "next/link";
 import { MapPin, MessageCircle, Phone, QrCode } from "lucide-react";
 import { PublicHeader } from "@/components/PublicHeader";
 import { PublicFooter } from "@/components/PublicFooter";
-import CloudLedgeHero from "@/components/ui/cloud-ledge-hero";
-import { PourSection } from "@/components/PourSection";
+import {
+  FullBleedCinemaHero,
+  ScrollCameraExplodedView,
+} from "@/components/CinemaShowcase";
+import { DaybreakScrollView } from "@/puck/blocks/ThreeGsapBlocks";
 import { FilmGrain } from "@/components/effects/FilmGrain";
 import { ParallaxLayers } from "@/components/effects/ParallaxLayers";
-import {
-  CurvedTextBadge,
-  CurvedWaveText,
-} from "@/components/effects/CurvedText";
+import { CurvedTextBadge } from "@/components/effects/CurvedText";
 import { RisingLines } from "@/components/effects/RisingLines";
 import { StickyShowcase } from "@/components/effects/StickyShowcase";
-import { ScrollVideoReel } from "@/components/effects/ScrollVideoReel";
 import { LinkPreview } from "@/components/effects/LinkPreview";
 
 const BUSINESS_SHOWCASE = [
@@ -85,28 +84,27 @@ export default function HomePage() {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Hero: Cloud Ledge Hero customized for BanaoSite (all business types) */}
-        <CloudLedgeHero
-          eyebrow="Every business deserves its own"
-          word="website"
-          blurb="Fill one 5-minute form and publish a fast, mobile-ready site—built for shops, services, studios, practices, and independent teams."
-          ctaLabel="Start free"
+        {/* 1. Full-Bleed Low-Key Lighting + Three.js Depth-of-Field + Type in the Scene Hero */}
+        <FullBleedCinemaHero />
+
+        {/* 2. Scroll Camera + 4-Layer Exploded View Architecture */}
+        <ScrollCameraExplodedView />
+
+        {/* 3. GSAP ScrollTrigger: Night -> Dawn -> Morning Workflow */}
+        <DaybreakScrollView
+          eyebrow="GSAP ScrollTrigger · Night to Morning"
+          nightTitle="Start with a blank link late at night"
+          nightCaption="Pick from 19 modern templates, type your details once, and preview in 3D without writing code."
+          dawnTitle="Every section fills and animates cleanly"
+          dawnCaption="Colors, 8pt spacing, Three.js hero cards, WhatsApp chats, and UPI QR snap into place automatically."
+          morningTitle="Wake up live on your own domain"
+          morningCaption="Publish in one click, connect your custom domain with clear DNS steps, and receive morning leads."
+          ctaText="Create your website free"
           ctaHref="/builder/new"
-          name="BanaoSite"
-          logoLetter="B"
-          note="One form · Drag & drop · Live in minutes"
-          services={["one-form", "templates", "publish"]}
-          height="min(92svh, 860px)"
         />
 
-        {/* Scroll Video With Gravity Text (seamless continuation from Hero) */}
-        <ScrollVideoReel />
-
-        {/* Curved Wave Text Ribbon */}
-        <CurvedWaveText />
-
         {/* Parallax Editorial Showcase */}
-        <section className="mx-auto max-w-6xl px-4 pb-16 pt-16 sm:px-6 md:pt-24">
+        <section className="mx-auto max-w-7xl px-6 pb-16 pt-20 sm:px-8 lg:px-12 md:pt-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
@@ -155,54 +153,11 @@ export default function HomePage() {
           />
         </section>
 
-        {/* Pour Section 1: 3-Step Flow */}
-        <PourSection color="#1A4433">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F0E4CC]/70">
-              How It Works
-            </p>
-            <h2 className="section-heading mt-2 text-[#F0E4CC]">
-              1. Choose a layout · 2. Fill one form · 3. Publish and share
-            </h2>
-            <div className="mt-12 grid gap-8 border-t border-[#F0E4CC]/20 pt-10 md:grid-cols-3">
-              {[
-                {
-                  step: "01",
-                  title: "Choose a starting layout",
-                  desc: "Pick any template and adapt it to your business—change every heading, section, photo, and button.",
-                },
-                {
-                  step: "02",
-                  title: "Fill one 5-minute form",
-                  desc: "Enter your business name, phone, WhatsApp, timings, offerings, and photos once. Every section updates automatically.",
-                },
-                {
-                  step: "03",
-                  title: "Publish and share",
-                  desc: "Go live on your own subdomain in one click, preview on mobile and desktop, and receive customer enquiries.",
-                },
-              ].map((card) => (
-                <div key={card.step}>
-                  <span className="font-display text-3xl font-extrabold text-[#F23D2A]">
-                    {card.step}
-                  </span>
-                  <h3 className="font-display mt-3 text-xl font-bold text-[#F0E4CC]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#F0E4CC]/80">
-                    {card.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </PourSection>
-
         {/* Sticky Titles + Diverse Business Rows */}
         <StickyShowcase
-          eyebrow="Flexible Templates"
+          eyebrow="19 Modular Templates"
           titleLines={["Made for every", "kind of business"]}
-          subtitle="Start with a tailored preset or reshape any template with 12 drag-and-drop blocks, WhatsApp integration, Google Maps, and UPI QR."
+          subtitle="Start with a tailored preset or reshape any template with drag-and-drop blocks, Three.js 3D heroes, GSAP ScrollTrigger timelines, WhatsApp, and UPI QR."
           items={BUSINESS_SHOWCASE}
         />
 
@@ -343,7 +298,7 @@ export default function HomePage() {
         </section>
 
         {/* Architectural 4-Column Local Capabilities Grid */}
-        <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
+        <section className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-strong)]">
@@ -382,7 +337,7 @@ export default function HomePage() {
                 text: "Auto-generated scannable QR from your UPI ID on every contact block.",
               },
             ].map((item) => (
-              <div key={item.title} className="py-7 sm:px-6 first:sm:pl-0 last:sm:pr-0">
+              <div key={item.title} className="p-6 sm:px-6 first:sm:pl-0 last:sm:pr-0">
                 <item.icon className="h-5 w-5 text-[#C42B1B]" />
                 <h3 className="font-display mt-4 text-xl font-bold text-[var(--primary)]">
                   {item.title}
@@ -394,35 +349,6 @@ export default function HomePage() {
             ))}
           </div>
         </section>
-
-        {/* Pour Section 2: Final Call */}
-        <PourSection color="#1A4433">
-          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F0E4CC]/70">
-              Launch Today
-            </p>
-            <h2 className="section-heading mt-3 text-[#F0E4CC]">
-              Your customers are searching. Let them find you.
-            </h2>
-            <p className="mt-4 max-w-xl text-base text-[#F0E4CC]/85">
-              Start free with 1 website on your own subdomain. Upgrade only when you need more sites or your custom domain.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/builder/new"
-                className="rounded-xl bg-[#F23D2A] px-8 py-4 text-base font-bold text-white transition hover:bg-[#d93322]"
-              >
-                Start free
-              </Link>
-              <Link
-                href="/pricing"
-                className="rounded-xl border border-[#F0E4CC]/30 px-8 py-4 text-base font-bold text-[#F0E4CC] transition hover:bg-white/10"
-              >
-                Compare plans
-              </Link>
-            </div>
-          </div>
-        </PourSection>
       </main>
 
       <PublicFooter />
