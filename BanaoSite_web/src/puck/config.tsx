@@ -18,6 +18,7 @@ import {
   ImageField,
   commonSectionFields,
   getSectionStyle,
+  isDarkBg,
   type ScrollAnimPreset,
   type SectionPadding,
 } from "./fields";
@@ -1936,7 +1937,13 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                 </div>
 
                 <div className="lg:col-span-6">
-                  <div className="rounded-3xl border border-black/10 bg-[#FBF7EE] p-7 text-[#1C1F1D] shadow-sm sm:p-8">
+                  <div
+                    className={`rounded-3xl border p-7 sm:p-8 ${
+                      isDarkBg(background)
+                        ? "border-current/20 bg-current/[0.06] text-current backdrop-blur-md"
+                        : "border-black/10 bg-white text-[#1C1F1D] shadow-sm"
+                    }`}
+                  >
                     <h3
                       style={{ fontFamily: "var(--site-display-font)" }}
                       className="text-2xl font-bold"

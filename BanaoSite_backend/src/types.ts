@@ -13,7 +13,14 @@ export interface SiteTheme {
   bgColor: string;
   surfaceColor: string;
   textColor: string;
-  fontPair: "bricolage-inter" | "serif-sans" | "poppins-inter" | "devanagari-clean";
+  fontPair:
+    | "bricolage-inter"
+    | "serif-sans"
+    | "poppins-inter"
+    | "devanagari-clean"
+    | "luxury-editorial"
+    | "swiss-grotesk"
+    | "cyber-mono";
 }
 
 export interface PuckBlock {

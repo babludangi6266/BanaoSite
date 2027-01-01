@@ -1,21 +1,36 @@
 import type { SiteTheme } from "@/lib/types";
 
-const FONT_STACKS: Record<SiteTheme["fontPair"], { display: string; body: string }> = {
+const FONT_STACKS: Record<
+  SiteTheme["fontPair"],
+  { display: string; body: string }
+> = {
   "bricolage-inter": {
     display: "var(--font-bricolage), system-ui, sans-serif",
     body: "var(--font-inter), 'Noto Sans Devanagari', system-ui, sans-serif",
   },
   "serif-sans": {
-    display: "Georgia, 'Times New Roman', serif",
+    display: "var(--font-fraunces), Georgia, serif",
     body: "var(--font-inter), system-ui, sans-serif",
   },
   "poppins-inter": {
-    display: "var(--font-inter), system-ui, sans-serif",
-    body: "var(--font-inter), system-ui, sans-serif",
+    display: "var(--font-jakarta), var(--font-inter), system-ui, sans-serif",
+    body: "var(--font-jakarta), var(--font-inter), system-ui, sans-serif",
   },
   "devanagari-clean": {
     display: "'Noto Sans Devanagari', var(--font-bricolage), sans-serif",
     body: "'Noto Sans Devanagari', var(--font-inter), sans-serif",
+  },
+  "luxury-editorial": {
+    display: "var(--font-cormorant), Georgia, serif",
+    body: "var(--font-jakarta), var(--font-inter), sans-serif",
+  },
+  "swiss-grotesk": {
+    display: "var(--font-space), var(--font-inter), sans-serif",
+    body: "var(--font-inter), system-ui, sans-serif",
+  },
+  "cyber-mono": {
+    display: "var(--font-jetbrains), monospace",
+    body: "var(--font-space), var(--font-inter), sans-serif",
   },
 };
 

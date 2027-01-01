@@ -27,9 +27,12 @@ import type { PuckData, SiteRecord, SiteTheme } from "@/lib/types";
 type ViewportMode = "desktop" | "tablet" | "mobile";
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [
-  { value: "bricolage-inter", label: "Bricolage + Inter (Brand)" },
-  { value: "serif-sans", label: "Classic Serif + Sans" },
-  { value: "poppins-inter", label: "Clean Geometric" },
+  { value: "bricolage-inter", label: "Bricolage + Inter (Expressive)" },
+  { value: "serif-sans", label: "Fraunces + Inter (Artisan Serif)" },
+  { value: "luxury-editorial", label: "Cormorant + Jakarta (Editorial)" },
+  { value: "swiss-grotesk", label: "Space Grotesk (Modernist)" },
+  { value: "poppins-inter", label: "Plus Jakarta Sans (Clean)" },
+  { value: "cyber-mono", label: "JetBrains Mono (Developer)" },
   { value: "devanagari-clean", label: "Hindi / Regional Friendly" },
 ];
 

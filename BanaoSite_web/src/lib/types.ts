@@ -17,7 +17,10 @@ export interface SiteTheme {
     | "bricolage-inter"
     | "serif-sans"
     | "poppins-inter"
-    | "devanagari-clean";
+    | "devanagari-clean"
+    | "luxury-editorial"
+    | "swiss-grotesk"
+    | "cyber-mono";
 }
 
 export interface PuckBlock {

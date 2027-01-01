@@ -194,14 +194,29 @@ class Store {
     }
   }
 
+  private templatesNeedSync(existing: TemplateRecord[], latest: TemplateRecord[]): boolean {
+    if (existing.length !== latest.length) return true;
+    const byId = new Map(existing.map((t) => [t.id, t]));
+    return latest.some((tpl) => {
+      const curr = byId.get(tpl.id);
+      if (!curr) return true;
+      return (
+        curr.theme?.primaryColor !== tpl.theme.primaryColor ||
+        curr.theme?.accentColor !== tpl.theme.accentColor ||
+        curr.theme?.bgColor !== tpl.theme.bgColor ||
+        curr.theme?.fontPair !== tpl.theme.fontPair ||
+        (curr.data?.content?.length ?? 0) !== tpl.data.content.length
+      );
+    });
+  }
+
   private readLocal(): LocalDbSchema {
     this.ensureLocalFile();
     const { dbFile } = this.getLocalPaths();
     const raw = fs.readFileSync(dbFile, "utf-8");
     const parsed = JSON.parse(raw) as LocalDbSchema;
     const latest = buildSeedTemplates();
-    const existingIds = new Set(parsed.templates.map((t) => t.id));
-    if (latest.some((t) => !existingIds.has(t.id))) {
+    if (this.templatesNeedSync(parsed.templates, latest)) {
       parsed.templates = latest;
       this.writeLocal(parsed);
     }
@@ -229,18 +244,14 @@ class Store {
     // Sync new or upgraded built-in templates into MongoDB (never touches user sites)
     const existing = await db
       .collection<TemplateRecord>("templates")
-      .find({}, { projection: { id: 1, "data.content.type": 1 } })
+      .find({}, { projection: { _id: 0, id: 1, theme: 1, "data.content.type": 1 } })
       .toArray();
-    const existingIds = new Set(existing.map((t) => t.id));
     const sample = existing.find((t) => t.id === "tpl-clinic");
     const hasScrollReel = sample?.data?.content?.some(
       (b) => b.type === "ScrollReel",
     );
-    const hasMissingTemplates = seed.templates.some(
-      (tpl) => !existingIds.has(tpl.id),
-    );
 
-    if (!hasScrollReel || hasMissingTemplates) {
+    if (!hasScrollReel || this.templatesNeedSync(existing, seed.templates)) {
       for (const tpl of seed.templates) {
         await db
           .collection<TemplateRecord>("templates")

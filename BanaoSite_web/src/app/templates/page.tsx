@@ -34,9 +34,12 @@ const HERO_STYLE_LABELS: Record<string, string> = {
 };
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [
-  { value: "bricolage-inter", label: "Modern Display (Bricolage)" },
-  { value: "serif-sans", label: "Editorial Serif (Georgia)" },
-  { value: "poppins-inter", label: "Clean Geometric (Inter)" },
+  { value: "bricolage-inter", label: "Bold Expressive (Bricolage)" },
+  { value: "serif-sans", label: "Artisan Editorial (Fraunces)" },
+  { value: "luxury-editorial", label: "High-Fashion Serif (Cormorant)" },
+  { value: "swiss-grotesk", label: "Modernist Grotesk (Space)" },
+  { value: "poppins-inter", label: "Humanist Clean (Plus Jakarta)" },
+  { value: "cyber-mono", label: "Developer Mono (JetBrains)" },
   { value: "devanagari-clean", label: "Hindi / Regional (Noto Sans)" },
 ];
 

@@ -48,6 +48,9 @@ const ThemeSchema = z.object({
     "serif-sans",
     "poppins-inter",
     "devanagari-clean",
+    "luxury-editorial",
+    "swiss-grotesk",
+    "cyber-mono",
   ]),
 });
 
