@@ -3514,6 +3514,868 @@ export function buildSeedTemplates(): TemplateRecord[] {
         ],
       },
     },
+    {
+      id: "tpl-medical-247",
+      slug: "medical-247",
+      name: "Care 24x7 Smart Pharmacy",
+      category: "medical-store",
+      description:
+        "Built on the 8pt grid & 60-30-10 palette with an interactive Three.js 3D card Hero, GSAP Night-to-Morning scroll, and instant WhatsApp medicine selector.",
+      specialSections: [
+        "Three.js 3D Hero",
+        "GSAP Night-to-Morning",
+        "Micro-interaction Rx deck",
+        "Store timings",
+        "UPI QR & Contact",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#0F172A",
+        accentColor: "#059669",
+        bgColor: "#F8FAFC",
+        surfaceColor: "#FFFFFF",
+        textColor: "#0F172A",
+        fontPair: "bricolage-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Care24x7 Neighbourhood Pharmacy",
+        tagline: "Verified medicines, cold-chain insulin & 30-min home delivery round the clock",
+        category: "medical-store",
+        phone: "+91 98220 77881",
+        whatsapp: "919822077881",
+        email: "orders@care247rx.in",
+        address: "FC Road, Shivajinagar, Pune",
+        city: "Pune",
+        mapUrl: "https://maps.google.com/?q=FC+Road+Pune",
+        upiId: "care247@upi",
+        timings: "Open 24 Hours · All 7 Days | Emergency Night Window Active",
+        leadName: "Ramesh Kulkarni, B.Pharm",
+        leadRole: "Registered Pharmacist",
+        heroImage:
+          "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Prescription Refill (WhatsApp Photo)|₹0 Delivery|Send Rx slip photo for genuine batch-checked strips\nCold-Chain Insulin & Vaccines|In Stock|2-8°C medical storage with insulated delivery\nBP, Sugar & Nebulizer Devices|15% Off MRP|calibrated glucometers, cuffs & strips\nSenior Citizen Monthly Refill|Auto Reminder|Sorted weekly packs with GST bill",
+      },
+      data: {
+        root: { props: { title: "Care24x7 Neighbourhood Pharmacy" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Care24x7 Rx",
+              ctaText: "Send Rx on WhatsApp",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Night to Day", href: "#daybreak" },
+                { label: "Catalogue", href: "#micro" },
+                { label: "Hours", href: "#timings" },
+                { label: "Order", href: "#contact" },
+              ],
+              background: "#F8FAFC",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "three-cards",
+              badge: "Pune · 24x7 Licensed Pharmacy",
+              title: "Trusted medicines at your doorstep in 30 minutes",
+              subtitle:
+                "Upload your prescription photo on WhatsApp—genuine batch-verified strips, cold-chain care, and instant UPI billing.",
+              buttonText: "Order on WhatsApp",
+              buttonHref: "https://wa.me/919822077881",
+              secondaryText: "Call Counter",
+              secondaryHref: "tel:+919822077881",
+              background: "#F8FAFC",
+              textColor: "#0F172A",
+              imageUrl:
+                "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "24/7", label: "Night counter open" },
+                { value: "30 min", label: "Local dispatch" },
+                { value: "100%", label: "GST batch bill" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "DaybreakScroll",
+            props: {
+              id: makeBlockId("DaybreakScroll", 3),
+              eyebrow: "24x7 Care · Night to Morning",
+              nightTitle: "2:00 AM fever or urgent inhaler? We stay open.",
+              nightCaption:
+                "Night pharmacist on duty for urgent prescriptions, nebulizers, and hospital essentials.",
+              dawnTitle: "6:00 AM cold-chain & diabetic stock sorted",
+              dawnCaption:
+                "Overnight WhatsApp refill slips are packed and verified before morning tea.",
+              morningTitle: "9:00 AM full counter & same-hour family delivery",
+              morningCaption:
+                "Walk in on FC Road or pay by UPI QR on delivery—zero counterfeit risk.",
+              ctaText: "Message Night / Day Counter",
+              ctaHref: "https://wa.me/919822077881",
+              background: "#070B18",
+              textColor: "#F8FAFC",
+              hidden: false,
+            },
+          },
+          {
+            type: "MicroDeck",
+            props: {
+              id: makeBlockId("MicroDeck", 4),
+              eyebrow: "Interactive Pharmacy",
+              heading: "Select essentials & enquire in one tap",
+              subheading: "Every tap gives instant selection feedback and opens a pre-filled WhatsApp slip.",
+              whatsapp: "919822077881",
+              items: [
+                {
+                  category: "Prescriptions",
+                  title: "Prescription Refill via Photo",
+                  price: "Free Delivery",
+                  details: "Genuine batch-verified tablets & syrups billed with GST.",
+                },
+                {
+                  category: "Devices",
+                  title: "Digital BP & Glucometer Kit",
+                  price: "15% Off MRP",
+                  details: "Includes warranty card and spare lancet pack.",
+                },
+                {
+                  category: "Diabetes",
+                  title: "Cold-Chain Insulin Pen Refill",
+                  price: "2-8°C Pack",
+                  details: "Sent with ice gel pouch and batch expiry check.",
+                },
+                {
+                  category: "Care",
+                  title: "Senior Monthly Medicine Organizer",
+                  price: "Weekly Packs",
+                  details: "Pre-sorted morning/night strips with WhatsApp reminder.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Timings",
+            props: {
+              id: makeBlockId("Timings", 5),
+              heading: "Counter & Delivery Hours",
+              note: "Emergency night window operates seamlessly from 11 PM to 7 AM.",
+              slots: [
+                { day: "Monday – Sunday", hours: "Open 24 Hours" },
+                { day: "Home Delivery", hours: "8:00 AM – 11:00 PM (Emergency till 2 AM)" },
+              ],
+              background: "#F8FAFC",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Send Your Prescription",
+              subheading: "WhatsApp your doctor's slip or visit our FC Road counter.",
+              phone: "+91 98220 77881",
+              whatsapp: "919822077881",
+              address: "FC Road, Shivajinagar, Pune",
+              mapUrl: "https://maps.google.com/?q=FC+Road+Pune",
+              upiId: "care247@upi",
+              ctaLabel: "Request Medicine Availability",
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              businessName: "Care24x7 Pharmacy",
+              tagline: "Licensed Chemist · FC Road, Pune",
+              background: "#0F172A",
+              textColor: "#F8FAFC",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-cafe-daybreak",
+      slug: "cafe-daybreak",
+      name: "Daybreak Craft Bakery & Brunch",
+      category: "cafe",
+      description:
+        "Warm 60-30-10 bakery template featuring Three.js 3D cards Hero, GSAP Night-to-Morning oven scroll story, and interactive pastry selector.",
+      specialSections: [
+        "Three.js 3D Hero",
+        "GSAP Night-to-Morning oven story",
+        "Micro-interaction pastry deck",
+        "Bakery gallery",
+        "Table booking",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1C1917",
+        accentColor: "#D97706",
+        bgColor: "#FBF7EE",
+        surfaceColor: "#FFFFFF",
+        textColor: "#1C1917",
+        fontPair: "serif-sans",
+      },
+      defaultBusinessInfo: {
+        businessName: "Daybreak Sourdough & Brunch Bar",
+        tagline: "Wood-fired croissants, filter kaapi & sunlit courtyard brunch from 7 AM",
+        category: "cafe",
+        phone: "+91 98452 66119",
+        whatsapp: "919845266119",
+        email: "bake@daybreakcafe.in",
+        address: "100 Feet Road, Indiranagar, Bengaluru",
+        city: "Bengaluru",
+        mapUrl: "https://maps.google.com/?q=Indiranagar+Bengaluru",
+        upiId: "daybreak@upi",
+        timings: "Daily: 7:00 AM - 10:00 PM | Morning Bakes at 7:00 AM Sharp",
+        leadName: "Chef Tara Menon",
+        leadRole: "Head Baker & Founder",
+        heroImage:
+          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "48-Hour Country Sourdough|₹290|Crackling blistered crust baked at 6 AM\nCardamom Butter Croissant|₹180|Laminated French butter & crushed Malabar cardamom\nEstate Cold Brew Tonic|₹210|20-hour Chikmagalur steep over orange peel\nWeekend Brunch Platter|₹480|Avocado toast, poached eggs & sourdough",
+      },
+      data: {
+        root: { props: { title: "Daybreak Sourdough & Brunch Bar" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Daybreak",
+              ctaText: "Reserve Table",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Bake Story", href: "#daybreak" },
+                { label: "Menu", href: "#micro" },
+                { label: "Gallery", href: "#gallery" },
+                { label: "Hours", href: "#timings" },
+              ],
+              background: "#FBF7EE",
+              textColor: "#1C1917",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "three-cards",
+              badge: "Indiranagar · 7 AM Fresh Bakes",
+              title: "Warm sourdough & estate coffee crafted before sunrise",
+              subtitle:
+                "Naturally leavened loaves, flaky laminated pastries, and sunlit garden tables for quiet mornings.",
+              buttonText: "Pre-Order on WhatsApp",
+              buttonHref: "https://wa.me/919845266119",
+              secondaryText: "See Morning Menu",
+              secondaryHref: "#services",
+              background: "#FBF7EE",
+              textColor: "#1C1917",
+              imageUrl:
+                "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "7:00 AM", label: "First warm batch" },
+                { value: "48 hrs", label: "Cold fermentation" },
+                { value: "4.9★", label: "Local brunch spot" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "DaybreakScroll",
+            props: {
+              id: makeBlockId("DaybreakScroll", 3),
+              eyebrow: "Inside the Bakery · 3 AM to 9 AM",
+              nightTitle: "3:30 AM — Ovens roar while Bengaluru sleeps",
+              nightCaption:
+                "Dough proofed for 48 hours hits stone decks in quiet darkness.",
+              dawnTitle: "5:45 AM — Croissants glaze as the sky turns amber",
+              dawnCaption:
+                "First cardamom butter pastries come off cooling racks right before dawn.",
+              morningTitle: "7:30 AM — Courtyard doors open to warm sun & aroma",
+              morningCaption:
+                "Fresh filter kaapi, espresso, and toasted tartines served warm all morning.",
+              ctaText: "Reserve Breakfast Table",
+              ctaHref: "https://wa.me/919845266119",
+              background: "#070B18",
+              textColor: "#F8FAFC",
+              hidden: false,
+            },
+          },
+          {
+            type: "MicroDeck",
+            props: {
+              id: makeBlockId("MicroDeck", 4),
+              eyebrow: "Daily Bakehouse Menu",
+              heading: "Tap to reserve warm loaves & coffee",
+              subheading: "Select any item to message our pastry counter directly on WhatsApp.",
+              whatsapp: "919845266119",
+              items: [
+                {
+                  category: "Loaves",
+                  title: "48-Hour Country Sourdough",
+                  price: "₹290",
+                  details: "Open crumb organic wheat loaf baked at 6 AM.",
+                },
+                {
+                  category: "Pastries",
+                  title: "Cardamom Butter Croissant",
+                  price: "₹180",
+                  details: "Honeycomb lamination with freshly crushed cardamom.",
+                },
+                {
+                  category: "Coffee",
+                  title: "Estate Cold Brew Tonic",
+                  price: "₹210",
+                  details: "Crisp citrus over single-origin Chikmagalur steep.",
+                },
+                {
+                  category: "Brunch",
+                  title: "Herb Avocado Tartine",
+                  price: "₹420",
+                  details: "Thick toasted sourdough, chilli oil & microgreens.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1C1917",
+              hidden: false,
+            },
+          },
+          {
+            type: "Timings",
+            props: {
+              id: makeBlockId("Timings", 5),
+              heading: "Bakehouse Timings",
+              note: "Pre-order sourdough loaves by WhatsApp before noon so we hold yours.",
+              slots: [
+                { day: "Monday – Friday", hours: "7:00 AM – 10:00 PM" },
+                { day: "Saturday – Sunday", hours: "7:00 AM – 11:00 PM" },
+              ],
+              background: "#FBF7EE",
+              textColor: "#1C1917",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Visit Daybreak",
+              subheading: "Book a garden table or pre-reserve celebratory pastry boxes.",
+              phone: "+91 98452 66119",
+              whatsapp: "919845266119",
+              address: "100 Feet Road, Indiranagar, Bengaluru",
+              mapUrl: "https://maps.google.com/?q=Indiranagar+Bengaluru",
+              upiId: "daybreak@upi",
+              ctaLabel: "Reserve Table / Box",
+              background: "#FFFFFF",
+              textColor: "#1C1917",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              businessName: "Daybreak Sourdough",
+              tagline: "Indiranagar, Bengaluru · Open 7 AM Daily",
+              background: "#1C1917",
+              textColor: "#FBF7EE",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-salon-prism",
+      slug: "salon-prism",
+      name: "Prism Hair & Couture Studio",
+      category: "salon",
+      description:
+        "Modern 60-30-10 pearl-and-magenta studio with Three.js 3D cursor hero, infinite marquee, micro-interaction booking deck, and spotlight rituals.",
+      specialSections: [
+        "Three.js 3D Hero",
+        "Studio marquee ticker",
+        "Micro-interaction booking deck",
+        "Spotlight signature services",
+        "Reviews & Contact",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1E1B4B",
+        accentColor: "#DB2777",
+        bgColor: "#FAF5FF",
+        surfaceColor: "#FFFFFF",
+        textColor: "#1E1B4B",
+        fontPair: "bricolage-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Prism Editorial Hair & Makeup Studio",
+        tagline: "Precision cuts, gloss colour & modern bridal styling in Bandra, Mumbai",
+        category: "salon",
+        phone: "+91 98211 33990",
+        whatsapp: "919821133990",
+        email: "book@prismstudio.in",
+        address: "Pali Hill, Bandra West, Mumbai",
+        city: "Mumbai",
+        mapUrl: "https://maps.google.com/?q=Pali+Hill+Bandra+Mumbai",
+        upiId: "prismstudio@upi",
+        timings: "Tue-Sun: 10:30 AM - 8:30 PM | Mon Closed",
+        leadName: "Mehek Malhotra",
+        leadRole: "Creative Director & Senior Stylist",
+        heroImage:
+          "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Director Cut & Texture Sculpt|₹1,600|Custom consultation, botanical wash & finish\nGloss Balayage & Olaplex|₹5,500|Ammonia-free tone blended for effortless grow-out\nModern Soft-Glam Makeup|₹6,500|Skin-like radiance for cocktails & shoots\nBridal Couture Trial & Look|₹22,000|Private suite session with hair & draping",
+      },
+      data: {
+        root: { props: { title: "Prism Editorial Hair & Makeup Studio" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "PRISM STUDIO",
+              ctaText: "Book Chair",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Services", href: "#micro" },
+                { label: "Highlights", href: "#highlights" },
+                { label: "Reviews", href: "#reviews" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#FAF5FF",
+              textColor: "#1E1B4B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "three-cards",
+              badge: "Bandra West · Appointment Studio",
+              title: "Sculpted hair, glossy colour, effortless confidence",
+              subtitle:
+                "Senior stylists specializing in low-maintenance colour, curly & wavy textures, and skin-first bridal artistry.",
+              buttonText: "Book on WhatsApp",
+              buttonHref: "https://wa.me/919821133990",
+              secondaryText: "Explore Rate Card",
+              secondaryHref: "#services",
+              background: "#FAF5FF",
+              textColor: "#1E1B4B",
+              imageUrl:
+                "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "4.9★", label: "Bandra favourites" },
+                { value: "Olaplex", label: "Bond-safe colour" },
+                { value: "100%", label: "Transparent menu" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "VelocityMarquee",
+            props: {
+              id: makeBlockId("VelocityMarquee", 3),
+              eyebrow: "Signature Craft",
+              speed: 22,
+              items: [
+                { text: "Precision Texture Cuts" },
+                { text: "Lived-In Balayage" },
+                { text: "Keratin Gloss" },
+                { text: "Curly Hair Specialists" },
+                { text: "Bridal Suites" },
+              ],
+              background: "#1E1B4B",
+              textColor: "#FAF5FF",
+              hidden: false,
+            },
+          },
+          {
+            type: "MicroDeck",
+            props: {
+              id: makeBlockId("MicroDeck", 4),
+              eyebrow: "Interactive Studio Menu",
+              heading: "Pick your treatment & confirm in one tap",
+              subheading: "Filter by Hair, Colour or Bridal to pre-fill your WhatsApp slot request.",
+              whatsapp: "919821133990",
+              items: [
+                {
+                  category: "Hair",
+                  title: "Director Cut & Texture Sculpt",
+                  price: "₹1,600",
+                  details: "Personal face-shape consult, detox wash & blowout.",
+                },
+                {
+                  category: "Colour",
+                  title: "Lived-In Gloss Balayage",
+                  price: "₹5,500",
+                  details: "Ammonia-free seamless ribbons with Olaplex shield.",
+                },
+                {
+                  category: "Bridal",
+                  title: "Soft-Glam Event Makeup",
+                  price: "₹6,500",
+                  details: "Breathable luminous skin finish with hair styling.",
+                },
+                {
+                  category: "Repair",
+                  title: "Botanical Scalp & Silk Spa",
+                  price: "₹2,100",
+                  details: "Steam hydration mask & pressure-point massage.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1E1B4B",
+              hidden: false,
+            },
+          },
+          {
+            type: "SpotlightBento",
+            props: {
+              id: makeBlockId("SpotlightBento", 5),
+              eyebrow: "The Prism Standard",
+              heading: "Designed for real hair & unhurried visits",
+              subheading: "Hover to explore what makes our Bandra studio different.",
+              cards: [
+                {
+                  tag: "Texture Experts",
+                  title: "Dry-Cut & Curl Friendly",
+                  metric: "All hair types",
+                  description:
+                    "We shape curls and waves around natural fall rather than fighting them.",
+                },
+                {
+                  tag: "Clean Formulas",
+                  title: "Zero Harsh Sulphates",
+                  metric: "Bond-protected",
+                  description: "Salon care safe for colour-treated and sensitive scalps.",
+                },
+                {
+                  tag: "Privacy",
+                  title: "Dedicated Bridal Suite",
+                  metric: "By booking",
+                  description: "Quiet, sunlit private suite for bridal parties and shoots.",
+                },
+              ],
+              background: "#FAF5FF",
+              textColor: "#1E1B4B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Reviews",
+            props: {
+              id: makeBlockId("Reviews", 6),
+              heading: "Client Love",
+              reviews: [
+                {
+                  author: "Rhea N., Bandra",
+                  rating: "5/5",
+                  quote:
+                    "Best balayage in Mumbai—grew out seamlessly for 5 months without brassiness.",
+                },
+                {
+                  author: "Aanya P., Juhu",
+                  rating: "5/5",
+                  quote: "They actually listen before picking up the scissors!",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1E1B4B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Reserve Your Chair",
+              subheading: "Send a photo inspiration & preferred day on WhatsApp.",
+              phone: "+91 98211 33990",
+              whatsapp: "919821133990",
+              address: "Pali Hill, Bandra West, Mumbai",
+              mapUrl: "https://maps.google.com/?q=Pali+Hill+Bandra+Mumbai",
+              upiId: "prismstudio@upi",
+              ctaLabel: "Book Studio Slot",
+              background: "#FAF5FF",
+              textColor: "#1E1B4B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "Prism Studio",
+              tagline: "Pali Hill, Bandra West · +91 98211 33990",
+              background: "#1E1B4B",
+              textColor: "#FAF5FF",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-medical-ayurveda",
+      slug: "medical-ayurveda",
+      name: "Prana Ayurveda & Apothecary",
+      category: "medical-store",
+      description:
+        "Calm 60-30-10 linen-and-olive botanical apothecary featuring Aurora Kinetic hero, scroll-linked healing journey, and WhatsApp herbal catalogue.",
+      specialSections: [
+        "Aurora botanical hero",
+        "Scroll healing journey",
+        "Filterable herbal store",
+        "FAQ accordion",
+        "Vaidya consult contact",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1A3628",
+        accentColor: "#B45309",
+        bgColor: "#F7F4EB",
+        surfaceColor: "#FFFFFF",
+        textColor: "#1A3628",
+        fontPair: "serif-sans",
+      },
+      defaultBusinessInfo: {
+        businessName: "Prana Ayurveda Pharmacy & Wellness",
+        tagline: "Classical Ayurvedic formulations, pulse consultations & pure herbal oils",
+        category: "medical-store",
+        phone: "+91 94470 55442",
+        whatsapp: "919447055442",
+        email: "care@pranaayurveda.in",
+        address: "MG Road, Kochi",
+        city: "Kochi",
+        mapUrl: "https://maps.google.com/?q=MG+Road+Kochi",
+        upiId: "pranaayurveda@upi",
+        timings: "Mon-Sat: 9:00 AM - 8:00 PM | Vaidya OPD 10 AM - 5 PM",
+        leadName: "Vaidya Madhavan Menon, BAMS",
+        leadRole: "Chief Ayurvedic Physician",
+        heroImage:
+          "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Nadi Pariksha Wellness Consult|₹400|Personal prakriti assessment & diet guide\nKottakal Classical Oils (200ml)|₹320|Joint, hair & restorative herbal tailams\nImmunity Chyawanprash (500g)|₹480|Small-batch forest amla & honey blend\n30-Day Sleep & Stress Kit|₹1,250|Ashwagandha, Brahmi & calming decoction",
+      },
+      data: {
+        root: { props: { title: "Prana Ayurveda Pharmacy & Wellness" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Prana Apothecary",
+              ctaText: "Ask Vaidya",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Process", href: "#journey" },
+                { label: "Apothecary", href: "#catalogue" },
+                { label: "FAQ", href: "#faq" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#F7F4EB",
+              textColor: "#1A3628",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "aurora-kinetic",
+              badge: "Kochi · Authentic Classical Ayurveda",
+              title: "Pure botanical formulations, guided by qualified Vaidyas",
+              subtitle:
+                "Lab-tested classical herbs, cold-pressed oils, and personalized root-cause consultations shipped across India.",
+              buttonText: "Consult on WhatsApp",
+              buttonHref: "https://wa.me/919447055442",
+              secondaryText: "Browse Remedies",
+              secondaryHref: "#catalogue",
+              background: "#F7F4EB",
+              textColor: "#1A3628",
+              imageUrl:
+                "https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "40+ yrs", label: "Kerala heritage" },
+                { value: "AYUSH", label: "GMP certified" },
+                { value: "Zero", label: "Heavy metals" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "TimelineJourney",
+            props: {
+              id: makeBlockId("TimelineJourney", 3),
+              eyebrow: "Healing Rhythm",
+              heading: "How Prana restores balance naturally",
+              steps: [
+                {
+                  phase: "Step 01",
+                  title: "Prakriti & Lifestyle Assessment",
+                  description:
+                    "Speak with Dr. Madhavan in clinic or over video to map digestion, sleep, and dosha balance.",
+                },
+                {
+                  phase: "Step 02",
+                  title: "Freshly Dispensed Formulations",
+                  description:
+                    "GMP-certified kashayams, tailams, and churnas matched strictly to your constitution.",
+                },
+                {
+                  phase: "Step 03",
+                  title: "21-Day WhatsApp Follow-Up",
+                  description:
+                    "Simple kitchen routines and dosage adjustments checked cleanly after 3 weeks.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1A3628",
+              hidden: false,
+            },
+          },
+          {
+            type: "MenuOrProducts",
+            props: {
+              id: makeBlockId("MenuOrProducts", 4),
+              heading: "Apothecary & Remedies",
+              subheading: "Enquire directly on WhatsApp for doorstep shipping.",
+              mode: "catalogue",
+              whatsapp: "919447055442",
+              items: [
+                {
+                  category: "Consult",
+                  name: "Nadi Pariksha Wellness Consult",
+                  price: "₹400",
+                  description: "30-minute consultation with customized herbal & diet chart.",
+                },
+                {
+                  category: "Oils",
+                  name: "Dhanwantharam Herbal Tailam",
+                  price: "₹320",
+                  description: "Traditional muscle & joint nourishment oil prepared in Kerala.",
+                },
+                {
+                  category: "Immunity",
+                  name: "Forest Amla Chyawanprash",
+                  price: "₹480",
+                  description: "Slow-cooked classical rasayana in copper vessels.",
+                },
+                {
+                  category: "Wellness Kit",
+                  name: "Deep Rest & Stress Support Kit",
+                  price: "₹1,250",
+                  description: "30-day gentle botanical support without grogginess.",
+                },
+              ],
+              background: "#F7F4EB",
+              textColor: "#1A3628",
+              hidden: false,
+            },
+          },
+          {
+            type: "FAQ",
+            props: {
+              id: makeBlockId("FAQ", 5),
+              heading: "Common Questions",
+              items: [
+                {
+                  question: "Are products AYUSH GMP & lab tested?",
+                  answer:
+                    "Yes. Every batch undergoes heavy-metal and microbial screening before reaching our shelves.",
+                },
+                {
+                  question: "Do you ship medicines outside Kochi?",
+                  answer:
+                    "Yes—WhatsApp orders ship within 24 hours across India via tracked courier.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1A3628",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Visit Prana Apothecary",
+              subheading: "Walk into MG Road or send a WhatsApp enquiry to our Vaidya desk.",
+              phone: "+91 94470 55442",
+              whatsapp: "919447055442",
+              address: "MG Road, Kochi",
+              mapUrl: "https://maps.google.com/?q=MG+Road+Kochi",
+              upiId: "pranaayurveda@upi",
+              ctaLabel: "Ask Vaidya / Order",
+              background: "#F7F4EB",
+              textColor: "#1A3628",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              businessName: "Prana Ayurveda",
+              tagline: "MG Road, Kochi · GMP Certified Apothecary",
+              background: "#1A3628",
+              textColor: "#F7F4EB",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
   ];
 }
 
@@ -3617,6 +4479,22 @@ export function hydrateTemplateData(
             description: item.description,
             price: item.price,
           }));
+        }
+        break;
+      case "MicroDeck":
+        props.whatsapp = cleanWhatsapp;
+        if (parsedServices.length > 0) {
+          props.items = parsedServices.map((item) => ({
+            category: info.category === "cafe" ? "Menu" : "Featured",
+            title: item.title,
+            details: item.description,
+            price: item.price,
+          }));
+        }
+        break;
+      case "DaybreakScroll":
+        if (cleanWhatsapp) {
+          props.ctaHref = `https://wa.me/${cleanWhatsapp}`;
         }
         break;
       case "Team":

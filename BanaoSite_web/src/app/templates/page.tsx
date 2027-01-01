@@ -29,6 +29,7 @@ const HERO_STYLE_LABELS: Record<string, string> = {
   "bento-grid": "Bento Grid",
   "aurora-kinetic": "Aurora Kinetic",
   "terminal-grid": "Unsloth Terminal",
+  "three-cards": "Three.js 3D Cards",
 };
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [

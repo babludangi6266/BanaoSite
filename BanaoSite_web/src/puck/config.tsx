@@ -35,6 +35,11 @@ import {
   TimelineJourneyView,
   VelocityMarqueeView,
 } from "./blocks/AnimatedBlocks";
+import {
+  DaybreakScrollView,
+  MicroDeckView,
+  ThreeCardsHeroView,
+} from "./blocks/ThreeGsapBlocks";
 
 export interface PuckSiteContext {
   subdomain?: string;
@@ -182,6 +187,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               { label: "Bento Grid Showcase", value: "bento-grid" },
               { label: "Aurora Kinetic (React Bits)", value: "aurora-kinetic" },
               { label: "Cyber Terminal (Unsloth)", value: "terminal-grid" },
+              { label: "Three.js 3D Cards Hero", value: "three-cards" },
             ],
           },
           badge: { type: "text", label: "Eyebrow text" },
@@ -258,7 +264,8 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             | "minimal-type"
             | "bento-grid"
             | "aurora-kinetic"
-            | "terminal-grid";
+            | "terminal-grid"
+            | "three-cards";
           badge?: string;
           title?: string;
           subtitle?: string;
@@ -282,6 +289,31 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           }
 
           const hasMedia = Boolean(videoUrl || imageUrl);
+
+          if (layout === "three-cards") {
+            return (
+              <AnimatedSection
+                animation="none"
+                padding={padding}
+                background={background}
+                backgroundImage={backgroundImage}
+                textColor={textColor}
+              >
+                <ThreeCardsHeroView
+                  badge={badge}
+                  title={title}
+                  subtitle={subtitle}
+                  buttonText={buttonText}
+                  buttonHref={buttonHref}
+                  secondaryText={secondaryText}
+                  secondaryHref={secondaryHref}
+                  imageUrl={imageUrl}
+                  videoUrl={videoUrl}
+                  stats={stats}
+                />
+              </AnimatedSection>
+            );
+          }
 
           if (layout === "fullbleed" && hasMedia) {
             return (
@@ -2203,6 +2235,181 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                 eyebrow={eyebrow}
                 heading={heading}
                 steps={steps}
+              />
+            </AnimatedSection>
+          );
+        },
+      },
+
+      DaybreakScroll: {
+        label: "GSAP Night-to-Morning Scroll",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          nightTitle: { type: "text", label: "Night phase headline" },
+          nightCaption: { type: "textarea", label: "Night phase description" },
+          dawnTitle: { type: "text", label: "Dawn phase headline" },
+          dawnCaption: { type: "textarea", label: "Dawn phase description" },
+          morningTitle: { type: "text", label: "Morning phase headline" },
+          morningCaption: { type: "textarea", label: "Morning phase description" },
+          ctaText: { type: "text", label: "Button text" },
+          ctaHref: { type: "text", label: "Button link" },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Night to Morning",
+          nightTitle: "Quietly working while the city sleeps",
+          nightCaption: "Late-night requests are logged cleanly with zero hassle.",
+          dawnTitle: "Prepared fresh before dawn",
+          dawnCaption: "Every order & slot is organized cleanly for sunrise.",
+          morningTitle: "Bright morning service, ready for you",
+          morningCaption: "Walk in or confirm instantly on WhatsApp.",
+          ctaText: "Connect on WhatsApp",
+          ctaHref: "#contact",
+          background: "#070B18",
+          textColor: "#F8FAFC",
+          backgroundImage: "",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          nightTitle,
+          nightCaption,
+          dawnTitle,
+          dawnCaption,
+          morningTitle,
+          morningCaption,
+          ctaText,
+          ctaHref,
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          nightTitle?: string;
+          nightCaption?: string;
+          dawnTitle?: string;
+          dawnCaption?: string;
+          morningTitle?: string;
+          morningCaption?: string;
+          ctaText?: string;
+          ctaHref?: string;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? (
+              <HiddenPlaceholder name="DaybreakScroll" />
+            ) : (
+              <></>
+            );
+          }
+          return (
+            <DaybreakScrollView
+              eyebrow={eyebrow}
+              nightTitle={nightTitle}
+              nightCaption={nightCaption}
+              dawnTitle={dawnTitle}
+              dawnCaption={dawnCaption}
+              morningTitle={morningTitle}
+              morningCaption={morningCaption}
+              ctaText={ctaText}
+              ctaHref={ctaHref}
+            />
+          );
+        },
+      },
+
+      MicroDeck: {
+        label: "Micro-Interaction Selector Deck",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          subheading: { type: "text", label: "Subheading" },
+          whatsapp: { type: "text", label: "WhatsApp number (digits)" },
+          items: {
+            type: "array",
+            label: "Interactive items",
+            arrayFields: {
+              category: { type: "text", label: "Category tab" },
+              title: { type: "text", label: "Item title" },
+              price: { type: "text", label: "Price / tag" },
+              details: { type: "textarea", label: "Short description" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Interactive Selection",
+          heading: "Tap any option for instant response",
+          subheading: "Select a card below to pre-fill your WhatsApp message.",
+          whatsapp: "",
+          items: [
+            {
+              category: "Popular",
+              title: "Express Package",
+              price: "₹499",
+              details: "Priority slot & confirmation.",
+            },
+          ],
+          background: "#FFFFFF",
+          textColor: "#0F172A",
+          backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading,
+          subheading,
+          whatsapp,
+          items = [],
+          background,
+          textColor,
+          backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          subheading?: string;
+          whatsapp?: string;
+          items?: Array<{
+            category: string;
+            title: string;
+            price: string;
+            details: string;
+          }>;
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? (
+              <HiddenPlaceholder name="MicroDeck" />
+            ) : (
+              <></>
+            );
+          }
+          return (
+            <AnimatedSection
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <MicroDeckView
+                eyebrow={eyebrow}
+                heading={heading}
+                subheading={subheading}
+                whatsapp={whatsapp}
+                items={items}
               />
             </AnimatedSection>
           );
