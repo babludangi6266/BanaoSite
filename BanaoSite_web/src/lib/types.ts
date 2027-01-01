@@ -62,7 +62,7 @@ export interface UserRecord {
 
 export interface TemplateRecord {
   id: string;
-  slug: TemplateCategory;
+  slug: string;
   name: string;
   category: TemplateCategory;
   description: string;

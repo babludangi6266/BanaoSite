@@ -171,6 +171,8 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               { label: "Editorial Split", value: "split" },
               { label: "Full-Bleed Cinema", value: "fullbleed" },
               { label: "Centered Showcase", value: "center" },
+              { label: "Minimal Typography (Swiss)", value: "minimal-type" },
+              { label: "Bento Grid Showcase", value: "bento-grid" },
             ],
           },
           badge: { type: "text", label: "Eyebrow text" },
@@ -240,7 +242,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           hidden,
           puck,
         }: {
-          layout?: "split" | "fullbleed" | "center";
+          layout?: "split" | "fullbleed" | "center" | "minimal-type" | "bento-grid";
           badge?: string;
           title?: string;
           subtitle?: string;
@@ -341,6 +343,207 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                   )}
                 </div>
               </section>
+            );
+          }
+
+          if (layout === "minimal-type") {
+            return (
+              <AnimatedSection
+                animation={animation}
+                padding={padding}
+                background={background}
+                backgroundImage={backgroundImage}
+                textColor={textColor}
+              >
+                <div className="space-y-8">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-current/20 pb-4 text-xs font-bold uppercase tracking-[0.24em] opacity-75">
+                    <span>{badge || "Studio Portfolio"}</span>
+                    {stats[0] && (
+                      <span className="font-mono">
+                        {stats[0].value} · {stats[0].label}
+                      </span>
+                    )}
+                  </div>
+
+                  <h1
+                    style={{ fontFamily: "var(--site-display-font)" }}
+                    className="max-w-6xl text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl"
+                  >
+                    {title}
+                  </h1>
+
+                  <div className="grid items-start gap-8 border-t border-current/20 pt-8 lg:grid-cols-12">
+                    <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+                      <p className="text-base leading-relaxed opacity-85 sm:text-xl">
+                        {subtitle}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-4">
+                        {buttonText && (
+                          <a
+                            href={buttonHref || "#contact"}
+                            style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
+                            className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white transition hover:opacity-90"
+                          >
+                            <MessageCircle className="h-4 w-4" />
+                            {buttonText}
+                          </a>
+                        )}
+                        {secondaryText && (
+                          <a
+                            href={secondaryHref || "#contact"}
+                            className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-8 opacity-90 hover:opacity-100"
+                          >
+                            <Phone className="h-4 w-4" />
+                            {secondaryText}
+                          </a>
+                        )}
+                      </div>
+
+                      {stats.length > 0 && (
+                        <div className="grid grid-cols-2 gap-6 border-t border-current/15 pt-6 sm:grid-cols-3">
+                          {stats.map((st, idx) => (
+                            <div key={idx}>
+                              <p
+                                style={{ fontFamily: "var(--site-display-font)" }}
+                                className="text-2xl font-extrabold"
+                              >
+                                {st.value}
+                              </p>
+                              <p className="text-xs opacity-70">{st.label}</p>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {hasMedia && (
+                      <div className="lg:col-span-7">
+                        <div className="overflow-hidden rounded-2xl border border-current/15">
+                          {videoUrl ? (
+                            <video
+                              src={videoUrl}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              className="h-72 w-full object-cover sm:h-[420px]"
+                            />
+                          ) : (
+                            <img
+                              src={imageUrl}
+                              alt={title}
+                              className="h-72 w-full object-cover sm:h-[420px]"
+                            />
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </AnimatedSection>
+            );
+          }
+
+          if (layout === "bento-grid") {
+            return (
+              <AnimatedSection
+                animation={animation}
+                padding={padding}
+                background={background}
+                backgroundImage={backgroundImage}
+                textColor={textColor}
+              >
+                <div className="grid gap-5 lg:grid-cols-12">
+                  <div className="flex flex-col justify-between rounded-3xl border border-current/15 bg-current/[0.04] p-7 sm:p-10 lg:col-span-7">
+                    <div>
+                      {badge && (
+                        <span
+                          style={{ color: "var(--site-accent, #C42B1B)" }}
+                          className="inline-block rounded-full border border-current/20 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em]"
+                        >
+                          {badge}
+                        </span>
+                      )}
+                      <h1
+                        style={{ fontFamily: "var(--site-display-font)" }}
+                        className="mt-5 text-3xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl"
+                      >
+                        {title}
+                      </h1>
+                      <p className="mt-4 max-w-xl text-base leading-relaxed opacity-85 sm:text-lg">
+                        {subtitle}
+                      </p>
+                    </div>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                      {buttonText && (
+                        <a
+                          href={buttonHref || "#contact"}
+                          style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
+                          className="inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:opacity-90"
+                        >
+                          <MessageCircle className="h-4 w-4" />
+                          {buttonText}
+                        </a>
+                      )}
+                      {secondaryText && (
+                        <a
+                          href={secondaryHref || "#contact"}
+                          className="inline-flex items-center gap-2 rounded-2xl border border-current/25 px-5 py-3.5 text-sm font-bold transition hover:bg-current/5"
+                        >
+                          <Phone className="h-4 w-4" />
+                          {secondaryText}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {hasMedia && (
+                    <div className="overflow-hidden rounded-3xl border border-current/15 lg:col-span-5">
+                      {videoUrl ? (
+                        <video
+                          src={videoUrl}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="h-72 w-full object-cover sm:h-full sm:min-h-[360px]"
+                        />
+                      ) : (
+                        <img
+                          src={imageUrl}
+                          alt={title}
+                          className="h-72 w-full object-cover sm:h-full sm:min-h-[360px]"
+                        />
+                      )}
+                    </div>
+                  )}
+
+                  {stats.length > 0 && (
+                    <div className="grid gap-4 sm:grid-cols-3 lg:col-span-12">
+                      {stats.map((st, idx) => (
+                        <div
+                          key={idx}
+                          className="rounded-2xl border border-current/15 bg-current/[0.03] px-6 py-5"
+                        >
+                          <p
+                            style={{
+                              fontFamily: "var(--site-display-font)",
+                              color: "var(--site-accent, #C42B1B)",
+                            }}
+                            className="text-3xl font-extrabold"
+                          >
+                            {st.value}
+                          </p>
+                          <p className="mt-1 text-xs font-semibold uppercase tracking-wider opacity-75">
+                            {st.label}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </AnimatedSection>
             );
           }
 
@@ -700,6 +903,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
             options: [
               { label: "Editorial List", value: "editorial-list" },
               { label: "2-Column Grid", value: "grid" },
+              { label: "Bento Highlight Grid", value: "bento" },
             ],
           },
           items: {
@@ -745,7 +949,7 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           eyebrow?: string;
           heading?: string;
           subheading?: string;
-          layout?: "editorial-list" | "grid";
+          layout?: "editorial-list" | "grid" | "bento";
           items?: Array<{ title: string; description: string; price: string }>;
           background?: string;
           textColor?: string;
@@ -786,7 +990,55 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                 )}
               </div>
 
-              {layout === "grid" ? (
+              {layout === "bento" ? (
+                <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {items.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className={`flex flex-col justify-between rounded-3xl border p-7 transition hover:-translate-y-0.5 hover:shadow-md ${
+                        idx === 0
+                          ? "border-current/30 bg-current/[0.06] md:col-span-2"
+                          : "border-current/15 bg-current/[0.02]"
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-bold opacity-55">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          {idx === 0 && (
+                            <span
+                              style={{ backgroundColor: "var(--site-accent, #C42B1B)" }}
+                              className="rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white"
+                            >
+                              Featured
+                            </span>
+                          )}
+                        </div>
+                        <h3
+                          style={{ fontFamily: "var(--site-display-font)" }}
+                          className={`mt-3 font-extrabold ${
+                            idx === 0 ? "text-2xl sm:text-3xl" : "text-xl"
+                          }`}
+                        >
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 max-w-xl text-sm leading-relaxed opacity-80">
+                          {item.description}
+                        </p>
+                      </div>
+                      {item.price && (
+                        <p
+                          style={{ color: "var(--site-accent, #C42B1B)" }}
+                          className="mt-6 font-mono text-base font-extrabold"
+                        >
+                          {item.price}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : layout === "grid" ? (
                 <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((item, idx) => (
                     <div

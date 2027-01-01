@@ -6,7 +6,21 @@ import { useRouter } from "next/navigation";
 import { Upload } from "lucide-react";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { api } from "@/lib/api";
-import type { BusinessInfo, TemplateRecord, UserRecord } from "@/lib/types";
+import type {
+  BusinessInfo,
+  TemplateCategory,
+  TemplateRecord,
+  UserRecord,
+} from "@/lib/types";
+
+const SETUP_CATEGORIES: Array<{ id: "all" | TemplateCategory; label: string }> = [
+  { id: "all", label: "All Styles" },
+  { id: "portfolio", label: "Portfolios" },
+  { id: "clinic", label: "Clinics" },
+  { id: "cafe", label: "Cafes" },
+  { id: "salon", label: "Salons" },
+  { id: "medical-store", label: "Retail & Medical" },
+];
 
 export function BusinessSetupForm({
   initialTemplateSlug = "clinic",
@@ -17,6 +31,7 @@ export function BusinessSetupForm({
 }) {
   const router = useRouter();
   const [templates, setTemplates] = useState<TemplateRecord[]>([]);
+  const [templateFilter, setTemplateFilter] = useState<"all" | TemplateCategory>("all");
   const [selectedId, setSelectedId] = useState<string>("");
   const [subdomain, setSubdomain] = useState("");
   const [form, setForm] = useState<BusinessInfo>({
@@ -179,34 +194,70 @@ export function BusinessSetupForm({
           )}
         </div>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {templates.map((tpl) => {
-            const active = tpl.id === selectedId;
+        <div className="mt-4 flex flex-wrap gap-4 border-b border-[var(--border)] text-xs font-bold">
+          {SETUP_CATEGORIES.map((cat) => {
+            const count =
+              cat.id === "all"
+                ? templates.length
+                : templates.filter((t) => t.category === cat.id).length;
             return (
               <button
-                key={tpl.id}
+                key={cat.id}
                 type="button"
-                onClick={() => handleSelectTemplate(tpl)}
-                className={`overflow-hidden rounded-2xl border text-left transition ${
-                  active
-                    ? "border-[#C42B1B] ring-2 ring-[#C42B1B]"
-                    : "border-[var(--border)] hover:border-[var(--primary)]"
-                } bg-[var(--bg)]`}
+                onClick={() => setTemplateFilter(cat.id)}
+                className={`border-b-2 pb-2 transition ${
+                  templateFilter === cat.id
+                    ? "border-[#C42B1B] text-[var(--primary)]"
+                    : "border-transparent text-[var(--muted)] hover:text-[var(--primary)]"
+                }`}
               >
-                <img
-                  src={tpl.thumbnail}
-                  alt={tpl.name}
-                  className="h-24 w-full object-cover"
-                />
-                <div className="p-3">
-                  <p className="text-sm font-bold text-[var(--primary)]">{tpl.name}</p>
-                  <p className="mt-0.5 text-xs capitalize text-[var(--muted)]">
-                    {tpl.category.replace("-", " ")}
-                  </p>
-                </div>
+                {cat.label} ({count})
               </button>
             );
           })}
+        </div>
+
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {templates
+            .filter(
+              (tpl) =>
+                templateFilter === "all" || tpl.category === templateFilter,
+            )
+            .map((tpl) => {
+              const active = tpl.id === selectedId;
+              return (
+                <button
+                  key={tpl.id}
+                  type="button"
+                  onClick={() => handleSelectTemplate(tpl)}
+                  className={`overflow-hidden rounded-2xl border text-left transition ${
+                    active
+                      ? "border-[#C42B1B] ring-2 ring-[#C42B1B]"
+                      : "border-[var(--border)] hover:border-[var(--primary)]"
+                  } bg-[var(--bg)]`}
+                >
+                  <img
+                    src={tpl.thumbnail}
+                    alt={tpl.name}
+                    className="h-28 w-full object-cover"
+                  />
+                  <div className="p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="truncate text-sm font-bold text-[var(--primary)]">
+                        {tpl.name}
+                      </p>
+                      <span
+                        className="h-3 w-3 shrink-0 rounded-full border border-black/15"
+                        style={{ backgroundColor: tpl.theme.accentColor }}
+                      />
+                    </div>
+                    <p className="mt-0.5 text-xs capitalize text-[var(--muted)]">
+                      {tpl.category.replace("-", " ")}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
         </div>
       </div>
 

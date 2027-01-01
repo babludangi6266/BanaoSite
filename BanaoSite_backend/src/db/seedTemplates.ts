@@ -1186,6 +1186,1352 @@ export function buildSeedTemplates(): TemplateRecord[] {
         ],
       },
     },
+    {
+      id: "tpl-portfolio-noir",
+      slug: "portfolio-noir",
+      name: "Noir Film & Visual Director",
+      category: "portfolio",
+      description:
+        "High-contrast obsidian dark portfolio with cinema full-bleed hero, amber highlights, scroll storyboard, and parallax lookbook.",
+      specialSections: [
+        "Full-bleed cinema hero",
+        "Dark storyboard reel",
+        "Parallax lookbook",
+        "Shoot rate card",
+        "Client reviews",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#161615",
+        accentColor: "#D97706",
+        bgColor: "#0B0B0A",
+        surfaceColor: "#161615",
+        textColor: "#F5F2EB",
+        fontPair: "serif-sans",
+      },
+      defaultBusinessInfo: {
+        businessName: "Kabir Sen — Film & Editorial Photographer",
+        tagline: "Crafting moody visual campaigns, documentaries & artist portraits across India",
+        category: "portfolio",
+        phone: "+91 98204 33445",
+        whatsapp: "919820433445",
+        email: "kabir@senvisuals.in",
+        address: "Versova, Andheri West, Mumbai",
+        city: "Mumbai",
+        mapUrl: "https://maps.google.com/?q=Versova+Mumbai",
+        upiId: "kabirsen@upi",
+        timings: "Booking Q1-Q2 commercial shoots · Pan-India travel",
+        leadName: "Kabir Sen",
+        leadRole: "Director of Photography (9 yrs)",
+        heroImage:
+          "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Commercial Brand Film|₹65,000|Concept, direction, 4K cinema shoot & grade\nEditorial Portrait Session|₹18,000|Half-day studio or location session + 25 retouched stills\nLookbook Campaign|₹32,000|Full apparel or product lookbook with lighting crew\nColour Grading & Post|₹12,000|DaVinci Resolve film emulation & mastering",
+      },
+      data: {
+        root: { props: { title: "Kabir Sen — Film & Editorial Photographer" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "KABIR SEN",
+              ctaText: "Book Shoot",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Story", href: "#about" },
+                { label: "Lookbook", href: "#gallery" },
+                { label: "Rates", href: "#services" },
+                { label: "Reviews", href: "#reviews" },
+              ],
+              background: "#0B0B0A",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "fullbleed",
+              badge: "Mumbai · Director of Photography",
+              title: "Kabir Sen — Film & Editorial Photographer",
+              subtitle:
+                "Atmospheric brand films, founder portraits, and editorial campaigns shot on cinema glass across India.",
+              buttonText: "Check Shoot Dates",
+              buttonHref: "https://wa.me/919820433445",
+              secondaryText: "Explore Lookbook",
+              secondaryHref: "#gallery",
+              background: "#0B0B0A",
+              textColor: "#F5F2EB",
+              imageUrl:
+                "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "90+", label: "Campaigns shot" },
+                { value: "4K RAW", label: "Cinema workflow" },
+                { value: "5 days", label: "Final delivery" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "About",
+            props: {
+              id: makeBlockId("About", 3),
+              eyebrow: "Vision",
+              heading: "Cinema discipline for independent brands",
+              body: "From D2C launch films in Mumbai to quiet documentary stories in Himachal, every frame is lit and graded to feel timeless rather than trend-chasing.",
+              imageSide: "left",
+              highlights: [
+                "In-house cinema lighting & lenses",
+                "Location scouting & talent direction",
+                "Social cutdowns + high-res print exports",
+              ],
+              imageUrl:
+                "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80",
+              background: "#161615",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+          {
+            type: "Gallery",
+            props: {
+              id: makeBlockId("Gallery", 4),
+              heading: "Selected Stills & Frames",
+              subheading: "Editorial commissions and campaign stills.",
+              layout: "parallax",
+              images: [
+                {
+                  url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
+                  caption: "Autumn Portrait Series — Bandra",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80",
+                  caption: "Behind the 35mm Lens",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80",
+                  caption: "Dusk Set — Goa Film Unit",
+                },
+              ],
+              background: "#0B0B0A",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+          {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 5),
+              eyebrow: "Production Flow",
+              heading: "From treatment deck to final master",
+              background: "#161615",
+              textColor: "#F5F2EB",
+              frames: [
+                {
+                  label: "01 · Moodboard & Shotlist",
+                  headline: "Every angle storyboarded before shoot day",
+                  caption: "Lighting diagrams, wardrobe palette, and pace lock in pre-production.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Principal Shoot & Grade",
+                  headline: "Rich shadow roll-off & bespoke film grain",
+                  caption: "Delivered in widescreen cinema, vertical reels, and print formats.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 6),
+              eyebrow: "Commissions",
+              heading: "Shoot Packages",
+              subheading: "Transparent day rates with post-production included.",
+              layout: "editorial-list",
+              items: [
+                {
+                  title: "Commercial Brand Film",
+                  description: "Concept, direction, 4K cinema shoot & grade.",
+                  price: "₹65,000",
+                },
+                {
+                  title: "Editorial Portrait Session",
+                  description: "Half-day studio or location session + 25 retouched stills.",
+                  price: "₹18,000",
+                },
+                {
+                  title: "Lookbook Campaign",
+                  description: "Full apparel or product lookbook with lighting crew.",
+                  price: "₹32,000",
+                },
+                {
+                  title: "Colour Grading & Post",
+                  description: "DaVinci Resolve film emulation & mastering.",
+                  price: "₹12,000",
+                },
+              ],
+              background: "#0B0B0A",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+          {
+            type: "Reviews",
+            props: {
+              id: makeBlockId("Reviews", 7),
+              heading: "Director Testimonials",
+              reviews: [
+                {
+                  author: "Nandini K., Founder at Loomcraft",
+                  rating: "5/5",
+                  quote: "Kabir captured our winter collection with warmth and zero wasted hours on set.",
+                },
+                {
+                  author: "Rohan Verma, Creative Lead",
+                  rating: "5/5",
+                  quote: "The final colour grade looked straight out of a feature film.",
+                },
+              ],
+              background: "#161615",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 8),
+              heading: "Book a Shoot",
+              subheading: "Share your dates, location, and campaign brief.",
+              phone: "+91 98204 33445",
+              whatsapp: "919820433445",
+              address: "Versova, Andheri West, Mumbai",
+              mapUrl: "https://maps.google.com/?q=Versova+Mumbai",
+              upiId: "kabirsen@upi",
+              ctaLabel: "Request Shoot Quote",
+              background: "#0B0B0A",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 9),
+              businessName: "Kabir Sen Visuals",
+              tagline: "Mumbai · Worldwide Commissions",
+              background: "#161615",
+              textColor: "#F5F2EB",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-portfolio-bento",
+      slug: "portfolio-bento",
+      name: "Bento Tech & Indie Founder",
+      category: "portfolio",
+      description:
+        "Modern bento-grid portfolio built for software engineers, AI builders, and indie SaaS founders with interactive product catalogue.",
+      specialSections: [
+        "Bento hero cards",
+        "Featured bento skills",
+        "Shipped products",
+        "FAQ accordion",
+        "Contact & UPI",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1E1B4B",
+        accentColor: "#4F46E5",
+        bgColor: "#F1F5F9",
+        surfaceColor: "#FFFFFF",
+        textColor: "#0F172A",
+        fontPair: "bricolage-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Devansh Kulkarni — Full-Stack Engineer",
+        tagline: "Building fast web apps, AI workflows, and developer tools from Pune",
+        category: "portfolio",
+        phone: "+91 97654 22110",
+        whatsapp: "919765422110",
+        email: "devansh@shipfast.in",
+        address: "Baner High Street, Pune",
+        city: "Pune",
+        mapUrl: "https://maps.google.com/?q=Baner+Pune",
+        upiId: "devansh.build@upi",
+        timings: "Open for 1 MVP build slot per month · IST / Overlap with US/EU",
+        leadName: "Devansh Kulkarni",
+        leadRole: "Principal Engineer & Indie Maker",
+        heroImage:
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "3-Week SaaS MVP Build|₹75,000|Next.js, Node/Workers API, Auth, DB & Payments\nAI Agent & Workflow Automation|₹45,000|Custom RAG, LLM pipelines & webhook integrations\nPerformance & Cloud Audit|₹15,000|Core Web Vitals, edge caching & DB query tuning\nMonthly Technical Advisor|₹30,000/mo|Async code reviews, architecture & hiring help",
+      },
+      data: {
+        root: { props: { title: "Devansh Kulkarni — Full-Stack Engineer" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "devansh.build",
+              ctaText: "Book Build Slot",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Services", href: "#services" },
+                { label: "Shipped", href: "#catalogue" },
+                { label: "FAQ", href: "#faq" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "bento-grid",
+              badge: "Pune · Next.js & Edge Systems",
+              title: "Shipping production SaaS & AI products at startup speed",
+              subtitle:
+                "Full-stack TypeScript engineer helping founders go from Notion spec to paying customers in 3 weeks.",
+              buttonText: "DM on WhatsApp",
+              buttonHref: "https://wa.me/919765422110",
+              secondaryText: "See Shipped Work",
+              secondaryHref: "#catalogue",
+              background: "#F1F5F9",
+              textColor: "#0F172A",
+              imageUrl:
+                "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "18", label: "Products shipped" },
+                { value: "99.9%", label: "Edge uptime" },
+                { value: "3 wks", label: "Average MVP launch" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 3),
+              eyebrow: "Capabilities",
+              heading: "How I help startups ship",
+              subheading: "Focused sprints with clean, maintainable TypeScript code.",
+              layout: "bento",
+              items: [
+                {
+                  title: "3-Week SaaS MVP Build",
+                  description:
+                    "Complete production web app with auth, Razorpay/Stripe billing, database schema, and Cloudflare/Vercel deploy.",
+                  price: "₹75,000",
+                },
+                {
+                  title: "AI Workflow Integration",
+                  description: "Structured extraction, RAG search & automated agent pipelines.",
+                  price: "₹45,000",
+                },
+                {
+                  title: "Speed & Cloud Audit",
+                  description: "Fix slow queries, bundle bloat, and Worker latency in 72 hrs.",
+                  price: "₹15,000",
+                },
+                {
+                  title: "Fractional CTO Retainer",
+                  description: "Weekly architecture syncs and PR reviews for early teams.",
+                  price: "₹30,000/mo",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "MenuOrProducts",
+            props: {
+              id: makeBlockId("MenuOrProducts", 4),
+              heading: "Shipped Products & Case Studies",
+              subheading: "Live apps and tools architected for Indian & global teams.",
+              mode: "catalogue",
+              whatsapp: "919765422110",
+              items: [
+                {
+                  category: "SaaS",
+                  name: "BillFlow GST Invoicing",
+                  price: "12k+ users",
+                  description: "Next.js + MongoDB invoicing engine with automated WhatsApp PDF links.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+                },
+                {
+                  category: "Mobile / Web",
+                  name: "PulseClinic Patient Portal",
+                  price: "40+ clinics",
+                  description: "Zero-latency appointment booking and UPI settlement dashboard.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600&q=80",
+                },
+              ],
+              background: "#F1F5F9",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "FAQ",
+            props: {
+              id: makeBlockId("FAQ", 5),
+              heading: "Questions Founders Ask",
+              items: [
+                {
+                  question: "Do I own 100% of the GitHub repository?",
+                  answer:
+                    "Yes. Every commit lands directly in your GitHub organization with clean README and deployment scripts.",
+                },
+                {
+                  question: "What tech stack do you build on?",
+                  answer:
+                    "TypeScript, Next.js App Router, Tailwind CSS, Node/Hono/Express APIs, PostgreSQL or MongoDB, and Cloudflare Workers.",
+                },
+                {
+                  question: "How are payments structured?",
+                  answer: "50% at kickoff after scoping, and 50% upon production handoff.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 6),
+              heading: "Let's Build Your Idea",
+              subheading: "Send a 3-line summary or Loom link to lock in your build slot.",
+              phone: "+91 97654 22110",
+              whatsapp: "919765422110",
+              address: "Baner High Street, Pune",
+              mapUrl: "https://maps.google.com/?q=Baner+Pune",
+              upiId: "devansh.build@upi",
+              ctaLabel: "Send Project Scope",
+              background: "#F1F5F9",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 7),
+              businessName: "devansh.build",
+              tagline: "Pune · Full-Stack Product Engineering",
+              background: "#1E1B4B",
+              textColor: "#F8FAFC",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-portfolio-swiss",
+      slug: "portfolio-swiss",
+      name: "Swiss Grid & Architect",
+      category: "portfolio",
+      description:
+        "Stark Bauhaus typography portfolio on warm gallery paper with orange accents, architectural grid gallery, and studio roster.",
+      specialSections: [
+        "Swiss typography hero",
+        "Spatial grid gallery",
+        "Editorial project list",
+        "Principal team",
+        "Studio contact",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#111111",
+        accentColor: "#EA580C",
+        bgColor: "#F5F4F0",
+        surfaceColor: "#FFFFFF",
+        textColor: "#111111",
+        fontPair: "poppins-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Kala & Form Architecture Studio",
+        tagline: "Climate-responsive homes, retail spaces, and modern interiors in Bengaluru",
+        category: "portfolio",
+        phone: "+91 80 4123 9988",
+        whatsapp: "919845509988",
+        email: "studio@kalaform.in",
+        address: "Lavelle Road, Bengaluru",
+        city: "Bengaluru",
+        mapUrl: "https://maps.google.com/?q=Lavelle+Road+Bengaluru",
+        upiId: "kalaform@upi",
+        timings: "Mon-Fri: 10:00 AM - 6:30 PM | Studio Visits by Appointment",
+        leadName: "Ar. Meera Nair & Ar. Vikram Das",
+        leadRole: "Principal Architects (COA Registered)",
+        heroImage:
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Residential Architecture|₹180 / sq.ft|Concept to structural GFC drawings & site visits\nBoutique Commercial Interiors|₹140 / sq.ft|Cafes, clinics, studios & retail flagship stores\nConcept Feasibility Study|₹35,000|Site sun-path study, zoning & 3D massing\nTurnkey Design Advisory|Custom|Material sourcing & contractor coordination",
+      },
+      data: {
+        root: { props: { title: "Kala & Form Architecture Studio" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "KALA / FORM",
+              ctaText: "Consult Studio",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Ethos", href: "#about" },
+                { label: "Works", href: "#gallery" },
+                { label: "Practice", href: "#services" },
+                { label: "Principals", href: "#team" },
+              ],
+              background: "#F5F4F0",
+              textColor: "#111111",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "minimal-type",
+              badge: "Architecture & Spatial Design · Bengaluru",
+              title: "Quiet concrete, natural light, honest craft.",
+              subtitle:
+                "Kala & Form designs residential courtyard homes and thoughtful commercial interiors shaped by South Indian climate and local stone.",
+              buttonText: "Schedule Site Visit",
+              buttonHref: "https://wa.me/919845509988",
+              secondaryText: "View Built Works",
+              secondaryHref: "#gallery",
+              background: "#F5F4F0",
+              textColor: "#111111",
+              imageUrl:
+                "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "28", label: "Built projects" },
+                { value: "120k+", label: "Sq.ft designed" },
+                { value: "COA", label: "Registered studio" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "About",
+            props: {
+              id: makeBlockId("About", 3),
+              eyebrow: "Philosophy",
+              heading: "Architecture grounded in climate and proportion",
+              body: "We work closely with masons, timber joiners, and structural engineers so every drawing respects natural cross-ventilation, rainwater harvesting, and tactile finishes.",
+              imageSide: "right",
+              highlights: [
+                "Passive cooling & courtyard daylighting",
+                "Detailed BOQs with zero cost surprises",
+                "Weekly site supervision across Karnataka",
+              ],
+              imageUrl:
+                "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+              background: "#FFFFFF",
+              textColor: "#111111",
+              hidden: false,
+            },
+          },
+          {
+            type: "Gallery",
+            props: {
+              id: makeBlockId("Gallery", 4),
+              heading: "Built & On-Site Works",
+              subheading: "Selected residences, offices, and hospitality spaces.",
+              layout: "grid",
+              images: [
+                {
+                  url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+                  caption: "Sadashivanagar Courtyard House",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+                  caption: "Indiranagar Design Studio HQ",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+                  caption: "Collaborative Timber Workspace",
+                },
+              ],
+              background: "#F5F4F0",
+              textColor: "#111111",
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 5),
+              eyebrow: "Scope",
+              heading: "Practice & Fee Structure",
+              subheading: "Structured architectural milestones for residential and commercial clients.",
+              layout: "editorial-list",
+              items: [
+                {
+                  title: "Residential Architecture",
+                  description: "Concept to structural GFC drawings & site visits.",
+                  price: "₹180 / sq.ft",
+                },
+                {
+                  title: "Boutique Commercial Interiors",
+                  description: "Cafes, clinics, studios & retail flagship stores.",
+                  price: "₹140 / sq.ft",
+                },
+                {
+                  title: "Concept Feasibility Study",
+                  description: "Site sun-path study, zoning & 3D massing.",
+                  price: "₹35,000",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#111111",
+              hidden: false,
+            },
+          },
+          {
+            type: "Team",
+            props: {
+              id: makeBlockId("Team", 6),
+              heading: "Studio Principals",
+              members: [
+                {
+                  name: "Ar. Meera Nair",
+                  role: "Co-Founder · Spatial & Sustainability Lead",
+                  bio: "12 years designing climate-sensitive homes and timber interiors across South India.",
+                  photoUrl:
+                    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+                },
+                {
+                  name: "Ar. Vikram Das",
+                  role: "Co-Founder · Structural & Execution Lead",
+                  bio: "Specializes in exposed concrete detailing, material craft, and turnkey execution.",
+                  photoUrl:
+                    "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=80",
+                },
+              ],
+              background: "#F5F4F0",
+              textColor: "#111111",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Discuss Your Plot or Space",
+              subheading: "Book a 30-minute studio consultation on Lavelle Road or over video call.",
+              phone: "+91 80 4123 9988",
+              whatsapp: "919845509988",
+              address: "Lavelle Road, Bengaluru",
+              mapUrl: "https://maps.google.com/?q=Lavelle+Road+Bengaluru",
+              upiId: "kalaform@upi",
+              ctaLabel: "Request Studio Meeting",
+              background: "#FFFFFF",
+              textColor: "#111111",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "KALA / FORM Architecture",
+              tagline: "Lavelle Road, Bengaluru · COA Registered Studio",
+              background: "#111111",
+              textColor: "#F5F4F0",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-portfolio-atelier",
+      slug: "portfolio-atelier",
+      name: "Atelier Stylist & Copywriter",
+      category: "portfolio",
+      description:
+        "Warm sage-and-terracotta editorial portfolio for creative strategists, writers, wedding planners, and boutique stylists.",
+      specialSections: [
+        "Editorial split hero",
+        "Bento creative retainers",
+        "Parallax lookbook",
+        "Client pull-quotes",
+        "FAQ & enquiry",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#2D3B2D",
+        accentColor: "#B45309",
+        bgColor: "#F9F6F0",
+        surfaceColor: "#FFFFFF",
+        textColor: "#1F241F",
+        fontPair: "serif-sans",
+      },
+      defaultBusinessInfo: {
+        businessName: "Rhea Kapoor — Brand Storyteller & Stylist",
+        tagline: "Words, tactile art direction, and launch campaigns for soulful consumer brands",
+        category: "portfolio",
+        phone: "+91 98188 66554",
+        whatsapp: "919818866554",
+        email: "rhea@atelierkapoor.in",
+        address: "Hauz Khas Village, New Delhi",
+        city: "New Delhi",
+        mapUrl: "https://maps.google.com/?q=Hauz+Khas+Village+New+Delhi",
+        upiId: "rheaatelier@upi",
+        timings: "Mon-Fri: 10:30 AM - 6:30 PM | New Delhi & Remote",
+        leadName: "Rhea Kapoor",
+        leadRole: "Creative Strategist & Art Director",
+        heroImage:
+          "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Brand Voice & Website Copy|₹28,000|Positioning deck, homepage copy & founder bio\nCampaign Art Direction|₹35,000|Prop styling, moodboard & shoot production\nPackaging Copy & Storytelling|₹16,000|Taglines, insert cards & back-of-pack narrative\nMonthly Creative Retainer|₹40,000/mo|Newsletter writing, launches & campaign direction",
+      },
+      data: {
+        root: { props: { title: "Rhea Kapoor — Brand Storyteller & Stylist" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Atelier Kapoor",
+              ctaText: "Work With Me",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Story", href: "#about" },
+                { label: "Offerings", href: "#services" },
+                { label: "Portfolio", href: "#gallery" },
+                { label: "Notes", href: "#reviews" },
+              ],
+              background: "#F9F6F0",
+              textColor: "#1F241F",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "split",
+              badge: "New Delhi · Strategy & Art Direction",
+              title: "Soulful storytelling for independent Indian brands",
+              subtitle:
+                "I partner with skincare, food, and lifestyle founders to shape distinct brand voices, website copy, and editorial visual shoots.",
+              buttonText: "Chat on WhatsApp",
+              buttonHref: "https://wa.me/919818866554",
+              secondaryText: "Browse Offerings",
+              secondaryHref: "#services",
+              background: "#2D3B2D",
+              textColor: "#F9F6F0",
+              imageUrl:
+                "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "35+", label: "D2C launches" },
+                { value: "6 yrs", label: "Editorial craft" },
+                { value: "10 days", label: "Copy turnaround" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "About",
+            props: {
+              id: makeBlockId("About", 3),
+              eyebrow: "Atelier Approach",
+              heading: "Clarity without losing human warmth",
+              body: "Good branding doesn't shout with buzzwords. We start by listening to your founders and customers, then craft words and imagery that feel unmistakably yours.",
+              imageSide: "left",
+              highlights: [
+                "Founder interviews & tone-of-voice playbooks",
+                "Hands-on set styling in Delhi NCR",
+                "Conversion-focused web & packaging copy",
+              ],
+              imageUrl:
+                "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80",
+              background: "#F9F6F0",
+              textColor: "#1F241F",
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 4),
+              eyebrow: "Retainers & Sprints",
+              heading: "Creative Offerings",
+              subheading: "Tailored collaborations for thoughtful consumer brands.",
+              layout: "bento",
+              items: [
+                {
+                  title: "Brand Voice & Full Website Copy",
+                  description:
+                    "Complete positioning manifesto, homepage narrative, product descriptions, and founder story.",
+                  price: "₹28,000",
+                },
+                {
+                  title: "Campaign Art Direction",
+                  description: "Moodboards, prop curation & on-set styling supervision.",
+                  price: "₹35,000",
+                },
+                {
+                  title: "Packaging & Print Story",
+                  description: "Tactile unboxing notes, labels & founder letters.",
+                  price: "₹16,000",
+                },
+                {
+                  title: "Monthly Creative Retainer",
+                  description: "Seasonal launch direction & editorial newsletters.",
+                  price: "₹40,000/mo",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1F241F",
+              hidden: false,
+            },
+          },
+          {
+            type: "Gallery",
+            props: {
+              id: makeBlockId("Gallery", 5),
+              heading: "Curated Campaigns",
+              subheading: "Editorial sets, textures, and packaging launches.",
+              layout: "parallax",
+              images: [
+                {
+                  url: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80",
+                  caption: "Botanical Skincare Identity",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+                  caption: "Sculptural Art Direction Study",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+                  caption: "Minimal Print & Digital Lookbook",
+                },
+              ],
+              background: "#F9F6F0",
+              textColor: "#1F241F",
+              hidden: false,
+            },
+          },
+          {
+            type: "Reviews",
+            props: {
+              id: makeBlockId("Reviews", 6),
+              heading: "Words from Founders",
+              reviews: [
+                {
+                  author: "Tara Bedi, Founder of Terra Tea",
+                  rating: "5/5",
+                  quote:
+                    "Rhea rewrote our entire storefront and packaging story—our repeat orders doubled in a month.",
+                },
+                {
+                  author: "Siddharth Rao, Studio Oak",
+                  rating: "5/5",
+                  quote:
+                    "Effortless taste, clear milestones, and copy that sounded exactly like us on our best day.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#1F241F",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Start Your Brand Chapter",
+              subheading: "Tell me about your upcoming launch or rebrand.",
+              phone: "+91 98188 66554",
+              whatsapp: "919818866554",
+              address: "Hauz Khas Village, New Delhi",
+              mapUrl: "https://maps.google.com/?q=Hauz+Khas+Village+New+Delhi",
+              upiId: "rheaatelier@upi",
+              ctaLabel: "Send Creative Brief",
+              background: "#F9F6F0",
+              textColor: "#1F241F",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "Atelier Kapoor",
+              tagline: "New Delhi · Brand Story & Art Direction",
+              background: "#2D3B2D",
+              textColor: "#F9F6F0",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-cafe-roastery",
+      slug: "cafe-roastery",
+      name: "Midnight Espresso Roastery",
+      category: "cafe",
+      description:
+        "Moody dark-roast aesthetic with Swiss typography hero, filterable single-origin menu, bakery timings, and WhatsApp table reservations.",
+      specialSections: [
+        "Typography roastery hero",
+        "Category espresso menu",
+        "Roast gallery",
+        "Bakery timings",
+        "Table booking",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#291C16",
+        accentColor: "#C2410C",
+        bgColor: "#140E0B",
+        surfaceColor: "#1F1612",
+        textColor: "#F5EBE0",
+        fontPair: "serif-sans",
+      },
+      defaultBusinessInfo: {
+        businessName: "Kala Roast — Specialty Coffee & Bakehouse",
+        tagline: "Small-batch Chikmagalur roasts, sourdough & late-night pour overs in Pune",
+        category: "cafe",
+        phone: "+91 98230 99881",
+        whatsapp: "919823099881",
+        email: "brew@kalaroast.in",
+        address: "Lane 6, Koregaon Park, Pune",
+        city: "Pune",
+        mapUrl: "https://maps.google.com/?q=Koregaon+Park+Pune",
+        upiId: "kalaroast@upi",
+        timings: "Tue-Sun: 8:00 AM - 11:30 PM | Monday Roastery Day",
+        leadName: "Samarth Joshi",
+        leadRole: "Head Roaster & Q-Grader",
+        heroImage:
+          "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Chikmagalur V60 Pour Over|₹240\nSalted Jaggery Cortado|₹210\n48-Hr Country Sourdough Loaf|₹280\nRoaster's Whole Bean Bag (250g)|₹520",
+      },
+      data: {
+        root: { props: { title: "Kala Roast — Specialty Coffee & Bakehouse" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "KALA ROAST",
+              ctaText: "Order Beans",
+              ctaHref: "#catalogue",
+              sticky: true,
+              links: [
+                { label: "Story", href: "#about" },
+                { label: "Menu", href: "#catalogue" },
+                { label: "Hours", href: "#timings" },
+                { label: "Visit", href: "#contact" },
+              ],
+              background: "#140E0B",
+              textColor: "#F5EBE0",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "minimal-type",
+              badge: "Koregaon Park · Micro-Roastery",
+              title: "Roasted fresh on Tuesdays. Brewed slow till midnight.",
+              subtitle:
+                "Single-estate Arabica from Chikmagalur paired with naturally leavened sourdough and warm desserts.",
+              buttonText: "Reserve on WhatsApp",
+              buttonHref: "https://wa.me/919823099881",
+              secondaryText: "Explore Menu",
+              secondaryHref: "#catalogue",
+              background: "#140E0B",
+              textColor: "#F5EBE0",
+              imageUrl:
+                "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "100%", label: "Single-estate Arabica" },
+                { value: "48 hrs", label: "Sourdough ferment" },
+                { value: "11:30 PM", label: "Late espresso bar" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "MenuOrProducts",
+            props: {
+              id: makeBlockId("MenuOrProducts", 3),
+              heading: "Espresso Bar & Roastery Menu",
+              subheading: "Filter drinks, bakery loaves, and fresh 250g bean bags.",
+              mode: "catalogue",
+              whatsapp: "919823099881",
+              items: [
+                {
+                  category: "Pour Over",
+                  name: "Chikmagalur V60 Pour Over",
+                  price: "₹240",
+                  description: "Washed Ratnagiri Estate with dark cocoa & fig notes.",
+                },
+                {
+                  category: "Espresso",
+                  name: "Salted Jaggery Cortado",
+                  price: "₹210",
+                  description: "Double ristretto with organic palm jaggery reduction.",
+                },
+                {
+                  category: "Bakery",
+                  name: "48-Hr Country Sourdough",
+                  price: "₹280",
+                  description: "Crisp blistered crust baked every morning at 7 AM.",
+                },
+                {
+                  category: "Beans",
+                  name: "Midnight Blend Bag (250g)",
+                  price: "₹520",
+                  description: "Whole bean or ground to order for French press / Moka pot.",
+                },
+              ],
+              background: "#1F1612",
+              textColor: "#F5EBE0",
+              hidden: false,
+            },
+          },
+          {
+            type: "Timings",
+            props: {
+              id: makeBlockId("Timings", 4),
+              heading: "Brewing & Bakehouse Hours",
+              note: "Walk in for late-night filter coffee or order whole beans on WhatsApp.",
+              slots: [
+                { day: "Tuesday – Sunday", hours: "8:00 AM – 11:30 PM" },
+                { day: "Monday", hours: "Roasting Day (Takeaway Beans Only)" },
+              ],
+              background: "#140E0B",
+              textColor: "#F5EBE0",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 5),
+              heading: "Find the Roastery",
+              subheading: "Drop by Lane 6 or WhatsApp us for bean subscriptions.",
+              phone: "+91 98230 99881",
+              whatsapp: "919823099881",
+              address: "Lane 6, Koregaon Park, Pune",
+              mapUrl: "https://maps.google.com/?q=Koregaon+Park+Pune",
+              upiId: "kalaroast@upi",
+              ctaLabel: "Order / Reserve",
+              background: "#1F1612",
+              textColor: "#F5EBE0",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 6),
+              businessName: "Kala Roast Coffee",
+              tagline: "Koregaon Park, Pune · Small-Batch Roastery",
+              background: "#291C16",
+              textColor: "#F5EBE0",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-salon-luxe",
+      slug: "salon-luxe",
+      name: "Aura Minimal Spa & Studio",
+      category: "salon",
+      description:
+        "Modern bento-grid beauty & skincare studio template with plum highlights, bento treatment cards, reviews, and instant slot booking.",
+      specialSections: [
+        "Bento studio hero",
+        "Bento treatment menu",
+        "Parallax studio photos",
+        "Client reviews",
+        "WhatsApp slots",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#3B1F2B",
+        accentColor: "#BE185D",
+        bgColor: "#FDF7F9",
+        surfaceColor: "#FFFFFF",
+        textColor: "#24141B",
+        fontPair: "poppins-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Aura Skin & Hair Atelier",
+        tagline: "Botanical facials, texture-friendly hair care & bridal rituals in Chandigarh",
+        category: "salon",
+        phone: "+91 98761 44332",
+        whatsapp: "919876144332",
+        email: "hello@aurastudio.in",
+        address: "Sector 17C, Chandigarh",
+        city: "Chandigarh",
+        mapUrl: "https://maps.google.com/?q=Sector+17+Chandigarh",
+        upiId: "aurastudio@upi",
+        timings: "Wed-Mon: 10:00 AM - 8:00 PM | Tue Closed",
+        leadName: "Simran Gill",
+        leadRole: "Founder & Master Aesthetician",
+        heroImage:
+          "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Hydra-Glow Botanical Facial|₹2,400|60-min deep hydration & LED therapy\nSignature Precision Haircut|₹950|Consultation, botanical wash & blowout\nBalayage & Ammonia-Free Gloss|₹4,800|Custom hand-painted dimension\nBridal Skin Prep Package|₹14,500|4-week glow ritual & trial makeup",
+      },
+      data: {
+        root: { props: { title: "Aura Skin & Hair Atelier" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Aura Atelier",
+              ctaText: "Book Ritual",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Rituals", href: "#services" },
+                { label: "Studio", href: "#gallery" },
+                { label: "Reviews", href: "#reviews" },
+                { label: "Hours", href: "#timings" },
+              ],
+              background: "#FDF7F9",
+              textColor: "#24141B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "bento-grid",
+              badge: "Chandigarh · Quiet Luxury Studio",
+              title: "Calm rituals for healthy hair & luminous skin",
+              subtitle:
+                "Private appointment chairs, ammonia-free botanical colours, and customized facials without salon rush.",
+              buttonText: "Reserve Appointment",
+              buttonHref: "https://wa.me/919876144332",
+              secondaryText: "View Treatment Menu",
+              secondaryHref: "#services",
+              background: "#FDF7F9",
+              textColor: "#24141B",
+              imageUrl:
+                "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "4.9★", label: "Google rating" },
+                { value: "100%", label: "Sulphate-free care" },
+                { value: "Private", label: "Bridal suite" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 3),
+              eyebrow: "Menu",
+              heading: "Signature Treatments",
+              subheading: "Transparent pricing with consultation included.",
+              layout: "bento",
+              items: [
+                {
+                  title: "Hydra-Glow Botanical Facial",
+                  description:
+                    "60-minute deep hydration, lymphatic massage, and calming LED therapy tailored to Indian skin.",
+                  price: "₹2,400",
+                },
+                {
+                  title: "Signature Precision Cut",
+                  description: "Tailored haircut, scalp spa & finish.",
+                  price: "₹950",
+                },
+                {
+                  title: "Ammonia-Free Balayage",
+                  description: "Low-maintenance hand-painted dimension & gloss.",
+                  price: "₹4,800",
+                },
+                {
+                  title: "Bridal Glow Series",
+                  description: "4-week skin prep + look trial in private suite.",
+                  price: "₹14,500",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#24141B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Gallery",
+            props: {
+              id: makeBlockId("Gallery", 4),
+              heading: "Inside the Atelier",
+              subheading: "Serene rooms designed for unhurried self-care.",
+              layout: "parallax",
+              images: [
+                {
+                  url: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80",
+                  caption: "Minimalist Styling Stations",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80",
+                  caption: "Botanical Wash Lounge",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80",
+                  caption: "Texture & Blowout Finish",
+                },
+              ],
+              background: "#FDF7F9",
+              textColor: "#24141B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Reviews",
+            props: {
+              id: makeBlockId("Reviews", 5),
+              heading: "Guest Notes",
+              reviews: [
+                {
+                  author: "Anjali S.",
+                  rating: "5/5",
+                  quote: "Most peaceful salon experience in Chandigarh—no pushy upsells at all.",
+                },
+                {
+                  author: "Harpreet K.",
+                  rating: "5/5",
+                  quote: "My bridal skin prep facials made me glow without heavy makeup.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#24141B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Timings",
+            props: {
+              id: makeBlockId("Timings", 6),
+              heading: "Studio Timings",
+              note: "Pre-booked WhatsApp appointments prioritized.",
+              slots: [
+                { day: "Wednesday – Monday", hours: "10:00 AM – 8:00 PM" },
+                { day: "Tuesday", hours: "Weekly Rest Day" },
+              ],
+              background: "#FDF7F9",
+              textColor: "#24141B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Book Your Slot",
+              subheading: "Message us your preferred date and treatment.",
+              phone: "+91 98761 44332",
+              whatsapp: "919876144332",
+              address: "Sector 17C, Chandigarh",
+              mapUrl: "https://maps.google.com/?q=Sector+17+Chandigarh",
+              upiId: "aurastudio@upi",
+              ctaLabel: "Request Appointment",
+              background: "#FFFFFF",
+              textColor: "#24141B",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "Aura Skin & Hair Atelier",
+              tagline: "Sector 17C, Chandigarh · Botanical Beauty Studio",
+              background: "#3B1F2B",
+              textColor: "#FDF7F9",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
   ];
 }
 

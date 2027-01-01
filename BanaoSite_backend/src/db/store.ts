@@ -198,7 +198,14 @@ class Store {
     this.ensureLocalFile();
     const { dbFile } = this.getLocalPaths();
     const raw = fs.readFileSync(dbFile, "utf-8");
-    return JSON.parse(raw) as LocalDbSchema;
+    const parsed = JSON.parse(raw) as LocalDbSchema;
+    const latest = buildSeedTemplates();
+    const existingIds = new Set(parsed.templates.map((t) => t.id));
+    if (latest.some((t) => !existingIds.has(t.id))) {
+      parsed.templates = latest;
+      this.writeLocal(parsed);
+    }
+    return parsed;
   }
 
   private writeLocal(data: LocalDbSchema): void {
@@ -219,14 +226,21 @@ class Store {
       return;
     }
 
-    // Refresh built-in templates when template blocks are upgraded (never touches user sites)
-    const sample = await db
+    // Sync new or upgraded built-in templates into MongoDB (never touches user sites)
+    const existing = await db
       .collection<TemplateRecord>("templates")
-      .findOne({ id: "tpl-clinic" });
+      .find({}, { projection: { id: 1, "data.content.type": 1 } })
+      .toArray();
+    const existingIds = new Set(existing.map((t) => t.id));
+    const sample = existing.find((t) => t.id === "tpl-clinic");
     const hasScrollReel = sample?.data?.content?.some(
       (b) => b.type === "ScrollReel",
     );
-    if (!hasScrollReel) {
+    const hasMissingTemplates = seed.templates.some(
+      (tpl) => !existingIds.has(tpl.id),
+    );
+
+    if (!hasScrollReel || hasMissingTemplates) {
       for (const tpl of seed.templates) {
         await db
           .collection<TemplateRecord>("templates")
@@ -359,7 +373,7 @@ class Store {
       return this.db
         .collection<TemplateRecord>("templates")
         .findOne(
-          { $or: [{ id: idOrSlug }, { slug: idOrSlug as TemplateCategory }] },
+          { $or: [{ id: idOrSlug }, { slug: idOrSlug }] },
           { projection: { _id: 0 } },
         );
     }

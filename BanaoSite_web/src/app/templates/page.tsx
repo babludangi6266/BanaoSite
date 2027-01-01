@@ -14,12 +14,20 @@ import type { PuckData, SiteTheme, TemplateRecord } from "@/lib/types";
 
 const CATEGORIES = [
   { id: "all", label: "All Templates" },
+  { id: "portfolio", label: "Portfolios" },
   { id: "salon", label: "Studios & Salons" },
   { id: "cafe", label: "Cafes & Dining" },
   { id: "clinic", label: "Clinics & Practices" },
   { id: "medical-store", label: "Retail & Stores" },
-  { id: "portfolio", label: "Portfolios" },
 ];
+
+const HERO_STYLE_LABELS: Record<string, string> = {
+  fullbleed: "Cinema Hero",
+  split: "Editorial Split",
+  center: "Centered Showcase",
+  "minimal-type": "Swiss Typography",
+  "bento-grid": "Bento Grid",
+};
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [
   { value: "bricolage-inter", label: "Modern Display (Bricolage)" },
@@ -77,19 +85,24 @@ export default function TemplatesPage() {
   const livePreviewData: PuckData | null = useMemo(() => {
     if (!previewTpl) return null;
     const cloned: PuckData = JSON.parse(JSON.stringify(previewTpl.data));
-    if (customTitle.trim()) {
+    const primaryChanged =
+      customTheme && customTheme.primaryColor !== previewTpl.theme.primaryColor;
+
+    if (customTitle.trim() || primaryChanged) {
       cloned.content = cloned.content.map((block) => {
         if (block.type === "Hero") {
           return {
             ...block,
             props: {
               ...block.props,
-              title: customTitle.trim(),
-              background: customTheme?.primaryColor || block.props.background,
+              title: customTitle.trim() || block.props.title,
+              ...(primaryChanged
+                ? { background: customTheme.primaryColor }
+                : {}),
             },
           };
         }
-        if (block.type === "Navbar") {
+        if (block.type === "Navbar" && customTitle.trim()) {
           return {
             ...block,
             props: { ...block.props, brandName: customTitle.trim() },
@@ -100,8 +113,10 @@ export default function TemplatesPage() {
             ...block,
             props: {
               ...block.props,
-              businessName: customTitle.trim(),
-              background: customTheme?.primaryColor || block.props.background,
+              businessName: customTitle.trim() || block.props.businessName,
+              ...(primaryChanged
+                ? { background: customTheme.primaryColor }
+                : {}),
             },
           };
         }
@@ -173,76 +188,84 @@ export default function TemplatesPage() {
           </div>
         ) : (
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
-            {filteredTemplates.map((tpl, idx) => (
-              <motion.article
-                key={tpl.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition hover:shadow-xl"
-              >
-                <div>
-                  <div className="relative h-64 overflow-hidden sm:h-72">
-                    <img
-                      src={tpl.thumbnail}
-                      alt={tpl.name}
-                      className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                    <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4 text-white">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/80">
-                          {tpl.category.replace("-", " ")} · {tpl.data.content.length} sections
-                        </p>
-                        <h2 className="font-display mt-1 text-2xl font-extrabold sm:text-3xl">
-                          {tpl.name}
-                        </h2>
+            {filteredTemplates.map((tpl, idx) => {
+              const heroBlock = tpl.data.content.find((b) => b.type === "Hero");
+              const heroLayout = String(heroBlock?.props?.layout || "split");
+              const styleLabel = HERO_STYLE_LABELS[heroLayout] || "Editorial";
+              return (
+                <motion.article
+                  key={tpl.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm transition hover:shadow-xl"
+                >
+                  <div>
+                    <div className="relative h-64 overflow-hidden sm:h-72">
+                      <img
+                        src={tpl.thumbnail}
+                        alt={tpl.name}
+                        className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                      <div className="absolute top-4 right-4 rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                        {styleLabel}
                       </div>
-                      <div className="flex items-center gap-1.5" aria-label="Theme palette">
-                        <span
-                          className="h-4 w-4 rounded-full border border-white/60"
-                          style={{ backgroundColor: tpl.theme.primaryColor }}
-                        />
-                        <span
-                          className="h-4 w-4 rounded-full border border-white/60"
-                          style={{ backgroundColor: tpl.theme.accentColor }}
-                        />
-                        <span
-                          className="h-4 w-4 rounded-full border border-white/60"
-                          style={{ backgroundColor: tpl.theme.bgColor }}
-                        />
+                      <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-4 text-white">
+                        <div>
+                          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/80">
+                            {tpl.category.replace("-", " ")} · {tpl.data.content.length} sections
+                          </p>
+                          <h2 className="font-display mt-1 text-2xl font-extrabold sm:text-3xl">
+                            {tpl.name}
+                          </h2>
+                        </div>
+                        <div className="flex items-center gap-1.5" aria-label="Theme palette">
+                          <span
+                            className="h-4 w-4 rounded-full border border-white/60"
+                            style={{ backgroundColor: tpl.theme.primaryColor }}
+                          />
+                          <span
+                            className="h-4 w-4 rounded-full border border-white/60"
+                            style={{ backgroundColor: tpl.theme.accentColor }}
+                          />
+                          <span
+                            className="h-4 w-4 rounded-full border border-white/60"
+                            style={{ backgroundColor: tpl.theme.bgColor }}
+                          />
+                        </div>
                       </div>
+                    </div>
+
+                    <div className="p-7">
+                      <p className="text-sm leading-relaxed text-[var(--muted)] sm:text-base">
+                        {tpl.description}
+                      </p>
+                      <p className="mt-4 text-xs font-semibold text-[var(--primary)]">
+                        Includes: {tpl.specialSections.join(" · ")}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="p-7">
-                    <p className="text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-                      {tpl.description}
-                    </p>
-                    <p className="mt-4 text-xs font-semibold text-[var(--primary)]">
-                      Includes: {tpl.specialSections.join(" · ")}
-                    </p>
+                  <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] px-7 py-5">
+                    <button
+                      type="button"
+                      onClick={() => openPreview(tpl)}
+                      className="text-sm font-bold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--accent-strong)]"
+                    >
+                      Live preview &amp; customize
+                    </button>
+                    <Link
+                      href={`/builder/new?template=${tpl.slug}`}
+                      className="rounded-xl bg-[#C42B1B] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#a82214]"
+                    >
+                      Use this template →
+                    </Link>
                   </div>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] px-7 py-5">
-                  <button
-                    type="button"
-                    onClick={() => openPreview(tpl)}
-                    className="text-sm font-bold text-[var(--primary)] underline underline-offset-4 hover:text-[var(--accent-strong)]"
-                  >
-                    Live preview &amp; customize
-                  </button>
-                  <Link
-                    href={`/builder/new?template=${tpl.slug}`}
-                    className="rounded-xl bg-[#C42B1B] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#a82214]"
-                  >
-                    Use this template →
-                  </Link>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
         )}
       </main>
