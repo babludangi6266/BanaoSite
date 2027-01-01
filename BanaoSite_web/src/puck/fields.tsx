@@ -4,7 +4,13 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { api } from "@/lib/api";
 
-export type ScrollAnimPreset = "none" | "fade-up" | "reveal" | "zoom";
+export type ScrollAnimPreset =
+  | "none"
+  | "fade-up"
+  | "reveal"
+  | "zoom"
+  | "blur-rise"
+  | "slide-skew";
 export type SectionPadding = "compact" | "normal" | "spacious";
 
 export function ColorField({
@@ -160,13 +166,21 @@ export function AnimatedSection({
       ? { opacity: 0, scale: 0.96 }
       : animation === "reveal"
         ? { opacity: 0, y: 34 }
-        : { opacity: 0, y: 20 };
+        : animation === "blur-rise"
+          ? { opacity: 0, y: 26, filter: "blur(8px)" }
+          : animation === "slide-skew"
+            ? { opacity: 0, x: -24 }
+            : { opacity: 0, y: 20 };
 
   const whileInView = !useAnim
     ? undefined
     : animation === "zoom"
       ? { opacity: 1, scale: 1 }
-      : { opacity: 1, y: 0 };
+      : animation === "blur-rise"
+        ? { opacity: 1, y: 0, filter: "blur(0px)" }
+        : animation === "slide-skew"
+          ? { opacity: 1, x: 0 }
+          : { opacity: 1, y: 0 };
 
   return (
     <section
@@ -223,6 +237,8 @@ export const commonSectionFields = {
     options: [
       { label: "Fade Up", value: "fade-up" },
       { label: "Editorial Reveal", value: "reveal" },
+      { label: "Blur Rise (React Bits)", value: "blur-rise" },
+      { label: "Slide Track (Motion)", value: "slide-skew" },
       { label: "Soft Zoom", value: "zoom" },
       { label: "None", value: "none" },
     ],

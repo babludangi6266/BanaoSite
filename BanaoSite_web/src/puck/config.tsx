@@ -28,6 +28,13 @@ import {
   ParallaxGalleryView,
   type CatalogueItem,
 } from "./blocks/InteractiveBlocks";
+import {
+  AuroraKineticHeroView,
+  SpotlightBentoView,
+  TerminalGridHeroView,
+  TimelineJourneyView,
+  VelocityMarqueeView,
+} from "./blocks/AnimatedBlocks";
 
 export interface PuckSiteContext {
   subdomain?: string;
@@ -173,6 +180,8 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
               { label: "Centered Showcase", value: "center" },
               { label: "Minimal Typography (Swiss)", value: "minimal-type" },
               { label: "Bento Grid Showcase", value: "bento-grid" },
+              { label: "Aurora Kinetic (React Bits)", value: "aurora-kinetic" },
+              { label: "Cyber Terminal (Unsloth)", value: "terminal-grid" },
             ],
           },
           badge: { type: "text", label: "Eyebrow text" },
@@ -242,7 +251,14 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
           hidden,
           puck,
         }: {
-          layout?: "split" | "fullbleed" | "center" | "minimal-type" | "bento-grid";
+          layout?:
+            | "split"
+            | "fullbleed"
+            | "center"
+            | "minimal-type"
+            | "bento-grid"
+            | "aurora-kinetic"
+            | "terminal-grid";
           badge?: string;
           title?: string;
           subtitle?: string;
@@ -343,6 +359,56 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                   )}
                 </div>
               </section>
+            );
+          }
+
+          if (layout === "aurora-kinetic") {
+            return (
+              <AnimatedSection
+                animation="none"
+                padding={padding}
+                background={background}
+                backgroundImage={backgroundImage}
+                textColor={textColor}
+              >
+                <AuroraKineticHeroView
+                  badge={badge}
+                  title={title}
+                  subtitle={subtitle}
+                  buttonText={buttonText}
+                  buttonHref={buttonHref}
+                  secondaryText={secondaryText}
+                  secondaryHref={secondaryHref}
+                  imageUrl={imageUrl}
+                  videoUrl={videoUrl}
+                  stats={stats}
+                />
+              </AnimatedSection>
+            );
+          }
+
+          if (layout === "terminal-grid") {
+            return (
+              <AnimatedSection
+                animation="none"
+                padding={padding}
+                background={background}
+                backgroundImage={backgroundImage}
+                textColor={textColor}
+              >
+                <TerminalGridHeroView
+                  badge={badge}
+                  title={title}
+                  subtitle={subtitle}
+                  buttonText={buttonText}
+                  buttonHref={buttonHref}
+                  secondaryText={secondaryText}
+                  secondaryHref={secondaryHref}
+                  imageUrl={imageUrl}
+                  videoUrl={videoUrl}
+                  stats={stats}
+                />
+              </AnimatedSection>
             );
           }
 
@@ -1900,6 +1966,245 @@ export function createPuckConfig(siteContext: PuckSiteContext = {}): Config<any>
                 </div>
               </div>
             </footer>
+          );
+        },
+      },
+
+      VelocityMarquee: {
+        label: "Animated Ticker / Stack Ribbon",
+        fields: {
+          eyebrow: { type: "text", label: "Ribbon label (optional)" },
+          speed: { type: "number", label: "Loop seconds (higher = slower)" },
+          items: {
+            type: "array",
+            label: "Marquee items",
+            arrayFields: {
+              text: { type: "text", label: "Label" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Technologies & Capabilities",
+          speed: 24,
+          items: [
+            { text: "Next.js 16" },
+            { text: "Motion Animation" },
+            { text: "Tailwind CSS" },
+            { text: "Cloudflare Edge" },
+            { text: "TypeScript" },
+          ],
+          background: "#0B0B0A",
+          textColor: "#FAFAFA",
+          backgroundImage: "",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          items = [],
+          speed = 24,
+          background,
+          textColor,
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          items?: Array<{ text: string }>;
+          speed?: number;
+          background?: string;
+          textColor?: string;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? (
+              <HiddenPlaceholder name="VelocityMarquee" />
+            ) : (
+              <></>
+            );
+          }
+          return (
+            <section style={getSectionStyle(background, undefined, textColor)}>
+              <VelocityMarqueeView
+                eyebrow={eyebrow}
+                items={items}
+                speed={speed}
+              />
+            </section>
+          );
+        },
+      },
+
+      SpotlightBento: {
+        label: "Spotlight Glow Bento (React Bits / 21st.dev)",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          subheading: { type: "text", label: "Subheading" },
+          cards: {
+            type: "array",
+            label: "Bento cards",
+            arrayFields: {
+              tag: { type: "text", label: "Tag pill" },
+              title: { type: "text", label: "Card title" },
+              metric: { type: "text", label: "Highlight metric" },
+              description: { type: "textarea", label: "Description" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Highlights",
+          heading: "Built for speed and craft",
+          subheading: "Move your cursor across each card to reveal interactive spotlight glow.",
+          cards: [
+            {
+              tag: "Featured",
+              title: "Production Performance",
+              metric: "2.4x faster",
+              description: "Sub-second loads on Indian 4G networks with zero bloated JS.",
+            },
+          ],
+          background: "#09090B",
+          textColor: "#FAFAFA",
+          backgroundImage: "",
+          animation: "blur-rise",
+          padding: "normal",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading = "Highlights",
+          subheading,
+          cards = [],
+          background,
+          textColor,
+          backgroundImage,
+          animation = "blur-rise",
+          padding = "normal",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          subheading?: string;
+          cards?: Array<{
+            tag?: string;
+            title: string;
+            metric?: string;
+            description: string;
+          }>;
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? (
+              <HiddenPlaceholder name="SpotlightBento" />
+            ) : (
+              <></>
+            );
+          }
+          return (
+            <AnimatedSection
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <SpotlightBentoView
+                eyebrow={eyebrow}
+                heading={heading}
+                subheading={subheading}
+                cards={cards}
+              />
+            </AnimatedSection>
+          );
+        },
+      },
+
+      TimelineJourney: {
+        label: "Scroll Timeline Journey (MotionSite)",
+        fields: {
+          eyebrow: { type: "text", label: "Eyebrow" },
+          heading: { type: "text", label: "Heading" },
+          steps: {
+            type: "array",
+            label: "Timeline steps",
+            arrayFields: {
+              phase: { type: "text", label: "Phase / Year" },
+              title: { type: "text", label: "Title" },
+              description: { type: "textarea", label: "Details" },
+            },
+          },
+          ...commonSectionFields,
+        },
+        defaultProps: {
+          eyebrow: "Process",
+          heading: "How we take ideas to launch",
+          steps: [
+            {
+              phase: "Step 01",
+              title: "Architecture & Prototype",
+              description: "Interactive clickable flows ready within 72 hours.",
+            },
+          ],
+          background: "#FFFFFF",
+          textColor: "#0F172A",
+          backgroundImage: "",
+          animation: "fade-up",
+          padding: "normal",
+          hidden: false,
+        },
+        render: ({
+          eyebrow,
+          heading = "How We Deliver",
+          steps = [],
+          background,
+          textColor,
+          backgroundImage,
+          animation = "fade-up",
+          padding = "normal",
+          hidden,
+          puck,
+        }: {
+          eyebrow?: string;
+          heading?: string;
+          steps?: Array<{ phase: string; title: string; description: string }>;
+          background?: string;
+          textColor?: string;
+          backgroundImage?: string;
+          animation?: ScrollAnimPreset;
+          padding?: SectionPadding;
+          hidden?: boolean;
+          puck?: { isEditing?: boolean };
+        }) => {
+          if (hidden) {
+            return puck?.isEditing ? (
+              <HiddenPlaceholder name="TimelineJourney" />
+            ) : (
+              <></>
+            );
+          }
+          return (
+            <AnimatedSection
+              animation={animation}
+              padding={padding}
+              background={background}
+              backgroundImage={backgroundImage}
+              textColor={textColor}
+            >
+              <TimelineJourneyView
+                eyebrow={eyebrow}
+                heading={heading}
+                steps={steps}
+              />
+            </AnimatedSection>
           );
         },
       },

@@ -2532,6 +2532,988 @@ export function buildSeedTemplates(): TemplateRecord[] {
         ],
       },
     },
+    {
+      id: "tpl-portfolio-unsloth",
+      slug: "portfolio-unsloth",
+      name: "Unsloth AI & Systems Lab",
+      category: "portfolio",
+      description:
+        "Unsloth-inspired cyber-emerald dark terminal portfolio with live dot-matrix hero, infinite stack ticker, mouse spotlight bento, and scroll timeline.",
+      specialSections: [
+        "Cyber terminal hero",
+        "Animated stack ticker",
+        "Spotlight bento metrics",
+        "Scroll-linked timeline",
+        "Sprint pricing",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#0D1512",
+        accentColor: "#10B981",
+        bgColor: "#060A09",
+        surfaceColor: "#0D1512",
+        textColor: "#ECFDF5",
+        fontPair: "bricolage-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Vihaan Verma — AI & LLM Systems Engineer",
+        tagline: "2x faster fine-tuning, low-latency RAG pipelines & edge inference in Bengaluru",
+        category: "portfolio",
+        phone: "+91 99012 55443",
+        whatsapp: "919901255443",
+        email: "vihaan@kernelstack.ai",
+        address: "HSR Layout Sector 2, Bengaluru",
+        city: "Bengaluru",
+        mapUrl: "https://maps.google.com/?q=HSR+Layout+Bengaluru",
+        upiId: "vihaanai@upi",
+        timings: "Available for AI infrastructure sprints & GPU optimization",
+        leadName: "Vihaan Verma",
+        leadRole: "ML Infrastructure & Inference Architect",
+        heroImage:
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Custom LLM Fine-Tuning & Eval|₹85,000|LoRA/QLoRA training with 60% less VRAM & golden test suite\nProduction RAG & Agent API|₹60,000|Hybrid vector + reranker retrieval with guardrails\nGPU Latency & Cost Audit|₹25,000|vLLM/TensorRT profiling & batching fixes\nEmbedded AI Advisor|₹45,000/mo|Weekly architecture reviews & model evals",
+      },
+      data: {
+        root: { props: { title: "Vihaan Verma — AI & LLM Systems Engineer" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "vihaan.kernel",
+              ctaText: "Book Sprint",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Benchmarks", href: "#highlights" },
+                { label: "Timeline", href: "#journey" },
+                { label: "Packages", href: "#services" },
+                { label: "Contact", href: "#contact" },
+              ],
+              background: "#060A09",
+              textColor: "#ECFDF5",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "terminal-grid",
+              badge: "AI Systems · 2.4x Faster Inference",
+              title: "Train & serve fast AI models at half the GPU cost",
+              subtitle:
+                "Custom LLM fine-tuning, Triton/CUDA optimization, and production agent pipelines engineered for high-throughput startups.",
+              buttonText: "Run Project Brief",
+              buttonHref: "https://wa.me/919901255443",
+              secondaryText: "Explore Benchmarks",
+              secondaryHref: "#services",
+              background: "#060A09",
+              textColor: "#ECFDF5",
+              imageUrl:
+                "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "2.4x", label: "Training speedup" },
+                { value: "-62%", label: "VRAM footprint" },
+                { value: "99.4%", label: "Eval accuracy" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "VelocityMarquee",
+            props: {
+              id: makeBlockId("VelocityMarquee", 3),
+              eyebrow: "Core Stack & Runtimes",
+              speed: 22,
+              items: [
+                { text: "PyTorch & Triton" },
+                { text: "LoRA Fine-Tuning" },
+                { text: "vLLM Serving" },
+                { text: "TypeScript Agents" },
+                { text: "Cloudflare Workers" },
+              ],
+              background: "#0D1512",
+              textColor: "#ECFDF5",
+              hidden: false,
+            },
+          },
+          {
+            type: "SpotlightBento",
+            props: {
+              id: makeBlockId("SpotlightBento", 4),
+              eyebrow: "System Highlights",
+              heading: "Measured speedups in production",
+              subheading: "Hover over cards for interactive telemetry highlights.",
+              cards: [
+                {
+                  tag: "Featured Benchmark",
+                  title: "Domain-Specific 8B Legal & FinTech Model",
+                  metric: "2.4x throughput",
+                  description:
+                    "Replaced expensive frontier API calls with quantized QLoRA checkpoints running on single L40S GPUs.",
+                },
+                {
+                  tag: "RAG Engine",
+                  title: "Hybrid Search + Citation Verifier",
+                  metric: "140ms p95",
+                  description:
+                    "Zero hallucinated clause citations across 200k multilingual Indian legal PDFs.",
+                },
+                {
+                  tag: "Cost Optimization",
+                  title: "Continuous Batching Pipeline",
+                  metric: "-58% cloud bill",
+                  description:
+                    "Automated quantization, KV-cache tuning, and fallback routing.",
+                },
+              ],
+              background: "#060A09",
+              textColor: "#ECFDF5",
+              animation: "blur-rise",
+              hidden: false,
+            },
+          },
+          {
+            type: "TimelineJourney",
+            props: {
+              id: makeBlockId("TimelineJourney", 5),
+              eyebrow: "Execution Protocol",
+              heading: "From raw dataset to deployed endpoint",
+              steps: [
+                {
+                  phase: "Week 01",
+                  title: "Golden Evals & Baseline Latency",
+                  description:
+                    "We build automated accuracy benchmarks before writing a single optimization kernel.",
+                },
+                {
+                  phase: "Week 02",
+                  title: "Fine-Tuning & Quantized Serving",
+                  description:
+                    "Curated synthetic datasets, LoRA runs, and vLLM deployment behind typed APIs.",
+                },
+                {
+                  phase: "Week 03",
+                  title: "Production Guardrails & Monitoring",
+                  description:
+                    "Streaming SSE responses, token budgets, and zero-downtime handoff to your engineering team.",
+                },
+              ],
+              background: "#0D1512",
+              textColor: "#ECFDF5",
+              animation: "fade-up",
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 6),
+              eyebrow: "Engagements",
+              heading: "Engineering Packages",
+              subheading: "Fixed-scope AI infrastructure sprints.",
+              layout: "bento",
+              items: [
+                {
+                  title: "Custom LLM Fine-Tuning & Eval",
+                  description: "LoRA/QLoRA training with 60% less VRAM & golden test suite.",
+                  price: "₹85,000",
+                },
+                {
+                  title: "Production RAG & Agent API",
+                  description: "Hybrid vector + reranker retrieval with guardrails.",
+                  price: "₹60,000",
+                },
+                {
+                  title: "GPU Latency & Cost Audit",
+                  description: "vLLM/TensorRT profiling & batching fixes.",
+                  price: "₹25,000",
+                },
+              ],
+              background: "#060A09",
+              textColor: "#ECFDF5",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Ship Your AI Stack",
+              subheading: "Send your use case and monthly inference volume.",
+              phone: "+91 99012 55443",
+              whatsapp: "919901255443",
+              address: "HSR Layout Sector 2, Bengaluru",
+              mapUrl: "https://maps.google.com/?q=HSR+Layout+Bengaluru",
+              upiId: "vihaanai@upi",
+              ctaLabel: "Send Technical Brief",
+              background: "#0D1512",
+              textColor: "#ECFDF5",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "vihaan.kernel",
+              tagline: "Bengaluru · High-Throughput AI Systems",
+              background: "#060A09",
+              textColor: "#ECFDF5",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-portfolio-aurora",
+      slug: "portfolio-aurora",
+      name: "Aurora Creative Technologist",
+      category: "portfolio",
+      description:
+        "React Bits Aurora mesh & BlurText portfolio on dark zinc with 3D tilt card, velocity marquee, spotlight showcase, and scroll-scrubbed reel.",
+      specialSections: [
+        "Aurora 3D tilt hero",
+        "Velocity stack marquee",
+        "Spotlight bento cards",
+        "Scroll-scrubbed showcase",
+        "Parallax lookbook",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#18181B",
+        accentColor: "#EC4899",
+        bgColor: "#09090B",
+        surfaceColor: "#18181B",
+        textColor: "#FAFAFA",
+        fontPair: "bricolage-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Zoya Siddiqui — Motion & UI Engineer",
+        tagline: "Interactive web experiences, WebGL shaders & 60fps design systems",
+        category: "portfolio",
+        phone: "+91 98330 11992",
+        whatsapp: "919833011992",
+        email: "zoya@auroramotion.in",
+        address: "Lower Parel, Mumbai",
+        city: "Mumbai",
+        mapUrl: "https://maps.google.com/?q=Lower+Parel+Mumbai",
+        upiId: "zoyamotion@upi",
+        timings: "Mon-Fri · Booking interactive product launches",
+        leadName: "Zoya Siddiqui",
+        leadRole: "Design Engineer & Motion Lead",
+        heroImage:
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Interactive Launch Website|₹55,000|Custom Motion choreography, scroll storytelling & mobile speed\nDesign System + React Kit|₹45,000|Accessible Tailwind + Motion component library\nProduct Prototype Sprint|₹25,000|Coded interactive React prototype in 5 days\nMotion Direction Audit|₹15,000|Micro-interaction polish for SaaS apps",
+      },
+      data: {
+        root: { props: { title: "Zoya Siddiqui — Motion & UI Engineer" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "ZOYA.LAB",
+              ctaText: "Book Launch",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Experiments", href: "#highlights" },
+                { label: "Motion Reel", href: "#scroll-reel" },
+                { label: "Gallery", href: "#gallery" },
+                { label: "Rates", href: "#services" },
+              ],
+              background: "#09090B",
+              textColor: "#FAFAFA",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "aurora-kinetic",
+              badge: "Creative Engineering · 60fps Motion",
+              title: "Interfaces that respond with weight, light, and rhythm",
+              subtitle:
+                "Bridging brand direction and React code to build memorable launch sites and tactile micro-interactions.",
+              buttonText: "Message on WhatsApp",
+              buttonHref: "https://wa.me/919833011992",
+              secondaryText: "Explore Motion Reel",
+              secondaryHref: "#gallery",
+              background: "#09090B",
+              textColor: "#FAFAFA",
+              imageUrl:
+                "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "60 fps", label: "GPU transforms" },
+                { value: "25+", label: "Launches shipped" },
+                { value: "98", label: "Lighthouse score" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "VelocityMarquee",
+            props: {
+              id: makeBlockId("VelocityMarquee", 3),
+              eyebrow: "Motion Stack",
+              speed: 20,
+              items: [
+                { text: "Motion Spring Physics" },
+                { text: "React 19" },
+                { text: "Interactive Shaders" },
+                { text: "21st.dev Patterns" },
+                { text: "Responsive Design" },
+              ],
+              background: "#18181B",
+              textColor: "#FAFAFA",
+              hidden: false,
+            },
+          },
+          {
+            type: "SpotlightBento",
+            props: {
+              id: makeBlockId("SpotlightBento", 4),
+              eyebrow: "Interactive Lab",
+              heading: "Crafted for feel and conversion",
+              subheading: "Every micro-interaction earns its frame rate.",
+              cards: [
+                {
+                  tag: "Featured System",
+                  title: "Fintech Launch Flagship",
+                  metric: "+44% signups",
+                  description:
+                    "Scroll-choreographed onboarding story with interactive UPI fee sliders.",
+                },
+                {
+                  tag: "Component Kit",
+                  title: "Bento & Spotlight UI Kit",
+                  metric: "32 blocks",
+                  description:
+                    "Accessible keyboard navigation paired with reduced-motion fallbacks.",
+                },
+                {
+                  tag: "Prototyping",
+                  title: "Live Code Beats Static Mockups",
+                  metric: "5-day sprint",
+                  description:
+                    "Stakeholders test real gestures on phones before engineering scale-up.",
+                },
+              ],
+              background: "#09090B",
+              textColor: "#FAFAFA",
+              animation: "blur-rise",
+              hidden: false,
+            },
+          },
+          {
+            type: "ScrollReel",
+            props: {
+              id: makeBlockId("ScrollReel", 5),
+              eyebrow: "Motion Studies",
+              heading: "Scroll-linked storytelling",
+              background: "#18181B",
+              textColor: "#FAFAFA",
+              frames: [
+                {
+                  label: "01 · Tactile Hover Physics",
+                  headline: "Spring curves calibrated for touch and cursor",
+                  caption: "Lightweight CSS & GPU-composited transforms on every screen size.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+                },
+                {
+                  label: "02 · Editorial Typography",
+                  headline: "Kinetic hierarchy that guides the eye",
+                  caption: "Accessible contrast and automatic reduced-motion fallbacks built in.",
+                  imageUrl:
+                    "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1200&q=80",
+                },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "Gallery",
+            props: {
+              id: makeBlockId("Gallery", 6),
+              heading: "Visual Frames",
+              subheading: "Selected motion stills and interface studies.",
+              layout: "parallax",
+              images: [
+                {
+                  url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+                  caption: "Aurora Shader Exploration",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=800&q=80",
+                  caption: "Design Token Playground",
+                },
+                {
+                  url: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80",
+                  caption: "Mobile Checkout Flow",
+                },
+              ],
+              background: "#09090B",
+              textColor: "#FAFAFA",
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 7),
+              eyebrow: "Packages",
+              heading: "Collaboration Models",
+              subheading: "Fixed pricing for product teams and studios.",
+              layout: "bento",
+              items: [
+                {
+                  title: "Interactive Launch Website",
+                  description: "Custom Motion choreography, scroll storytelling & mobile speed.",
+                  price: "₹55,000",
+                },
+                {
+                  title: "Design System + React Kit",
+                  description: "Accessible Tailwind + Motion component library.",
+                  price: "₹45,000",
+                },
+                {
+                  title: "Product Prototype Sprint",
+                  description: "Coded interactive React prototype in 5 days.",
+                  price: "₹25,000",
+                },
+              ],
+              background: "#18181B",
+              textColor: "#FAFAFA",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 8),
+              heading: "Start Something Tactile",
+              subheading: "Share your launch date and Figma link.",
+              phone: "+91 98330 11992",
+              whatsapp: "919833011992",
+              address: "Lower Parel, Mumbai",
+              mapUrl: "https://maps.google.com/?q=Lower+Parel+Mumbai",
+              upiId: "zoyamotion@upi",
+              ctaLabel: "Send Launch Brief",
+              background: "#09090B",
+              textColor: "#FAFAFA",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 9),
+              businessName: "ZOYA.LAB",
+              tagline: "Mumbai · Creative Technologist & Motion Studio",
+              background: "#18181B",
+              textColor: "#FAFAFA",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-portfolio-kinetic",
+      slug: "portfolio-kinetic",
+      name: "Kinetic Motion & Product Agency",
+      category: "portfolio",
+      description:
+        "21st.dev light editorial agency style on warm ivory paper with cobalt blue accents, Aurora 3D hero, marquee ribbon, spotlight cases, and scroll timeline.",
+      specialSections: [
+        "Light Aurora 3D hero",
+        "Client ticker ribbon",
+        "Spotlight case studies",
+        "Scroll-linked sprint roadmap",
+        "FAQ & brief",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#1E3A8A",
+        accentColor: "#2563EB",
+        bgColor: "#FFFDF7",
+        surfaceColor: "#FFFFFF",
+        textColor: "#0F172A",
+        fontPair: "poppins-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Northstar Digital — Product & Brand Studio",
+        tagline: "High-converting websites, design systems & growth sprints for modern companies",
+        category: "portfolio",
+        phone: "+91 98100 44221",
+        whatsapp: "919810044221",
+        email: "hello@northstardigital.in",
+        address: "Cyber Hub, Gurugram",
+        city: "Gurugram",
+        mapUrl: "https://maps.google.com/?q=Cyber+Hub+Gurugram",
+        upiId: "northstar@upi",
+        timings: "Mon-Fri: 10:00 AM - 7:00 PM IST",
+        leadName: "Anirudh Khanna",
+        leadRole: "Managing Partner",
+        heroImage:
+          "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "Flagship Website Redesign|₹90,000|Research, copywriting, UI design & Next.js build\nBrand Identity Refresh|₹45,000|Logo system, typography, pitch deck & social kit\nConversion Rate Sprint|₹30,000|Landing page experiments & funnel analytics\nMonthly Growth Partner|₹50,000/mo|Dedicated senior design + engineering pod",
+      },
+      data: {
+        root: { props: { title: "Northstar Digital — Product & Brand Studio" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "NORTHSTAR",
+              ctaText: "Book Discovery",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Results", href: "#highlights" },
+                { label: "Process", href: "#journey" },
+                { label: "Packages", href: "#services" },
+                { label: "FAQ", href: "#faq" },
+              ],
+              background: "#FFFDF7",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "aurora-kinetic",
+              badge: "Gurugram · Senior Product Studio",
+              title: "We turn ambitious brands into category leaders online",
+              subtitle:
+                "Senior product strategists and engineers shipping crisp marketing sites and web apps in focused 2-week sprints.",
+              buttonText: "Chat on WhatsApp",
+              buttonHref: "https://wa.me/919810044221",
+              secondaryText: "See Sprint Process",
+              secondaryHref: "#services",
+              background: "#FFFDF7",
+              textColor: "#0F172A",
+              imageUrl:
+                "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "3.1x", label: "Avg conversion lift" },
+                { value: "50+", label: "Teams served" },
+                { value: "14 days", label: "First live release" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "VelocityMarquee",
+            props: {
+              id: makeBlockId("VelocityMarquee", 3),
+              eyebrow: "Trusted Across Industries",
+              speed: 25,
+              items: [
+                { text: "FinTech Platforms" },
+                { text: "Healthcare Networks" },
+                { text: "D2C Consumer Brands" },
+                { text: "B2B SaaS" },
+                { text: "Architecture Studios" },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "SpotlightBento",
+            props: {
+              id: makeBlockId("SpotlightBento", 4),
+              eyebrow: "Case Impact",
+              heading: "Outcomes backed by numbers",
+              subheading: "Transparent metrics across our recent partner launches.",
+              cards: [
+                {
+                  tag: "Featured Launch",
+                  title: "Series A FinTech Rebrand & Web Platform",
+                  metric: "3.1x inbound",
+                  description:
+                    "Unified 4 product lines into one interactive storytelling experience.",
+                },
+                {
+                  tag: "Healthcare",
+                  title: "Multi-City Dental Booking Portal",
+                  metric: "< 0.8s LCP",
+                  description:
+                    "Mobile-first patient intake reducing appointment drop-offs.",
+                },
+                {
+                  tag: "SaaS",
+                  title: "Modular Component Library",
+                  metric: "40+ templates",
+                  description:
+                    "Empowered marketing teams to launch campaigns without dev bottlenecks.",
+                },
+              ],
+              background: "#FFFDF7",
+              textColor: "#0F172A",
+              animation: "slide-skew",
+              hidden: false,
+            },
+          },
+          {
+            type: "TimelineJourney",
+            props: {
+              id: makeBlockId("TimelineJourney", 5),
+              eyebrow: "Studio Rhythm",
+              heading: "A clear two-week sprint from kickoff to live",
+              steps: [
+                {
+                  phase: "Days 1 – 3",
+                  title: "Positioning & Wireframe Narrative",
+                  description:
+                    "Align on customer objections, pricing clarity, and mobile conversion flow.",
+                },
+                {
+                  phase: "Days 4 – 9",
+                  title: "Visual Craft & Responsive Motion",
+                  description:
+                    "Design tokens, animated sections, and full device testing across iOS & Android.",
+                },
+                {
+                  phase: "Days 10 – 14",
+                  title: "Performance QA & Custom Domain Launch",
+                  description:
+                    "SEO metadata, analytics, WhatsApp lead routing, and live handoff.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              animation: "fade-up",
+              hidden: false,
+            },
+          },
+          {
+            type: "FAQ",
+            props: {
+              id: makeBlockId("FAQ", 6),
+              heading: "Working With Northstar",
+              items: [
+                {
+                  question: "Can we start with just a flagship landing page?",
+                  answer:
+                    "Yes. Most partners kick off with a 2-week landing + lead flow sprint before expanding.",
+                },
+                {
+                  question: "Do you handle copywriting and imagery too?",
+                  answer:
+                    "Yes—every sprint includes messaging structure, headline drafts, and visual curation.",
+                },
+              ],
+              background: "#FFFDF7",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Book a Discovery Call",
+              subheading: "Tell us what you're launching this quarter.",
+              phone: "+91 98100 44221",
+              whatsapp: "919810044221",
+              address: "Cyber Hub, Gurugram",
+              mapUrl: "https://maps.google.com/?q=Cyber+Hub+Gurugram",
+              upiId: "northstar@upi",
+              ctaLabel: "Request Proposal",
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "Northstar Digital",
+              tagline: "Gurugram · Senior Product & Brand Studio",
+              background: "#1E3A8A",
+              textColor: "#FFFFFF",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
+    {
+      id: "tpl-clinic-aura",
+      slug: "clinic-aura",
+      name: "Lumina Aura Wellness Clinic",
+      category: "clinic",
+      description:
+        "Animated Aqua & Teal wellness clinic template with Aurora 3D hero, spotlight care pillars, scroll-scrubbed patient journey, and OPD timings.",
+      specialSections: [
+        "Aurora wellness hero",
+        "Spotlight care pillars",
+        "Patient visit timeline",
+        "Bento treatment pricing",
+        "OPD timings & booking",
+      ],
+      thumbnail:
+        "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=900&q=80",
+      theme: {
+        ...DEFAULT_THEME,
+        primaryColor: "#0F766E",
+        accentColor: "#0284C7",
+        bgColor: "#F0FDFA",
+        surfaceColor: "#FFFFFF",
+        textColor: "#0F172A",
+        fontPair: "poppins-inter",
+      },
+      defaultBusinessInfo: {
+        businessName: "Lumina Dental, Skin & Wellness Clinic",
+        tagline: "Preventive dentistry, dermatology & calm family care in Jubilee Hills, Hyderabad",
+        category: "clinic",
+        phone: "+91 98490 33221",
+        whatsapp: "919849033221",
+        email: "care@luminaclinic.in",
+        address: "Road No. 36, Jubilee Hills, Hyderabad",
+        city: "Hyderabad",
+        mapUrl: "https://maps.google.com/?q=Jubilee+Hills+Hyderabad",
+        upiId: "luminaclinic@upi",
+        timings: "Mon-Sat: 10:00 AM - 8:00 PM | Sun: 10:30 AM - 1:30 PM",
+        leadName: "Dr. Kavya Reddy, MDS",
+        leadRole: "Clinical Director & Cosmetic Dentist",
+        heroImage:
+          "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80",
+        galleryImages: [
+          "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80",
+        ],
+        servicesText:
+          "3D Digital Smile Assessment|₹600|Intraoral scan & zero-radiation treatment plan\nPain-Free Laser Cleaning|₹1,200|Guided biofilm therapy with enamel polish\nDermatology Skin Consult|₹700|Acne, pigmentation & preventive barrier care\nClear Aligners Consultation|₹1,000|Full digital orthodontic simulation",
+      },
+      data: {
+        root: { props: { title: "Lumina Dental, Skin & Wellness Clinic" } },
+        content: [
+          {
+            type: "Navbar",
+            props: {
+              id: makeBlockId("Navbar", 1),
+              brandName: "Lumina Care",
+              ctaText: "Book Slot",
+              ctaHref: "#contact",
+              sticky: true,
+              links: [
+                { label: "Care Pillars", href: "#highlights" },
+                { label: "Visit Flow", href: "#journey" },
+                { label: "Treatments", href: "#services" },
+                { label: "Timings", href: "#timings" },
+              ],
+              background: "#F0FDFA",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Hero",
+            props: {
+              id: makeBlockId("Hero", 2),
+              layout: "aurora-kinetic",
+              badge: "Jubilee Hills · Pain-Free Modern Care",
+              title: "Calm dentistry & skin care built around patient comfort",
+              subtitle:
+                "Digital 3D diagnostics, transparent treatment estimates, and gentle specialists who explain every option clearly.",
+              buttonText: "Book via WhatsApp",
+              buttonHref: "https://wa.me/919849033221",
+              secondaryText: "Call Clinic Desk",
+              secondaryHref: "tel:+919849033221",
+              background: "#F0FDFA",
+              textColor: "#0F172A",
+              imageUrl:
+                "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1400&q=80",
+              stats: [
+                { value: "4.9★", label: "2,100+ patient reviews" },
+                { value: "10 min", label: "Max wait time" },
+                { value: "100%", label: "Digital sterilization" },
+              ],
+              hidden: false,
+            },
+          },
+          {
+            type: "SpotlightBento",
+            props: {
+              id: makeBlockId("SpotlightBento", 3),
+              eyebrow: "Why Families Trust Lumina",
+              heading: "Modern diagnostics, zero anxiety",
+              subheading: "Hospital hygiene standards inside a serene neighbourhood clinic.",
+              cards: [
+                {
+                  tag: "Featured Tech",
+                  title: "3D Intraoral Scanning & Preview",
+                  metric: "Zero messy moulds",
+                  description:
+                    "See your teeth and smile simulation in real time on screen before deciding.",
+                },
+                {
+                  tag: "Hygiene",
+                  title: "Class-B Autoclave Protocol",
+                  metric: "Sealed pouches",
+                  description:
+                    "Every instrument pack is opened in front of the patient at chairside.",
+                },
+                {
+                  tag: "Transparency",
+                  title: "Written Estimate Before Treatment",
+                  metric: "No surprises",
+                  description:
+                    "Exact itemized costs shared upfront on WhatsApp with UPI & card receipts.",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              animation: "blur-rise",
+              hidden: false,
+            },
+          },
+          {
+            type: "TimelineJourney",
+            props: {
+              id: makeBlockId("TimelineJourney", 4),
+              eyebrow: "Your First Visit",
+              heading: "What happens in 30 calm minutes",
+              steps: [
+                {
+                  phase: "Step 01",
+                  title: "Quick WhatsApp Check-In",
+                  description:
+                    "Confirm your preferred morning or evening token with zero reception paperwork.",
+                },
+                {
+                  phase: "Step 02",
+                  title: "Visual Scan & Honest Discussion",
+                  description:
+                    "Review high-res intraoral scans with Dr. Kavya so every recommendation makes sense.",
+                },
+                {
+                  phase: "Step 03",
+                  title: "Gentle Care & Follow-Up Plan",
+                  description:
+                    "Pain-managed care and clear home-routine reminders sent straight to your phone.",
+                },
+              ],
+              background: "#F0FDFA",
+              textColor: "#0F172A",
+              animation: "fade-up",
+              hidden: false,
+            },
+          },
+          {
+            type: "Services",
+            props: {
+              id: makeBlockId("Services", 5),
+              eyebrow: "Treatment Menu",
+              heading: "Popular Consultations",
+              subheading: "Transparent pricing with diagnostic scan clarity.",
+              layout: "bento",
+              items: [
+                {
+                  title: "3D Digital Smile Assessment",
+                  description: "Intraoral scan & zero-radiation treatment plan.",
+                  price: "₹600",
+                },
+                {
+                  title: "Pain-Free Laser Cleaning",
+                  description: "Guided biofilm therapy with enamel polish.",
+                  price: "₹1,200",
+                },
+                {
+                  title: "Dermatology Skin Consult",
+                  description: "Acne, pigmentation & preventive barrier care.",
+                  price: "₹700",
+                },
+              ],
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Timings",
+            props: {
+              id: makeBlockId("Timings", 6),
+              heading: "OPD Hours",
+              note: "Same-day emergency pain relief slots reserved daily.",
+              slots: [
+                { day: "Monday – Saturday", hours: "10:00 AM – 8:00 PM" },
+                { day: "Sunday", hours: "10:30 AM – 1:30 PM" },
+              ],
+              background: "#F0FDFA",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Contact",
+            props: {
+              id: makeBlockId("Contact", 7),
+              heading: "Schedule Your Visit",
+              subheading: "Book in 1 minute via WhatsApp or the form below.",
+              phone: "+91 98490 33221",
+              whatsapp: "919849033221",
+              address: "Road No. 36, Jubilee Hills, Hyderabad",
+              mapUrl: "https://maps.google.com/?q=Jubilee+Hills+Hyderabad",
+              upiId: "luminaclinic@upi",
+              ctaLabel: "Confirm Slot Request",
+              background: "#FFFFFF",
+              textColor: "#0F172A",
+              hidden: false,
+            },
+          },
+          {
+            type: "Footer",
+            props: {
+              id: makeBlockId("Footer", 8),
+              businessName: "Lumina Dental & Wellness",
+              tagline: "Jubilee Hills, Hyderabad · +91 98490 33221",
+              background: "#0F766E",
+              textColor: "#F0FDFA",
+              hidden: false,
+            },
+          },
+        ],
+      },
+    },
   ];
 }
 

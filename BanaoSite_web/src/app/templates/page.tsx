@@ -27,6 +27,8 @@ const HERO_STYLE_LABELS: Record<string, string> = {
   center: "Centered Showcase",
   "minimal-type": "Swiss Typography",
   "bento-grid": "Bento Grid",
+  "aurora-kinetic": "Aurora Kinetic",
+  "terminal-grid": "Unsloth Terminal",
 };
 
 const FONT_OPTIONS: Array<{ value: SiteTheme["fontPair"]; label: string }> = [
